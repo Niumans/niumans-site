@@ -1,26 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" preserveAspectRatio="none" fill="none">
   <defs>
-    <linearGradient id="fiber" gradientUnits="userSpaceOnUse" x1="0" x2="815">
+    <linearGradient id="fiber" gradientUnits="userSpaceOnUse" x1="0" x2="1000">
       <stop stop-color="#3fe2da" stop-opacity=".7"/>
       <stop offset=".19" stop-color="#79ffec" stop-opacity=".96"/>
       <stop offset=".34" stop-color="#dbfff9"/>
       <stop offset=".48" stop-color="#77ede5" stop-opacity=".65"/>
       <stop offset=".62" stop-color="#fff4d7" stop-opacity=".67"/>
       <stop offset=".76" stop-color="#ff9769" stop-opacity=".96"/>
-      <stop offset=".91" stop-color="#ff745e" stop-opacity=".27"/>
-      <stop offset="1" stop-color="#ff745e" stop-opacity="0"/>
+      <stop offset=".91" stop-color="#ffcb9c" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#ff745e" stop-opacity=".83"/>
     </linearGradient>
-    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="0" x2="815">
+    <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="0" x2="1000">
       <stop stop-color="#009e9b" stop-opacity=".72"/>
       <stop offset=".28" stop-color="#0ef5df"/>
       <stop offset=".53" stop-color="#4aeade" stop-opacity=".41"/>
       <stop offset=".74" stop-color="#ff6b4e"/>
-      <stop offset="1" stop-color="#ff754e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff754e" stop-opacity=".86"/>
     </linearGradient>
     <radialGradient id="pool" cx="0" cy="1" r="1">
       <stop stop-color="#0c4451" stop-opacity=".68"/>
       <stop offset=".48" stop-color="#067477" stop-opacity=".31"/>
       <stop offset="1" stop-color="#058c90" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="1" cy="1" r="1">
+      <stop stop-color="#ae3b27" stop-opacity=".32"/>
+      <stop offset=".5" stop-color="#ef654f" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ff754e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="spark">
       <stop stop-color="white"/>
@@ -34,12 +39,13 @@
     <filter id="glow" x="-30%" y="-60%" width="160%" height="220%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="7"/>
     </filter>
-    <path id="a" d="M-60 71C73 189 167 362 379 328S635 282 843 438"/>
-    <path id="b" d="M-60 173C83 233 181 356 379 328S627 229 843 438"/>
-    <path id="c" d="M-60 40C88 217 181 364 379 328S622 314 843 438"/>
-    <path id="d" d="M-60 216C111 249 178 352 379 328S641 202 843 438"/>
+    <path id="a" d="M-60 71C73 189 167 362 379 328S553 284 738 348C845 385 940 281 1060 182"/>
+    <path id="b" d="M-60 173C83 233 181 356 379 328S580 242 738 348C834 412 965 211 1060 251"/>
+    <path id="c" d="M-60 40C88 217 181 364 379 328S587 320 738 348C864 371 909 333 1060 132"/>
+    <path id="d" d="M-60 216C111 249 178 352 379 328S568 210 738 348C841 432 936 242 1060 287"/>
   </defs>
   <path d="M0 0H666V420H0Z" fill="url(#pool)"/>
+  <path d="M510 65H1000V420H510Z" fill="url(#warm)"/>
   <use href="#a" stroke="url(#light)" stroke-width="99" opacity=".46" filter="url(#haze)"/>
   <use href="#a" stroke="url(#light)" stroke-width="19" opacity=".85" filter="url(#glow)"/>
   <use href="#b" stroke="url(#light)" stroke-width="12" opacity=".42" filter="url(#glow)"/>
@@ -48,13 +54,13 @@
     <use href="#b" stroke-width="1.7" opacity=".81"/>
     <use href="#c" stroke-width="1.35" opacity=".66"/>
     <use href="#d" stroke-width="1.2" opacity=".45"/>
-    <path opacity=".5" stroke-width="1.5" d="M-60 109C71 206 177 360 379 328S622 257 843 438"/>
-    <path opacity=".42" stroke-width="1.35" d="M-60 143C78 218 181 360 379 328S631 246 843 438"/>
-    <path opacity=".36" stroke-width="1" d="M-60 251C116 260 181 347 379 328S650 183 843 438"/>
-    <path opacity=".56" stroke-width="2.1" stroke-dasharray=".1 10 .3 6 .2 12" d="M-60 15C68 203 172 373 379 328S602 348 843 438"/>
-    <path opacity=".82" stroke-width="2.6" stroke-dasharray=".2 8 .3 12 .2 14 .2 8 .3 7" d="M-60 269C98 253 201 344 379 328S645 166 843 438"/>
-    <path opacity=".74" stroke-width="1.9" stroke-dasharray=".1 7 .2 5 .3 8" d="M-60 189C106 246 178 358 379 328S619 212 843 438"/>
-    <path opacity=".67" stroke-width="2.6" stroke-dasharray=".1 6 .2 10 .3 9 .2 5" d="M-60 61C88 193 161 377 379 328S607 306 843 438"/>
+    <path opacity=".5" stroke-width="1.5" d="M-60 109C71 206 177 360 379 328S556 263 738 348C859 405 948 254 1060 214"/>
+    <path opacity=".42" stroke-width="1.35" d="M-60 143C78 218 181 360 379 328S563 249 738 348C831 401 967 230 1060 238"/>
+    <path opacity=".36" stroke-width="1" d="M-60 251C116 260 181 347 379 328S573 186 738 348C848 456 925 205 1060 329"/>
+    <path opacity=".56" stroke-width="2.1" stroke-dasharray=".1 10 .3 6 .2 12" d="M-60 15C68 203 172 373 379 328S584 348 738 348C899 348 975 361 1060 74"/>
+    <path opacity=".82" stroke-width="2.6" stroke-dasharray=".2 8 .3 12 .2 14 .2 8 .3 7" d="M-60 269C98 253 201 344 379 328S566 168 738 348C841 455 907 177 1060 374"/>
+    <path opacity=".74" stroke-width="1.9" stroke-dasharray=".1 7 .2 5 .3 8" d="M-60 189C106 246 178 358 379 328S588 211 738 348C849 449 942 191 1060 308"/>
+    <path opacity=".67" stroke-width="2.6" stroke-dasharray=".1 6 .2 10 .3 9 .2 5" d="M-60 61C88 193 161 377 379 328S581 303 738 348C891 392 923 333 1060 104"/>
   </g>
   <g fill="url(#spark)">
     <circle cx="363" cy="330" r="21"/>
@@ -72,5 +78,11 @@
     <circle cx="577" cy="337" r="2.2"/><circle cx="614" cy="260" r="2.3"/>
     <circle cx="626" cy="326" r="3.7"/><circle cx="660" cy="287" r="2.8"/>
     <circle cx="681" cy="334" r="2.5"/><circle cx="692" cy="304" r="1.7"/>
+    <circle cx="714" cy="351" r="1.7"/><circle cx="764" cy="337" r="2.1"/>
+    <circle cx="795" cy="362" r="2.7"/><circle cx="812" cy="385" r="1.8"/>
+    <circle cx="842" cy="308" r="3"/><circle cx="859" cy="351" r="2.1"/>
+    <circle cx="887" cy="290" r="1.7"/><circle cx="906" cy="336" r="2.6"/>
+    <circle cx="944" cy="271" r="2.3"/><circle cx="973" cy="307" r="1.9"/>
+    <circle cx="984" cy="215" r="2.2"/><circle cx="990" cy="249" r="3"/>
   </g>
 </svg>
