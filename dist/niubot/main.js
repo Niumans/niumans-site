@@ -113,7 +113,7 @@ const bars=frames.map(([src,caption,alt],i)=>{
 function show(i){
   at=i;elapsed=0;start=performance.now();
   const [src,caption,alt]=frames[i];
-  screen.src='assets/'+src+'.webp';screen.alt=alt;
+  screen.src='../assets/'+src+'.webp';screen.alt=alt;
   screen.style.objectPosition=src==='portada'?'89% center':'50% 38%';
   find('#caption').textContent=caption;
   bars.forEach((bar,n)=>{

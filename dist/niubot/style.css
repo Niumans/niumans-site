@@ -1,6 +1,6 @@
-@font-face{font-family:DM;src:url("assets/dm-sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:DM;src:url("assets/dm-sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Fraunces;src:url("assets/fraunces-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url("../assets/dm-sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url("../assets/dm-sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url("../assets/fraunces-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
 :root{--petrol:#0b2c30;--coral:#ef654f;--ink:#344e50;--line:#d9e2df;--tint:#f3f7f6;--bar:clamp(76px,6.2vw,98px);--serif:Fraunces,Georgia,serif;--wrap:min(85.4%,1450px);color:var(--petrol);font-family:DM,Arial,sans-serif;scroll-padding-top:var(--bar);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
