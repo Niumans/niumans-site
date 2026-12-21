@@ -137,6 +137,9 @@ select{appearance:none;width:100%;padding:15px 42px 15px 18px;border-radius:12px
 #film{color:var(--light);background:var(--dark);width:min(94vw,142vh,1240px)}
 .frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/10}
 .film-photo,.frame:after{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
+.film-photo{object-position:50% 43%}
+#film[data-scene=portada] .film-photo{object-position:82% 50%}
+#film[data-scene=una-tarde-de-lectura] .film-photo{object-position:63% 43%}
 .frame:after{content:"";background:linear-gradient(to bottom,#000e11a8,transparent 25%,#000e1111 33%,#000e11cc 78%,#000e11 100%);z-index:-1}
 .film-top{position:absolute;top:5%;left:5%;right:5%;justify-content:space-between}
 .film-top .close{position:static;background:#00121466}
@@ -381,6 +384,9 @@ select{appearance:none;width:100%;padding:15px 42px 15px 18px;border-radius:12px
   #film{width:min(96vw,620px);max-width:calc(100vw - 2 * var(--safe-x) - 16px);max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 16px);border-radius:21px;overscroll-behavior:contain}
   .frame{aspect-ratio:auto;min-height:min(85svh,130vw,740px);display:flex;flex-direction:column;justify-content:space-between;gap:0;background:#031416}
   .film-photo,.frame:after{height:75%;z-index:0}
+  /* Keep the reader, her dog and the robot together in the mobile crop. */
+  #film[data-scene=una-tarde-de-lectura] :is(.film-photo,.photo-light),
+  #film[data-scene=una-tarde-de-lectura] .frame:after{max-height:min(90vw,580px)}
   .frame:after{background:linear-gradient(#00101295 0%,transparent 26%,transparent 41%,#031416b0 78%,#031416 100%)}
   .film-top,.subtitle,.controls{position:relative;inset:auto;z-index:1}
   .film-top{padding:14px 6% 0}
@@ -403,6 +409,9 @@ select{appearance:none;width:100%;padding:15px 42px 15px 18px;border-radius:12px
   .film-top{padding:8px 7% 0}
   .film-photo,.frame:after,#film[data-scene=presencia] .film-photo,#film[data-scene=presencia] .frame:after{height:100%;width:48%}
   .frame:after,#film[data-scene=presencia] .frame:after{background:linear-gradient(90deg,transparent 80%,#031416)}
+  #film[data-scene=una-tarde-de-lectura] :is(.film-photo,.photo-light),
+  #film[data-scene=una-tarde-de-lectura] .frame:after{max-height:min(41vw,390px);margin-block:auto}
+  #film[data-scene=una-tarde-de-lectura] .frame:after{background:linear-gradient(90deg,transparent 90%,#031416)}
   .subtitle{margin:auto 0;font-size:clamp(1.14rem,3vw,1.7rem);padding:8px 7% 0;line-height:1.16}
   .controls{padding:0 7% 12px}
   .controls .frames{gap:3px}

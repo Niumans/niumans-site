@@ -90,7 +90,7 @@ $('[data-values]').onclick=()=>openDialog($('#principles'));
 const film=$('#film'),photo=$('.film-photo'),caption=$('.subtitle'),play=$('#playing');
 const scenes=[
  ['presencia','Creemos en un futuro donde la inteligencia artificial nos ayude a ser más humanos.','We believe in a future where artificial intelligence helps us be more human.'],
- ['nosotros','Donde envejecer pueda significar seguir siendo independiente.','Where growing older can mean staying independent.'],
+ ['una-tarde-de-lectura','Donde envejecer pueda significar seguir siendo independiente.','Where growing older can mean staying independent.'],
  ['charla','Donde una discapacidad encuentre cada vez menos barreras.','Where people with disabilities face fewer barriers.'],
  ['familia','Donde la distancia deje de ser un obstáculo para estar cerca.','Where distance no longer gets in the way of being close.'],
  ['mascotas','Donde cuidar a quienes amamos sea más sencillo.','Where caring for those we love is simpler.'],
@@ -107,7 +107,7 @@ const progress=scenes.map((_,i)=>{
 });
 function showScene(i){
  index=i;elapsed=0;last=0;const [img,es,en]=scenes[i];
- film.dataset.scene=img;photo.src='assets/'+img+'.webp';photo.style.objectPosition=img==='portada'?'82% 50%':'50% 43%';
+ film.dataset.scene=img;photo.src='assets/'+img+'.webp';
  caption.textContent=t(es,en);
  $('#back-scene').disabled=i===0;
  $('#next-scene').disabled=i===scenes.length-1;
