@@ -61,7 +61,7 @@ export function mountDust(canvas) {
   function fit(){
     const box=canvas.getBoundingClientRect(),art=subject.getBoundingClientRect();
     w=box.width;h=box.height;small=innerWidth<760||h<innerHeight*.65;
-    const dpr=min(devicePixelRatio||1,1.75);
+    const dpr=min(devicePixelRatio||1,small?1.45:1.75);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);
     size=art.width;cx=art.left-box.left+size*.51;cy=art.top-box.top+art.height*.478;
     draw();
@@ -86,8 +86,11 @@ export function mountDust(canvas) {
   }
   hero.addEventListener('pointermove',point,{passive:true});
   hero.addEventListener('pointerdown',point,{passive:true});
-  hero.addEventListener('pointerleave',()=>{aimX=px=-300;aimY=py=-300;});
-  new ResizeObserver(fit).observe(canvas);
+  const leave=()=>{aimX=px=-300;aimY=py=-300};
+  hero.addEventListener('pointerleave',leave);
+  hero.addEventListener('pointercancel',leave);
+  hero.addEventListener('pointerup',e=>{if(e.pointerType==='touch')leave()});
+  const resize=new ResizeObserver(fit);resize.observe(canvas);resize.observe(subject);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
   document.addEventListener('visibilitychange',sync);fit();sync();
   return {pause(flag){frozen=flag;sync()}};

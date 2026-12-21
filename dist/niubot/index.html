@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b2c30">
   <meta name="description" content="Niumans es una empresa mexicana de robótica de compañía. Conoce a NiuBot y descubre cómo imaginamos nuevas formas de estar cerca.">
   <title>NiuBot — Niumans</title>
@@ -11,7 +11,8 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fraunces-italic.woff2" crossorigin>
   <link rel="preload" as="image" href="../assets/portada.webp">
   <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <script src="main.js" type="module"></script>
+  <link rel="stylesheet" href="../mobile.css">
 </head>
 <body id="inicio">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -40,6 +41,14 @@
       </div>
     </div>
   </header>
+  <dialog class="drawer" id="drawer" aria-label="Menú principal">
+    <div class="drawer-bar">
+      <a class="logo" href="../" aria-label="Niumans, inicio"><img src="../assets/niumans.svg" width="1365" height="269" alt="niumans"></a>
+      <button type="button" aria-label="Cerrar menú" class="drawer-close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="drawer-body">
+    </div>
+  </dialog>
   <main id="contenido">
     <section class="hero" aria-labelledby="brand">
       <div class="hero-picture"><img width="1774" height="887" src="../assets/portada.webp" fetchpriority="high" alt="NiuBot, el robot de compañía de Niumans, sobre una mesa de madera en casa."></div>
@@ -92,7 +101,7 @@
         </div>
         <div class="detail-copy">
           <div class="eyebrow">El diseño de NiuBot</div>
-          <h2 id="design-title">Pensado para<br> <em>tu hogar.</em></h2>
+          <h2 id="design-title">Pensado para <em>tu hogar.</em></h2>
           <div class="tabs" role="group" aria-label="Detalles del diseño">
             <button class="selected" data-detail="0" aria-pressed="true">Pantalla</button>
             <button data-detail="1" aria-pressed="false">Bocina</button>
@@ -119,7 +128,7 @@
     </section>
 
     <section class="wrap section faq" id="preguntas" aria-labelledby="questions">
-      <div><div class="eyebrow">Sobre NiuBot</div><h2 id="questions">Preguntas <br><em>frecuentes.</em></h2></div>
+      <div><div class="eyebrow">Sobre NiuBot</div><h2 id="questions">Preguntas <em>frecuentes.</em></h2></div>
       <div class="questions">
         <details><summary>¿Para quién está pensado NiuBot?</summary><p>Pensamos especialmente en personas mayores, personas con discapacidad y familias que viven lejos. También estamos explorando cómo acompañar a las mascotas en casa.</p></details>
         <details><summary>¿Qué hace la inteligencia artificial?</summary><p>Buscamos que puedas hablar con NiuBot de forma natural. Por ejemplo, que entienda a quién quieres llamar y te pida una aclaración si hay alguna duda.</p></details>

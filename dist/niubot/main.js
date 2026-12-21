@@ -1,3 +1,4 @@
+import {mobileNav,swipe} from '../mobile.js';
 'use strict';
 const find=(q,root=document)=>root.querySelector(q);
 const list=(q,root=document)=>[...root.querySelectorAll(q)];
@@ -5,17 +6,7 @@ const header=find('header');
 const nav=find('nav');
 const burger=find('.burger');
 const links=list('nav a');
-function menu(open){
-  burger.setAttribute('aria-expanded', String(open));
-  burger.setAttribute('aria-label', open?'Cerrar menú':'Abrir menú');
-  nav.classList.toggle('visible',open);
-}
-burger.addEventListener('click',()=>menu(!nav.classList.contains('visible')));
-document.addEventListener('click',e=>{if(!burger.contains(e.target))menu(false);});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && nav.classList.contains('visible')){menu(false);burger.focus();}
-});
-document.addEventListener('focusin',e=>{if(!header.contains(e.target))menu(false);});
+mobileNav(nav,burger,find('#drawer'),'(max-width:930px)');
 function checkNav(){
   header.classList.toggle('scrolled',window.scrollY>5);
   const y=header.offsetHeight+window.innerHeight*.22;
@@ -29,7 +20,7 @@ function checkNav(){
 }
 checkNav();
 window.addEventListener('scroll',checkNav,{passive:true});
-window.addEventListener('resize',()=>{checkNav();if(window.innerWidth>930)menu(false)});
+window.addEventListener('resize',checkNav);
 
 const scenes=list('.scene img');
 const steps=list('[data-scene]');
@@ -85,7 +76,7 @@ find('#copy-btn').addEventListener('click',async()=>{
   copiedTimer=setTimeout(()=>label.textContent='Copiar',2400);
 });
 list('[data-close]').forEach(el=>el.addEventListener('click',()=>el.closest('dialog').close()));
-list('dialog').forEach(el=>el.addEventListener('click',evt=>{
+list('dialog:not(.drawer)').forEach(el=>el.addEventListener('click',evt=>{
   if(evt.target!==el)return;
   const box=el.getBoundingClientRect();
   if(evt.clientX<box.left||evt.clientX>box.right||evt.clientY<box.top||evt.clientY>box.bottom)el.close();
@@ -145,6 +136,7 @@ find('[data-watch]').addEventListener('click',()=>{
 });
 toggle.addEventListener('click',()=>play(paused));
 reel.addEventListener('close',()=>play(false));
+swipe(reel,step=>{const next=at+step;if(next>=0&&next<frames.length)show(next)});
 reel.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight')show((at+1)%frames.length);
   if(e.key==='ArrowLeft')show((at+frames.length-1)%frames.length);

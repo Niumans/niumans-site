@@ -1,3 +1,4 @@
+import {mobileNav, swipe} from './mobile.js';
 import {mountForm} from './forma.js';
 import {mountDust} from './dust.js';
 import {mountAudio} from './ambient.js';
@@ -19,26 +20,17 @@ function scrollMenu(){
  }
 }
 scrollMenu();addEventListener('scroll',scrollMenu,{passive:true});
-function openMenu(value){
- header.classList.toggle('open',value);expanded(burger,value);
- setLabel(burger,value?t('Cerrar menú','Close menu'):t('Abrir menú','Open menu'));
-}
+const drawer=$('#drawer');
+mobileNav(menu,burger,drawer,'(max-width:980px)');
 function openLang(value){langs.hidden=!value;expanded(language,value)}
-burger.onclick=()=>openMenu(!header.classList.contains('open'));
-language.onclick=()=>{openLang(langs.hidden);openMenu(false)};
-document.addEventListener('click',e=>{
+language.onclick=()=>openLang(langs.hidden);
+for(const action of ['click','focusin'])document.addEventListener(action,e=>{
  if(!e.target.closest('.lang'))openLang(false);
- if(!e.target.closest('.burger'))openMenu(false);
 });
 document.addEventListener('keydown',e=>{
- if(e.key!=='Escape')return;
- if(!langs.hidden){openLang(false);language.focus()}
- if(header.classList.contains('open')){openMenu(false);burger.focus()}
+ if(e.key==='Escape'&&!langs.hidden){openLang(false);language.focus()}
 });
-document.addEventListener('focusin',e=>{
- if(!header.contains(e.target))openMenu(false);
- if(!e.target.closest('.lang'))openLang(false);
-});
+matchMedia('(max-width:980px)').addEventListener('change',()=>openLang(false));
 const shapes=all('[data-shape]');
 const form=mountForm($('#form')),dust=mountDust($('#dust'));
 const audio=mountAudio(all('[data-sound]'),()=>english?'en':'es');
@@ -78,9 +70,11 @@ copy.onclick=async()=>{
  clearTimeout(copyTimer);copyTimer=setTimeout(resetCopy,2400);
 };
 function openDialog(dialog){
- openMenu(false);openLang(false);dialog.showModal();dialog.scrollTop=0;syncMotion();
+ openLang(false);dialog.showModal();dialog.scrollTop=0;syncMotion();
 }
-all('dialog').forEach(dialog=>{
+drawer.addEventListener('close',syncMotion);
+drawer.addEventListener('toggle',syncMotion);
+all('dialog:not(.drawer)').forEach(dialog=>{
  dialog.querySelector('[data-dismiss]').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{
   const r=dialog.getBoundingClientRect();
@@ -111,14 +105,16 @@ const progress=scenes.map((_,i)=>{
 });
 function showScene(i){
  index=i;elapsed=0;last=0;const [img,es,en]=scenes[i];
- photo.src='assets/'+img+'.webp';photo.style.objectPosition=img==='portada'?'82% 50%':'50% 43%';
+ film.dataset.scene=img;photo.src='assets/'+img+'.webp';photo.style.objectPosition=img==='portada'?'82% 50%':'50% 43%';
  caption.textContent=t(es,en);
+ $('#back-scene').disabled=i===0;
+ $('#next-scene').disabled=i===scenes.length-1;
  progress.forEach((el,n)=>{el.style.setProperty('--progress',n<i?1:0);el.setAttribute('aria-current',String(n===i))});
  if(i<scenes.length-1){const next=new Image();next.src='assets/'+scenes[i+1][0]+'.webp'}
 }
 function tick(now){
  if(!playing||!film.open)return;
- if(last&&!document.hidden)elapsed+=Math.min(120,now-last);
+ if(last&&!document.hidden)elapsed+=Math.min(300,now-last);
  last=now;progress[index].style.setProperty('--progress',Math.min(1,elapsed/duration));
  if(elapsed>=duration){
   if(index===scenes.length-1){setPlay(false);return}
@@ -133,12 +129,20 @@ function setPlay(value){
  if(value){if(elapsed>=duration)showScene(0);request=requestAnimationFrame(tick)}
 }
 play.onclick=()=>setPlay(!playing);
+document.addEventListener('visibilitychange',()=>{if(film.open&&document.hidden)setPlay(false)});
 film.addEventListener('close',()=>setPlay(false));
+function moveScene(step){
+ const next=index+step;
+ if(next>=0&&next<scenes.length)showScene(next);
+}
+$('#back-scene').onclick=()=>moveScene(-1);
+$('#next-scene').onclick=()=>moveScene(1);
+swipe($('.frame'),moveScene);
 film.addEventListener('keydown',e=>{
- if(e.key==='ArrowRight')showScene(Math.min(scenes.length-1,index+1));
- if(e.key==='ArrowLeft')showScene(Math.max(0,index-1));
+ if(e.key==='ArrowRight')moveScene(1);
+ if(e.key==='ArrowLeft')moveScene(-1);
 });
-all('[data-watch]').forEach(btn=>btn.onclick=()=>{showScene(0);openDialog(film);setPlay(true)});
+all('[data-watch]').forEach(btn=>btn.onclick=()=>{showScene(0);openDialog(film);setPlay(!reduced.matches&&!paused)});
 const texts=all('[data-en]').map(el=>[el,el.textContent]),alts=all('[data-alt-en]').map(el=>[el,el.alt]);
 function translate(code){
  english=code==='en';root.lang=t('es-MX','en');
@@ -150,7 +154,12 @@ function translate(code){
  film.setAttribute('aria-label',t('Manifiesto de Niumans','Niumans manifesto'));
  all('[data-dismiss]').forEach(btn=>setLabel(btn,t('Cerrar','Close')));
  progress.forEach((el,n)=>setLabel(el,t(scenes[n][1],scenes[n][2])));
- openLang(false);openMenu(false);syncMotion();audio.translate();resetCopy();draft();scrollMenu();
+ openLang(false);
+ setLabel(burger,t('Abrir menú','Open menu'));setLabel($('.drawer-close'),t('Cerrar menú','Close menu'));
+ drawer.setAttribute('aria-label',t('Menú principal','Main menu'));
+ setLabel($('#back-scene'),t('Escena anterior','Previous scene'));
+ setLabel($('#next-scene'),t('Escena siguiente','Next scene'));
+ syncMotion();audio.translate();resetCopy();draft();scrollMenu();
 }
-all('[data-lang]').forEach(el=>el.onclick=()=>{translate(el.dataset.lang);language.focus()});
+all('[data-lang]').forEach(el=>el.onclick=()=>{translate(el.dataset.lang);if(!el.closest('.drawer'))language.focus()});
 translate('es');

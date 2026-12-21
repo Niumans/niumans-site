@@ -1,0 +1,45 @@
+/* Common gesture and focus behavior for Niumans and NiuBot */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{padding-top:var(--safe-t)}
+button,a,summary{touch-action:manipulation}
+button:active,.pill:active,summary:active{opacity:.78}
+:where(h1,h2,h3,p,a,button,dl,summary){overflow-wrap:break-word}
+dialog{overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
+dialog.drawer{
+  position:fixed;inset:0 0 auto;margin:0 auto;padding:var(--safe-t) var(--drawer-x) max(24px,var(--safe-b));
+  background:var(--drawer-bg);color:var(--drawer-fg);width:100%;max-width:none;border-radius:0 0 24px 24px;
+  max-height:calc(100dvh - 12px);overflow:auto;box-shadow:0 22px 65px #00121228;
+}
+.drawer::backdrop{background:#00101399;backdrop-filter:blur(10px)}
+.drawer-bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--drawer-bar)}
+.drawer-bar>a,.mast .mark,.bar .logo{min-height:44px;display:flex;align-items:center}
+.drawer-close{height:46px;width:46px;display:grid;place-items:center;border-radius:50%;margin-right:-10px}
+.drawer-close svg{height:25px;width:25px}
+.drawer nav{display:grid;position:static;gap:0;max-height:none;padding:0;box-shadow:none;border:none;background:transparent}
+.drawer nav a{display:flex;align-items:center;border-top:1px solid var(--drawer-rule);min-height:58px;padding:.62em 0;font-size:clamp(1.22rem,5.9vw,1.65rem);letter-spacing:-.035em;line-height:1.23;white-space:normal}
+.drawer nav a:after{display:none}
+.drawer nav a[aria-current]{color:var(--drawer-active)}
+.drawer nav a[aria-current]:before{content:'';display:block;border-radius:6px;height:20px;width:3px;background:currentColor;margin-right:12px}
+@media(min-width:640px),(max-height:460px) and (min-width:480px){
+  .drawer nav{grid-template-columns:1fr 1fr;column-gap:6%}
+  .drawer nav a{font-size:1.25rem;min-height:50px}
+}
+@media(max-height:410px){dialog.drawer{padding-bottom:max(12px,var(--safe-b))}}
+@media(prefers-reduced-motion:no-preference){
+  .drawer[open]{animation:unfold .23s cubic-bezier(.16,.7,.2,1)}
+  @keyframes unfold{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+}
+@media(max-width:600px){
+  .email{flex-wrap:wrap;gap:0 8px}
+  .email button{min-height:44px}
+  select{font-size:1rem;text-overflow:ellipsis;min-width:0}
+  .select,.choose{min-width:0}
+  dialog:not(.drawer) .close{width:44px;height:44px;min-width:44px;min-height:44px}
+  footer{padding-bottom:var(--safe-b)}
+  .pill,.watch{min-height:48px}
+}
+@media(hover:none){
+  a,button,summary{-webkit-tap-highlight-color:#ed79612b}
+  .pill:hover{transform:none}
+}
