@@ -4,19 +4,22 @@
 .human figure{border-radius:24px}
 .human figure img{border-radius:0}
 .photo-light{
+  --wave:url("assets/onda.svg");
   position:absolute;inset:0;display:block;overflow:hidden;
   pointer-events:none;user-select:none;opacity:var(--luminance,.62);
 }
-.photo-light::before{
+.photo-light::before,.light-glint{
   content:"";position:absolute;inset:auto 0 var(--offset,0%) 0;
   width:100%;height:var(--rise,42%);
-  background:url("assets/onda.svg") no-repeat center bottom/100% 100%;
+}
+.photo-light::before{
+  background:var(--wave) no-repeat center bottom/100% 100%;
 }
 .human .photo-light{--rise:39%;--offset:-1.2%;--luminance:.60}
 .project-picture .photo-light{--rise:31%;--offset:-.55%}
 .scene .photo-light{--rise:29%;--luminance:.60}
 .hero-picture .photo-light{
-  z-index:1;--rise:23%;--offset:-1.9%;--luminance:.58;
+  z-index:1;--rise:23%;--offset:-1.45%;--luminance:.58;
   transform:scaleX(-1)
 }
 .reel-photo .photo-light{--rise:32%;--luminance:.55}
@@ -34,7 +37,7 @@
   .scene .photo-light{--rise:32%}
 }
 @media(min-width:560px) and (max-height:500px) and (orientation:landscape){
-  .hero-picture .photo-light{--rise:20%;--offset:-1.5%;transform:scaleX(-1)}
+  .hero-picture .photo-light{--rise:20%;--offset:-1.25%;transform:scaleX(-1)}
 }
 @media(max-width:559px){
   .human figure{border-radius:20px}
@@ -54,24 +57,48 @@
 }
 @media(forced-colors:active){.photo-light{display:none}}
 
-/* A long, shallow sway and a slower change in light. The extra width
-   keeps the wave touching both edges at either end of the cycle. */
+/* Horizontal and vertical motion are out of phase. Overscan keeps
+   the filaments flush with both edges throughout the sway. */
+.light-glint{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .photo-light::before{
+  .photo-light{--phase:-1.7s}
+  .project-picture .photo-light,.scene .photo-light{--phase:-3.8s}
+  .photo-light::before,.light-glint{
     transform-origin:50% 100%;
-    animation:wave-drift 8s ease-in-out -3.5s infinite alternate,
-              wave-glow 5.5s ease-in-out -1.8s infinite alternate;
+    animation:wave-drift 9s ease-in-out var(--phase) infinite,
+              wave-rise 9s ease-in-out calc(var(--phase) - 2.25s) infinite;
+    animation-play-state:var(--wave-state,running);
   }
-  .project-picture .photo-light::before,.scene .photo-light::before{
-    animation-delay:-10s,-6s;
-  }
-  .hero-picture .photo-light::before{--drift:min(1.2%,11px)}
+  .hero-picture .photo-light{--drift:min(3.1%,32px)}
   @keyframes wave-drift{
-    from{transform:translateX(calc(-1 * var(--drift,1.35%))) scale(1.032,.94)}
-    to{transform:translateX(var(--drift,1.35%)) scale(1.032,1.06)}
+    0%,100%{translate:calc(-1 * var(--drift,3.1%)) 0}
+    50%{translate:var(--drift,3.1%) 0}
   }
-  @keyframes wave-glow{from{opacity:.86}to{opacity:1}}
-  .paused main .photo-light::before,
-  html:has(dialog[open]) main .photo-light::before,
-  dialog:not(.is-playing) .photo-light::before{animation-play-state:paused}
+  @keyframes wave-rise{
+    0%,100%{transform:scale(1.068,.86)}
+    50%{transform:scale(1.08,1.14)}
+  }
+
+  /* The moving light is masked by the same artwork as the colored
+     wave. Only the filaments and their halo pick up the highlight. */
+  @supports (mask-image:linear-gradient(white,transparent)) or (-webkit-mask-image:linear-gradient(white,transparent)){
+    .light-glint{
+      display:block;
+      -webkit-mask:var(--wave) center bottom/100% 100% no-repeat;
+      mask:var(--wave) center bottom/100% 100% no-repeat;
+    }
+    .light-glint::before{
+      content:"";position:absolute;inset:0 auto 0 0;width:36%;
+      background:radial-gradient(ellipse 50% 48% at 50% 72%,#fff 0%,#fff 11%,#efffff85 38%,#efffff00 100%);
+      animation:wave-pass 5.8s linear var(--phase) infinite;
+      animation-play-state:var(--wave-state,running);
+    }
+  }
+  @keyframes wave-pass{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(280%)}
+  }
+  .paused main .photo-light,
+  html:has(dialog[open]) main .photo-light,
+  dialog:not(.is-playing) .photo-light{--wave-state:paused}
 }
