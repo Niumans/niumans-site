@@ -1,0 +1,51 @@
+#waitlist{
+  width:min(100% - 32px,480px);max-height:calc(100dvh - 32px - var(--safe-t));overflow-y:auto;
+  padding:36px 38px 34px;color:#0b2c30;background:#fff;border:0;border-radius:26px;
+  box-shadow:0 16px 120px #02181c26;scroll-padding-block:16px;
+}
+#waitlist .close{
+  position:absolute;top:19px;right:19px;width:44px;height:44px;
+  border:none;background:#f2f6f5;color:#103639;
+}
+#waitlist .close:hover{background:#e5efed}
+#waitlist .close svg{width:20px;height:20px}
+.wait-brand{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:-.025em;font-size:1.125rem}
+.wait-brand img{width:38px;height:38px;margin:-5px 0 -5px -4px}
+#wait-title{font-size:clamp(2rem,7.7vw,2.7rem);line-height:1.07;margin:24px 0 0;letter-spacing:-.055em;text-wrap:balance}
+#wait-title:focus{outline:none}
+.wait-dot{color:#ec664f}
+#waitlist p{font-size:1.0625rem;line-height:1.5;letter-spacing:-.012em;color:#415f61;margin:12px 0 0;text-wrap:pretty}
+#waitlist label{display:block;font-weight:700;font-size:1rem;margin:24px 0 7px}
+#wait-email{
+  width:100%;padding:13px 15px;font:inherit;font-size:1rem;color:#0b2c30;
+  border:1px solid #8ba4a2;border-radius:12px;background:white;scroll-margin:24px;
+}
+#wait-email::placeholder{color:#617778}
+#wait-email:focus{outline:3px solid #16878024;outline-offset:1px;border-color:#15716e}
+#wait-email[aria-invalid]{outline-color:#ec664f2e;border-color:#b33326}
+#waitlist #wait-error{font-size:.9375rem;color:#a63223;margin-top:7px}
+#wait-error:empty{display:none}
+#waitlist .wait-submit{
+  width:100%;color:white;background:#0b2c30;padding:14px 16px;min-height:54px;
+  margin-top:19px;font-size:1rem;
+}
+#waitlist .wait-submit:hover{background:#1b494b}
+#waitlist .wait-submit:disabled{opacity:.7;cursor:progress}
+#waitlist #wait-purpose{font-size:.875rem;line-height:1.45;text-align:center;margin:16px auto 0;color:#4b6264;text-wrap:balance}
+#wait-purpose a{color:#0b4446;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:559px){
+  #waitlist{
+    inset:auto 0 0;margin:auto 0 0;width:100%;max-width:100%;
+    padding:26px clamp(20px,6vw,32px) max(26px,calc(var(--safe-b) + 18px));
+    max-height:calc(100dvh - 12px - var(--safe-t));border-radius:24px 24px 0 0;
+  }
+  #waitlist .close{top:16px;right:16px}
+  #waitlist .wait-submit{padding-inline:10px}
+  #wait-title{font-size:clamp(2rem,9.5vw,2.6rem)}
+}
+@media(max-height:520px){
+  #waitlist{padding:22px 24px}
+  #waitlist .close{top:10px;right:12px}
+  #waitlist p,#waitlist label,#waitlist .wait-submit,#waitlist #wait-purpose{margin-top:10px}
+  #wait-title{font-size:1.9rem;margin-top:12px}
+}

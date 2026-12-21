@@ -1,0 +1,16 @@
+<dialog id="waitlist" aria-labelledby="wait-title" aria-describedby="wait-note">
+  <button type="button" class="close" aria-label="Cerrar" data-dismiss data-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+  </button>
+  <div class="wait-brand"><img src="/assets/simbolo.svg" width="35" height="25" alt=""> NiuBot</div>
+  <h2 id="wait-title" tabindex="-1"><span data-en="Waitlist">Lista de espera</span><span class="wait-dot">.</span></h2>
+  <p id="wait-note" data-en="We’ll email you when NiuBot is available.">Te avisaremos por correo cuando NiuBot esté disponible.</p>
+  <form method="post" action="/api/lista-de-espera" novalidate>
+    <label for="wait-email" data-en="Email address">Correo electrónico</label>
+    <input id="wait-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required autofocus aria-describedby="wait-error wait-purpose" placeholder="nombre@ejemplo.com">
+    <p id="wait-error" role="alert"></p>
+    <button type="submit" class="pill wait-submit" data-en="Join the waitlist">Anotarme en la lista de espera</button>
+    <p id="wait-purpose"><span data-en="We’ll only use your email for this notification. To leave the list, ">Usaremos tu correo solo para este aviso. Para salir de la lista, </span><a href="mailto:hola@niumans.ai?subject=NiuBot%20-%20Baja%20de%20la%20lista%20de%20espera" data-en="contact us.">escríbenos.</a></p>
+  </form>
+  <button type="button" class="pill wait-submit" id="wait-done" data-en="Done" hidden>Listo</button>
+</dialog>

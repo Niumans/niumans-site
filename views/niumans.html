@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#031416">
+  <meta name="description" content="Somos Niumans, una empresa mexicana de inteligencia artificial y robótica. Diseñamos tecnología para acompañar a las personas y acercar a las familias.">
+  <title>Niumans — Intelligence that cares.</title>
+  <link rel="icon" href="assets/simbolo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/presencia.webp" as="image">
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" type="module"></script>
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="light.css">
+  <link rel="stylesheet" href="/waitlist.css">
+</head>
+<body id="inicio">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.95c0-1.1.9-1.6 1.9-1l11.5 7.1c1 .6 1 1.35 0 1.95L8.7 20.05c-1 .6-1.9.2-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.4 5.5v13m7.2-13v13" stroke-width="3"/></symbol>
+    <symbol id="skip-media" viewBox="0 0 24 24"><path d="M5 5q0-1.5 1.3-.7l10 7q1 .7 0 1.4l-10 7Q5 20.5 5 19Z" fill="currentColor" stroke="none"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.4" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 6.5 7.2 6a2.2 2.2 0 0 0 2.6 0l7.2-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6Q3 3 3 6v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="sound" viewBox="0 0 28 24"><path d="M2 10v4M8 5v14M14 2v20M20 7v10M26 10v4" stroke-width="2"/></symbol>
+  </svg>
+  <a href="#empresa" class="skip" data-en="Skip to content">Ir al contenido</a>
+  <header>
+    <div class="shell mast">
+      <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269"></a>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="#empresa" data-en="Company">Empresa</a>
+        <a href="#tecnologia" data-en="Technology">Tecnología</a>
+        <a href="#proyectos" data-en="Projects">Proyectos</a>
+        <a href="#manifiesto" data-en="Manifesto">Manifiesto</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang">
+          <button type="button" class="language" aria-label="Cambiar idioma" aria-controls="idiomas" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span>ES</span><i></i></button>
+          <div id="idiomas" hidden><button lang="es" data-lang="es" aria-pressed="true">Español</button><button lang="en" data-lang="en" aria-pressed="false">English</button></div>
+        </div>
+        <button class="talk pill" data-contact data-en="Let’s talk">Hablemos</button>
+        <button type="button" class="burger" aria-controls="menu" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <dialog class="drawer" id="drawer" aria-label="Menú principal">
+    <div class="drawer-bar">
+      <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269"></a>
+      <button type="button" aria-label="Cerrar menú" class="drawer-close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="locale">
+        <span><svg aria-hidden="true"><use href="#globe"/></svg><span data-en="Language">Idioma</span></span>
+        <div><button type="button" lang="es" data-lang="es" aria-pressed="true">Español</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></div>
+      </div>
+    </div>
+  </dialog>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="stage" aria-hidden="true">
+        <div class="identity"><img width="1448" height="1086" alt="" src="assets/presencia.webp" fetchpriority="high"></div>
+        <canvas id="dust"></canvas>
+      </div>
+      <div class="shell statement">
+        <h1 lang="en" id="headline">Intelligence<br>that <em>cares.</em></h1>
+        <p data-en="We’re a Mexican AI and robotics company creating new ways to care for each other and stay close.">Somos una empresa mexicana de inteligencia artificial y robótica que crea nuevas formas de cuidar y estar cerca.</p>
+        <div class="actions">
+          <a class="pill coral" href="#empresa" data-en="About Niumans">Conoce Niumans</a>
+          <button class="watch" type="button" data-watch><span><svg aria-hidden="true"><use href="#play"/></svg></span><span data-en="Watch manifesto">Ver manifiesto</span></button>
+        </div>
+      </div>
+      <div class="shell sensory">
+        <a class="explore" href="#empresa"><b aria-hidden="true"></b><span data-en="Explore">Explorar</span></a>
+        <div class="media-controls">
+          <button type="button" data-sound aria-pressed="false"><svg aria-hidden="true"><use href="#sound"/></svg><span>Activar sonido</span></button>
+          <button type="button" id="motion" aria-label="Pausar animación" title="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="section shell company" id="empresa" aria-labelledby="purpose">
+      <div class="eyeline" data-en="Our purpose">Nuestro propósito</div>
+      <h2 id="purpose"><span data-en="Bringing the best of artificial intelligence to">Poner lo mejor de la inteligencia artificial al servicio de</span> <em data-en="what makes us human.">lo que nos hace humanos.</em></h2>
+      <div class="human">
+        <figure><img loading="lazy" width="1448" height="1086" src="assets/nosotros.webp" alt="Una madre y su hija comparten una sonrisa." data-alt-en="A mother and daughter share a smile."><span class="photo-light" aria-hidden="true"></span></figure>
+        <div>
+          <h3 data-en="Two sides of care.">Dos formas de cuidar.</h3>
+          <p data-en="We design for the person who wants to live independently and for the people who want to be there for them, even when they’re far away.">Diseñamos para quien quiere vivir con autonomía y para quien quiere estar presente en la vida de un ser querido, incluso a la distancia.</p>
+          <p data-en="We want a person with limited mobility to be able to start a video call simply by asking. And for their family to share a moment they might otherwise have missed.">Queremos que una persona con movilidad reducida pueda iniciar una videollamada con solo pedirlo. Y que su familia pueda compartir con ella un momento que de otro modo se habría perdido.</p>
+          <button type="button" class="open-values" data-values data-en="Mission, vision and values">Misión, visión y valores</button>
+        </div>
+      </div>
+    </section>
+    <section class="technology" id="tecnologia" aria-labelledby="tech-title">
+      <div class="shell section">
+        <div class="tech-left">
+          <div class="eyeline" data-en="Technology">Tecnología</div>
+          <h2 id="tech-title"><span data-en="How we build">Cómo creamos</span> <em data-en="companionship.">compañía.</em></h2>
+        </div>
+        <div class="model">
+          <canvas id="form" aria-hidden="true"></canvas>
+          <button type="button" class="model-motion" aria-label="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+        <div class="choices">
+          <article>
+            <h3><button type="button" data-shape="0" aria-expanded="true" aria-controls="ai" data-en="Conversational AI">IA conversacional</button></h3>
+            <p id="ai" data-en="The starting point is an ordinary conversation. If someone asks to call Ana and there are two people with that name, the right response is a simple question. “Which Ana would you like to call?”">El punto de partida es una conversación cotidiana. Si alguien pide llamar a Ana y hay dos personas con ese nombre, la respuesta adecuada es una pregunta sencilla. «¿A cuál de las dos quieres llamar?»</p>
+          </article>
+          <article>
+            <h3><button type="button" data-shape="1" aria-expanded="false" aria-controls="robotics" data-en="Companion robotics">Robótica de compañía</button></h3>
+            <p id="robotics" data-en="We give AI a physical presence at home. A glance, a light or a small movement can tell you when the robot is ready to listen." hidden>Damos presencia física a la IA en casa. Una mirada, una luz o un pequeño movimiento pueden indicar que el robot está listo para escuchar.</p>
+          </article>
+          <article>
+            <h3><button type="button" data-shape="2" aria-expanded="false" aria-controls="inclusive" data-en="Inclusive design">Diseño inclusivo</button></h3>
+            <p id="inclusive" data-en="A voice command might feel natural for one person, while another prefers a visible button. We explore different ways for each person to choose how to interact." hidden>Para algunas personas es más fácil hablar. Otras prefieren un botón visible. Exploramos distintas maneras de interactuar para que cada persona pueda elegir la que le resulte más cómoda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="project shell section" id="proyectos" aria-labelledby="project-name">
+      <div class="project-copy">
+        <div class="eyeline" data-en="Our first project">Nuestro primer proyecto</div>
+        <h2 id="project-name">NiuBot<em>.</em></h2>
+        <p data-en="We’re developing a companion robot for the home. Our aim is to make daily conversations and family video calls more accessible to older adults and people with disabilities.">Desarrollamos un robot de compañía para el hogar. Con NiuBot buscamos facilitar las conversaciones y videollamadas familiares a personas mayores y personas con discapacidad.</p>
+        <div class="project-actions">
+          <button type="button" class="pill ink" data-waitlist aria-haspopup="dialog" data-en="Join the waitlist">Anotarme en la lista de espera</button>
+          <a href="/niubot" data-en="Explore NiuBot (Spanish)">Conoce a NiuBot</a>
+        </div>
+      </div>
+      <a href="/niubot" class="project-picture"><img src="assets/familia.webp" loading="lazy" alt="Conoce a NiuBot, un robot de compañía para el hogar." data-alt-en="Discover NiuBot, a companion robot for the home." width="1448" height="1086"><span class="photo-light" aria-hidden="true"></span></a>
+    </section>
+    <section id="manifiesto" class="manifest" aria-labelledby="manifest-title">
+      <div class="shell section">
+        <div class="eyeline" data-en="Our manifesto">Nuestro manifiesto</div>
+        <h2 id="manifest-title" data-en="We believe true progress is measured by the lives we improve.">Creemos que el verdadero progreso se mide en las vidas que logramos mejorar.</h2>
+        <div class="actions">
+          <button type="button" data-watch class="pill ink"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch manifesto">Ver manifiesto</span></button>
+          <a href="assets/niumans.pdf" download="Niumans-Identidad-de-marca.pdf" class="download"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="Brand book (PDF, Spanish)">Identidad de marca (PDF)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="invite">
+        <div><div class="eyeline" data-en="Contact">Contacto</div>
+          <h2 data-en="Let’s talk.">Hablemos.</h2>
+          <p data-en="Tell us about your idea, a partnership or a challenge you'd like us to explore together.">Cuéntanos tu idea, una propuesta de colaboración o un reto que te gustaría resolver con nosotros.</p>
+        </div>
+        <button type="button" class="pill coral" data-contact><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Get in touch">Escríbenos</span></button>
+      </div>
+      <div class="baseline">
+        <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269" loading="lazy"></a>
+        <span lang="en">Intelligence that cares.</span>
+        <small data-en="© 2026 Niumans, Mexico">© 2026 Niumans, México</small>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="principles" class="panel" aria-labelledby="principle-title">
+    <div class="principle-top"><h2 id="principle-title" data-en="Mission, vision and values">Misión, visión y valores</h2><button type="button" class="close" aria-label="Cerrar" data-dismiss><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <h3 data-en="Mission">Misión</h3>
+    <p data-en="We create technology and intelligent robots that improve people’s quality of life, strengthen their relationships and offer them greater independence, well-being and companionship.">Creamos tecnología y robots inteligentes que mejoran la calidad de vida de las personas, fortalecen sus vínculos y les brindan mayor autonomía, bienestar y compañía.</p>
+    <h3 data-en="Vision">Visión</h3>
+    <p data-en="A future where the most extraordinary advances in artificial intelligence are within everyone’s reach and each person can live with greater freedom, dignity and connection to others.">Un futuro donde los avances más extraordinarios de la inteligencia artificial estén al alcance de todos y cada persona pueda vivir con mayor libertad, dignidad y conexión con los demás.</p>
+    <h3 data-en="Values">Valores</h3>
+    <dl>
+      <dt data-en="Humanity">Humanidad</dt><dd data-en="People are at the heart of every decision.">Las personas son el centro de cada decisión.</dd>
+      <dt data-en="Dignity">Dignidad</dt><dd data-en="Everyone deserves respect, autonomy and the freedom to choose.">Toda persona merece respeto, autonomía y capacidad de elección.</dd>
+      <dt data-en="Purposeful innovation">Innovación con propósito</dt><dd data-en="Every technological advance must make a real difference.">Cada avance tecnológico debe generar un beneficio real.</dd>
+      <dt data-en="Inclusion">Inclusión</dt><dd data-en="We design for different ages, abilities and circumstances.">Diseñamos para diferentes edades, capacidades y circunstancias.</dd>
+      <dt data-en="Responsibility">Responsabilidad</dt><dd data-en="We develop AI ethically, safely and transparently.">Desarrollamos inteligencia artificial de manera ética, segura y transparente.</dd>
+      <dt data-en="Excellence">Excelencia</dt><dd data-en="We strive to create extraordinary products, down to the smallest detail.">Aspiramos a crear productos extraordinarios, incluso en los detalles más pequeños.</dd>
+    </dl>
+  </dialog>
+  <dialog id="contact" class="panel" aria-labelledby="contact-title">
+    <button type="button" class="close" data-dismiss aria-label="Cerrar"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="eyeline" data-en="Contact">Contacto</div>
+    <h2 id="contact-title" data-en="Let’s talk.">Hablemos.</h2>
+    <p data-en="Choose a subject to start an email to the Niumans team.">Elige el tema para preparar tu correo al equipo de Niumans.</p>
+    <label for="topic" data-en="I’m interested in">Me interesa</label>
+    <div class="select"><select id="topic">
+      <option data-en="Partnering with Niumans">Colaborar con Niumans</option>
+      <option data-en="Sharing an idea">Compartir una idea</option>
+      <option data-en="Learning about NiuBot">Saber más sobre NiuBot</option>
+      <option data-en="Press and media">Prensa y medios</option>
+      <option data-en="Another topic">Otro tema</option>
+    </select></div>
+    <a class="pill ink" id="draft" href="mailto:hola@niumans.ai"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Open my email app">Abrir mi correo</span></a>
+    <div class="email"><span>hola@niumans.ai</span><button id="copy-btn" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copiar</span></button></div>
+  </dialog>
+  <dialog id="film" aria-label="Manifiesto de Niumans">
+    <div class="frame">
+      <img alt="" class="film-photo" width="1448" height="1086">
+      <span class="photo-light" aria-hidden="true"></span>
+      <div class="film-top"><img class="mark" src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269">
+        <button type="button" class="close" data-dismiss aria-label="Cerrar"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+      <div class="subtitle" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" class="step" id="back-scene" aria-label="Escena anterior"><svg aria-hidden="true"><use href="#skip-media"/></svg></button>
+        <button type="button" id="playing" aria-label="Pausar"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button type="button" class="step" id="next-scene" aria-label="Escena siguiente"><svg aria-hidden="true"><use href="#skip-media"/></svg></button>
+        <div class="frames"></div>
+        <button type="button" data-sound aria-pressed="false" aria-label="Activar sonido"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <!-- waitlist -->
+</body>
+</html>
