@@ -1,0 +1,56 @@
+/* Position the fibers inside each visible crop. The original photos, their
+   loading behavior and the interactive surfaces remain independent. */
+.human figure,.project-picture,.scene,.reel-photo{position:relative;overflow:hidden;isolation:isolate}
+.human figure{border-radius:24px}
+.human figure img{border-radius:0}
+.photo-light{
+  position:absolute;inset:0;display:block;overflow:hidden;
+  pointer-events:none;user-select:none;opacity:var(--luminance,.62);
+}
+.photo-light::before{
+  content:"";position:absolute;inset:auto auto var(--offset,0%) 0;
+  width:var(--spread,87%);height:var(--rise,42%);
+  background:url("assets/onda.svg") no-repeat left bottom/100% 100%;
+}
+.human .photo-light{--spread:91%;--rise:41%;--offset:-1.2%;--luminance:.60}
+.project-picture .photo-light{--spread:83%;--rise:32%;--offset:-.45%}
+.scene .photo-light{--spread:85%;--rise:29%;--luminance:.60}
+.hero-picture .photo-light{
+  --spread:min(36%,615px);--rise:25%;--offset:-2.55%;--luminance:.67;
+  transform:scaleX(-1)
+}
+.reel-photo .photo-light{--rise:35%;--spread:73%;--luminance:.57}
+/* In the manifesto the wave sits below the existing contrast fade. */
+.frame .photo-light{z-index:-2;--luminance:.72;--spread:57%;--rise:59%;transform:scaleX(-1)}
+#film[data-scene="presencia"] .photo-light{display:none}
+#film[data-scene="portada"] .photo-light{--spread:36%;--rise:46%}
+@media(max-width:1150px){
+  .human .photo-light{--rise:34%}
+}
+@media(max-width:760px),(max-width:1050px) and (max-aspect-ratio:1/1){
+  .human .photo-light{--rise:41%}
+}
+@media(max-width:740px){
+  .hero-picture .photo-light{--spread:48%;--rise:34%;--offset:-1%;transform:none}
+  .scene .photo-light{--spread:81%;--rise:35%}
+}
+@media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  .hero-picture .photo-light{--spread:29%;--rise:24%;--offset:-2.6%;transform:scaleX(-1)}
+}
+@media(max-width:559px){
+  .human figure{border-radius:20px}
+  .human .photo-light{--luminance:.66}
+  .hero-picture .photo-light{--spread:45%;--rise:33%;--offset:-1.5%}
+}
+@media(max-width:760px),(max-height:520px){
+  .frame .photo-light{height:75%;z-index:0;--spread:78%;--rise:47%}
+}
+@media(min-width:520px) and (max-height:520px) and (orientation:landscape){
+  .frame .photo-light{height:100%;width:48%;transform:none;--rise:40%}
+  #film[data-scene="portada"] .photo-light{--spread:62%;--rise:37%}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .project-picture .photo-light{transition:opacity .6s ease}
+  .project-picture:is(:hover,:focus-visible) .photo-light{opacity:.82}
+}
+@media(forced-colors:active){.photo-light{display:none}}
