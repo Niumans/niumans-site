@@ -88,13 +88,14 @@ all('[data-contact]').forEach(el=>el.onclick=()=>{resetCopy();draft();openDialog
 $('[data-values]').onclick=()=>openDialog($('#principles'));
 // A visual reading of the manifesto. Each passage can be replayed or held.
 const film=$('#film'),photo=$('.film-photo'),caption=$('.subtitle'),play=$('#playing');
+const manifestoTitle=$('#manifest-title');
 const scenes=[
  ['presencia','Creemos en un futuro donde la inteligencia artificial nos ayude a ser más humanos.','We believe in a future where artificial intelligence helps us be more human.'],
  ['una-tarde-de-lectura','Donde envejecer pueda significar seguir siendo independiente.','Where growing older can mean staying independent.'],
  ['charla','Donde una discapacidad encuentre cada vez menos barreras.','Where people with disabilities face fewer barriers.'],
  ['familia','Donde la distancia deje de ser un obstáculo para estar cerca.','Where distance no longer gets in the way of being close.'],
  ['mascotas','Donde cuidar a quienes amamos sea más sencillo.','Where caring for those we love is simpler.'],
- ['nosotros','Creemos que el verdadero progreso se mide en las vidas que logramos mejorar.','We believe true progress is measured by the lives we improve.'],
+ ['nosotros',manifestoTitle.textContent,manifestoTitle.dataset.en],
  ['portada','Por eso creamos inteligencia que escucha, aprende, acompaña y ayuda.','That’s why we create intelligence that listens, learns, keeps us company and helps.'],
  ['familia','Porque la tecnología más extraordinaria es aquella que hace posible una vida mejor.','Because the most extraordinary technology makes a better life possible.'],
  ['presencia','Somos Niumans.','We are Niumans.']
