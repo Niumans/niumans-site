@@ -1,0 +1,2749 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niumans</title>
+<script type="application/json" id="sapiensly-props">{"view": {"type": "string", "enum": ["home", "niubot"], "default": "home", "label": "Página", "description": "La página que abre el sitio: la portada de Niumans o NiuBot."}}</script>
+</head>
+<body id="inicio">
+<template id="view-home"><style>@font-face{font-family:DM;src:url(assets/dm-sans-regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(assets/dm-sans-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--dark:#020d10;--ink:#082c30;--sea:#061719;--light:#f7faf9;--accent:#ff806b;--gutter:7%;--mast:clamp(76px,6.3vw,84px);--content:1280px;font:100%/1.5 DM,Arial,sans-serif;color:var(--ink);background:#fff;scroll-behavior:smooth;scroll-padding-top:calc(var(--mast) - 12px);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+img{display:block;width:100%;height:auto}
+button,a,select{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{appearance:none;border:0;padding:0;background:none}
+a{text-decoration:none}
+svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f3725e;outline-offset:5px}
+::selection{background:#fb8a75;color:#052325}
+.skip{position:fixed;z-index:20;left:1rem;top:-8rem;background:white;padding:1rem}
+.skip:focus{top:1rem}
+.shell{width:calc(100% - 2 * var(--gutter));margin-inline:auto;max-width:var(--content)}
+header{position:fixed;z-index:6;top:0;left:0;right:0;color:var(--light);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.compact,header.open{background:rgba(2,15,18,.94);backdrop-filter:blur(22px);border-color:#ffffff14}
+.mast,.top-actions,nav,.language,.pill,.actions,.watch,.sensory,.explore,.media-controls,[data-sound],.download,.invite,.baseline,.email,#copy-btn,.film-top,.controls{display:flex;align-items:center}
+.mast{height:var(--mast);justify-content:space-between;transition:height .25s}
+.compact .mast{height:calc(var(--mast) - 12px)}
+.mark{display:block;width:clamp(150px,12vw,164px);margin-left:-4px;flex:none}
+nav{gap:clamp(25px,2.8vw,40px);font-size:clamp(.94rem,.8rem + .24vw,1rem);letter-spacing:-.015em}
+nav a{padding:10px 0;position:relative;transition:color .25s}
+nav a:hover,nav a.active,.language:hover,.watch:hover,[data-sound]:hover,[data-sound][aria-pressed=true]{color:var(--accent)}
+.top-actions{gap:clamp(20px,2.15vw,30px)}
+.lang{position:relative}
+.language{font-size:.92rem;gap:7px;min-height:44px}
+.language i,.select:after{display:block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 0 0 2px}
+#idiomas{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#113133;border:1px solid #ffffff24;border-radius:16px;padding:6px;box-shadow:0 12px 28px #0003}
+#idiomas button{display:block;width:100%;border-radius:10px;text-align:left;padding:9px 20px;font-size:.95rem}
+#idiomas button[aria-pressed=true]{color:#ff967e}
+#idiomas button:hover{background:#fff1}
+.burger{display:none}
+.pill,.watch,.download{display:inline-flex;justify-content:center;min-height:56px;gap:12px;font-size:1rem;line-height:1.25;letter-spacing:-.018em;font-weight:700}
+.pill{padding:16px 30px;border-radius:99px;transition:color .22s,background .22s,box-shadow .22s,transform .22s}
+.pill:hover{transform:translateY(-2px)}
+.talk{min-height:44px;font-weight:400;font-size:.975rem;padding:12px 24px;border:1px solid #e8f8f9a8}
+.talk:hover{color:#041f21;background:#f4fbfa}
+.coral{background:var(--accent);color:#081e20}
+.coral:hover{box-shadow:0 0 32px #ff775543;background:#ff9783}
+.ink{background:var(--ink);color:white}
+.ink:hover{background:#144e51}
+/* Keep the heading, artwork and controls on the same desktop grid. */
+.hero{isolation:isolate;background:var(--dark);color:var(--light);position:relative;min-height:min(100svh,clamp(680px,57vw,800px));padding-block:calc(var(--mast) + var(--safe-t) + 32px) calc(96px + var(--safe-b));display:flex;align-items:center;overflow:hidden}
+.stage{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 70% 60% at 78% 60%,#032425cc,transparent),radial-gradient(ellipse 45% 44% at 15% 99%,#04171999,transparent)}
+.identity{position:absolute;top:50%;left:calc(50% + min(23vw,336px));width:min(61vw,113svh,880px);aspect-ratio:4/3;transform:translate(-50%,-50%) scale(.92);mask-image:linear-gradient(to right,transparent,#000 15%,#000 90%,transparent 100%)}
+.identity img{height:100%;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 80%,transparent);animation:lift 7s ease-in-out infinite;will-change:transform}
+#dust{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+@keyframes lift{0%,100%{transform:translateY(1%)}50%{transform:translateY(-1%)}}
+.statement{pointer-events:none}
+h1,h2,h3{font-weight:700;line-height:1.06;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(4.75rem,1.5rem + 5.25vw,6.25rem);letter-spacing:-.076em;line-height:.994;margin-left:-.052em}
+em{font-style:normal;color:var(--accent)}
+.statement p{margin-top:clamp(23px,2vw,28px);font-size:clamp(1.1rem,.875rem + .36vw,1.1875rem);max-width:min(37vw,24em);color:#c8d6d7;letter-spacing:-.017em;line-height:1.52;text-wrap:pretty}
+.actions{gap:clamp(22px,2.45vw,32px);margin-top:clamp(28px,2.7vw,34px)}
+.actions>*{pointer-events:auto}
+.watch{transition:color .2s}
+.watch span:first-child,#motion,.model-motion,.close{display:grid;place-items:center;border:1px solid #eeffff75;border-radius:50%;width:42px;height:42px;transition:border-color .2s,background .2s}
+.watch span:first-child svg{width:18px}
+.watch:hover span:first-child{border-color:var(--accent)}
+.sensory{position:absolute;bottom:clamp(22px,4svh,36px);left:50%;transform:translateX(-50%);justify-content:space-between;color:#d3dfe0;font-size:.91rem}
+.explore,[data-sound]{gap:12px;min-height:44px}
+.explore b{display:block;width:18px;height:28px;border:1.5px solid;border-radius:14px;position:relative}
+.explore b:before{content:"";display:block;width:3px;height:6px;background:var(--accent);position:absolute;top:5px;left:50%;border-radius:8px;animation:scroll 2.8s ease-in-out infinite}
+@keyframes scroll{0%,100%,15%{transform:translate(-50%,0);opacity:1}70%{transform:translate(-50%,8px);opacity:0}85%{transform:translate(-50%,0);opacity:0}}
+.media-controls{gap:24px}
+[data-sound] svg{width:24px;height:24px}
+#motion svg,.model-motion svg{width:17px}
+#motion:hover,.model-motion:hover,.close:hover{background:#ffffff20;border-color:#ffffffcf}
+.paused .identity img,.paused .explore b:before{animation-play-state:paused}
+/* Company and research */
+.section{padding-block:clamp(76px,6.8vw,96px)}
+.eyeline{font-size:1rem;line-height:1.2;letter-spacing:-.015em;display:flex;align-items:center;gap:14px;font-weight:700}
+.eyeline:before{content:"";display:inline-block;background:#f36b52;height:3px;width:30px;border-radius:12px}
+h2{margin:22px 0 0;font-size:clamp(3.15rem,1.25rem + 3vw,3.875rem)}
+h3{font-size:clamp(2.1rem,1.12rem + 1.6vw,2.5rem)}
+.section p,.invite p,.panel p{font-size:clamp(1.1rem,.9rem + .27vw,1.125rem);color:#456163;line-height:1.57;letter-spacing:-.017em;text-wrap:pretty;margin-top:1.2em}
+#purpose{max-width:18.8em}
+.company em,.project em{color:#dd5d48}
+.human,.project,.technology .section{display:grid;align-items:center;grid-template-columns:1.08fr .92fr;gap:8%}
+.human{margin-top:clamp(48px,4.5vw,64px)}
+.human img,.project-picture{border-radius:24px;overflow:hidden}
+.human img,.project-picture img{aspect-ratio:4/3;object-fit:cover}
+.open-values{font-size:1.05rem;min-height:44px;font-weight:700;margin-top:1.3em;border-bottom:2px solid #ed755c;transition:color .2s}
+.open-values:hover,.download:hover,#copy-btn:hover{color:#ac412d}
+.technology,footer{background:var(--sea);color:var(--light)}
+.technology .section{grid-template-columns:.94fr 1.06fr;grid-template-rows:auto 1fr;gap:38px 5%;align-items:start}
+.tech-left h2 em{display:block}
+/* Keep “acompañamiento” on one line in narrow columns. */
+@media (min-width:761px) and (max-width:1100px) and (orientation:landscape){
+  .tech-left h2:lang(es){font-size:clamp(2rem,4.55vw,3.15rem)}
+}
+@media (max-width:340px){
+  .tech-left h2:lang(es){font-size:clamp(1.75rem,10vw,2.17rem)}
+}
+.model{position:relative;width:100%;grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:1.1}
+#form{position:absolute;inset:0;width:100%;height:100%}
+.model-motion{position:absolute;bottom:0;right:0}
+.choices{min-height:355px}
+article{border-top:1px solid #ffffff38}
+article:last-child{border-bottom:1px solid #ffffff38}
+article h3{font-size:clamp(1.35rem,1rem + .62vw,1.5rem)}
+article button{letter-spacing:-.04em;padding:22px 42px 22px 0;width:100%;position:relative;text-align:left;line-height:1.1;transition:color .25s}
+article button:hover{color:#92f6dd}
+article button:before,article button:after{content:"";width:20px;height:2px;background:var(--accent);position:absolute;right:3px;top:50%;transition:transform .3s}
+article button:after{transform:rotate(90deg)}
+article button[aria-expanded=true]:after{transform:rotate(0)}
+.choices p{color:#c7d7d6;margin:0 0 30px;font-size:clamp(1.05rem,.86rem + .3vw,1.125rem)}
+.project{grid-template-columns:.88fr 1.12fr}
+.project h2,.invite h2{font-size:clamp(4rem,1.5rem + 4vw,5rem)}
+.project .pill{margin-top:32px}
+.project-picture{display:block;transition:box-shadow .3s}
+.project-picture:hover{box-shadow:0 16px 40px #1633352e}
+.manifest{text-align:center;background:#fee8df}
+.manifest .eyeline,.manifest .actions{justify-content:center}
+.manifest h2{max-width:17em;margin:28px auto 36px;font-size:clamp(2.8rem,1rem + 3vw,3.625rem)}
+.invite{justify-content:space-between;padding:clamp(68px,6vw,84px) 0;gap:30px}
+.invite p{color:#c7d7d6;max-width:32em}
+.baseline{gap:25px;border-top:1px solid #ffffff30;padding:36px 0 48px}
+.baseline span,.baseline small{color:#c7d7d6;font-size:.94rem}
+.baseline small{margin-left:auto}
+/* Dialogs */
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;border-radius:26px;color:inherit;max-width:94vw;max-height:92svh}
+dialog::backdrop{background:#000d10c4;backdrop-filter:blur(10px)}
+.panel{width:540px;padding:48px 42px}
+.panel h2{font-size:clamp(2.1rem,4vw,3.4rem)}
+.panel p{font-size:1.05rem;margin-top:16px}
+.close{position:absolute;top:20px;right:20px;z-index:1}
+.panel .close{border-color:#10363944}
+.panel .close:hover{background:#f3f7f7}
+#principles{width:620px}
+#principles h2{margin:5px 42px 22px 0;font-size:2.3rem}
+dt{font-weight:700;font-size:1.1rem;margin:16px 0 3px}
+dd{color:#456163}
+label{display:block;margin:32px 0 7px;font-weight:700}
+.select{position:relative;margin:0 0 16px}
+select{appearance:none;width:100%;padding:15px 42px 15px 18px;border-radius:12px;border:1px solid #8a9fa1;background:#fff}
+.select:after{content:"";position:absolute;top:48%;right:22px;pointer-events:none}
+#draft{width:100%}
+.email{margin-top:20px;justify-content:space-between}
+#copy-btn{gap:6px;font-weight:700;padding:12px 0}
+#film{color:var(--light);background:var(--dark);width:min(94vw,142vh,1240px)}
+.frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/10}
+.film-photo,.frame:after{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
+.film-photo{object-position:50% 43%}
+#film[data-scene=portada] .film-photo{object-position:82% 50%}
+#film[data-scene=una-tarde-de-lectura] .film-photo{object-position:63% 43%}
+.frame:after{content:"";background:linear-gradient(to bottom,#000e11a8,transparent 25%,#000e1111 33%,#000e11cc 78%,#000e11 100%);z-index:-1}
+.film-top{position:absolute;top:5%;left:5%;right:5%;justify-content:space-between}
+.film-top .close{position:static;background:#00121466}
+.subtitle{position:absolute;bottom:17%;left:6%;right:6%;max-width:24em;line-height:1.1;font-size:clamp(1.6rem,3.5vw,3.2rem);text-wrap:balance;font-weight:700;letter-spacing:-.045em}
+.controls{position:absolute;bottom:3.5%;left:5%;right:5%;gap:14px}
+.controls button{min-height:44px;display:grid;place-items:center;min-width:36px}
+.frames{display:flex;flex:1;gap:6px}
+.frames button{min-width:0;position:relative;flex:1}
+.frames button:before,.frames button:after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;border-radius:10px;background:#fff5}
+.frames button:after{background:var(--accent);transform:scaleX(var(--progress,0));transform-origin:left}
+.frames button:hover:before{background:#ffffffe0}
+@media(max-width:1150px){
+  :root{--gutter:5%}
+  .actions{gap:22px}
+  .statement p{max-width:41vw}
+  nav{gap:22px}
+  .pill{padding:14px 23px}
+  .talk{padding:11px 20px}
+  .human,.project,.technology .section{column-gap:5%}
+  .human{grid-template-columns:1fr 1fr}
+  .human img{aspect-ratio:1}
+}
+:root{
+  --drawer-x:var(--gutter);--drawer-bg:#041517;--drawer-rule:#d3ffff21;--drawer-active:var(--accent);--drawer-fg:#f4faf9;--drawer-bar:var(--mast);
+  scroll-padding-top:calc(var(--mast) - 11px + var(--safe-t));
+}
+.statement p{text-wrap:balance}
+.step svg{width:20px}
+.step:disabled{opacity:.4;cursor:default}
+#back-scene svg{transform:rotate(180deg)}
+.controls button:not(.frames button){min-width:44px}
+.frame{touch-action:pan-y pinch-zoom}
+.principle-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-48px;z-index:2;background:white;padding:24px 0 18px;margin:-24px 0 0}
+.principle-top .close{position:static;flex:none;width:44px;height:44px}
+#principles h2{margin:0;text-align:left;font-size:clamp(1.65rem,4vw,2.25rem);text-wrap:balance}
+#principles h3{font-size:1.35rem;letter-spacing:-.03em;margin:1.1em 0 .4em;border-top:1px solid #cddcdd;padding-top:1em}
+#principles .principle-top+h3{margin-top:0}
+#principles p{margin-top:0}
+.locale,.locale>span,.locale>div{display:flex;align-items:center}
+.locale{border-top:1px solid var(--drawer-rule);padding-top:20px;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.locale>span{gap:9px;color:#cad9d9}
+.locale>div{background:#ffffff0e;border:1px solid #ffffff30;border-radius:60px;padding:2px}
+.locale button{font-size:.95rem;min-height:44px;padding-inline:17px;border-radius:40px}
+.locale button[aria-pressed=true]{background:#dff3ee;color:var(--ink);font-weight:700}
+.statement .actions{width:fit-content;max-width:100%;flex-wrap:wrap;row-gap:8px}
+.company .human,.project,.technology .section{min-width:0}
+.human>*,.project>*,.technology .section>*{min-width:0}
+@media(max-width:980px){
+  :root{--mast:76px;--gutter:max(5.8vw,calc(var(--safe-x) + 15px));scroll-padding-top:calc(var(--mast) + var(--safe-t))}
+  .compact .mast{height:var(--mast)}
+  .lang,header nav{display:none}
+  .top-actions{gap:clamp(10px,3.5vw,20px)}
+  .mast .mark,.drawer .mark{width:clamp(124px,37.5vw,164px);margin-left:-.8vw}
+  .talk.pill{padding:11px clamp(15px,4.5vw,24px);font-size:.96rem;min-height:44px}
+  .burger{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;width:44px;height:44px;margin-right:-10px}
+  .burger i{display:block;height:2px;border-radius:4px;width:24px;background:currentColor}
+  .hero{height:auto;min-height:min(100svh,925px);max-height:none;padding-block:calc(var(--mast) + 32px + var(--safe-t)) calc(97px + var(--safe-b))}
+  .identity{left:74.6%;width:min(61vw,116svh)}
+  .statement{padding-top:0}
+  h1{font-size:8.15vw;letter-spacing:-.07em}
+  .statement p{max-width:44vw;font-size:clamp(1rem,2.12vw,1.18rem)}
+  .statement .actions{max-width:48vw;column-gap:clamp(14px,2.5vw,22px)}
+  .pill,.watch{font-size:.98rem}
+  .watch{gap:9px}
+  .sensory{bottom:calc(22px + var(--safe-b))}
+  .actions{gap:22px}
+  h2{font-size:clamp(2.75rem,5.7vw,4rem)}
+  .section p,.invite p{font-size:1.05rem}
+  .invite .pill{flex:none}
+  .media-controls{gap:14px}
+  .model-motion,#motion{width:44px;height:44px}
+  .media-controls [data-sound]{min-width:44px;justify-content:center}
+  .human img{aspect-ratio:4/5}
+  .section{padding-block:clamp(65px,8vw,95px)}
+  .panel{max-height:calc(95dvh - var(--safe-t) - var(--safe-b))}
+}
+@media(max-width:850px){
+  .statement .actions{gap:12px}
+  .statement .actions .pill{padding:13px 18px}
+  .statement .actions>*{font-size:.94rem;min-height:50px}
+  .watch span:first-child{width:36px;height:36px}
+  .watch{gap:8px}
+}
+/* Phones, tablets in portrait and the wider screen of an unfolded phone. */
+@media(max-width:559px),(max-width:1050px) and (max-aspect-ratio:1/1){
+  .hero{
+    min-height:100svh;min-height:min(100svh,1330px);height:auto;max-height:none;
+    padding:calc(var(--mast) + var(--safe-t)) 0 calc(14px + var(--safe-b));display:flex;
+    gap:0;flex-direction:column;justify-content:space-evenly;
+    background:radial-gradient(ellipse 80% 44% at 50% 27%,#04282983,transparent),var(--dark)
+  }
+  .stage{position:relative;inset:auto;width:100%;height:min(75vw,41svh,535px);background:none;flex:none}
+  .identity{width:auto;max-width:117vw;height:133%;left:49%;top:52%;aspect-ratio:4/3;mask-image:linear-gradient(to right,transparent,#000 13%,#000 90%,transparent)}
+  .statement{position:relative;text-align:center;padding:clamp(8px,1.6svh,24px) 0 0}
+  h1{font-size:clamp(2.74rem,min(15.7vw,10svh),6.2rem);line-height:.993;margin:0;letter-spacing:-.069em}
+  .statement p{margin:clamp(16px,2.3svh,25px) auto 0;max-width:25em;color:#d1e0df;font-size:clamp(1.04rem,3.6vw,1.3rem);line-height:1.46}
+  .statement .actions,.actions{justify-content:center;gap:clamp(15px,5.4vw,30px);row-gap:5px;margin:clamp(22px,3.45svh,36px) auto 0}
+  .statement .actions{max-width:100%}
+  .statement .actions>*{font-size:clamp(.96rem,2.75vw,1.08rem);min-height:54px}
+  .statement .actions .pill{padding:14px clamp(19px,5.2vw,30px)}
+  .watch span:first-child{width:38px;height:38px}
+  .sensory{position:static;transform:none;margin:clamp(20px,3.5svh,40px) auto 0;font-size:.92rem}
+  .explore{gap:11px;color:#c9d7d9;min-height:48px}
+  .explore b{width:2px;height:26px;background:#d3fafa30;border:0;overflow:hidden}
+  .explore b:before{width:2px;height:12px;top:1px}
+  .media-controls{gap:0;position:relative;min-height:46px;border:1px solid #c1f2ec38;background:#eefefe07;border-radius:27px}
+  .media-controls [data-sound]{height:46px;min-width:49px;gap:9px;padding:0 13px 0 16px;border-radius:25px 0 0 25px}
+  .media-controls [data-sound] svg{width:21px}
+  .media-controls [data-sound] span{font-size:.875rem}
+  #motion{width:46px;height:46px;border:0;position:relative}
+  #motion:before{content:"";position:absolute;left:0;top:14px;height:18px;width:1px;background:#c1f2ec45}
+  #motion svg{width:18px;height:18px}
+}
+/* Short landscape viewports keep the artwork and text side by side. */
+@media(min-width:560px) and (max-width:840px) and (orientation:landscape),
+      (min-width:560px) and (max-height:540px) and (orientation:landscape){
+  :root{--gutter:max(4.7vw,calc(var(--safe-x) + 12px));--mast:clamp(56px,14svh,72px)}
+  .mast .mark,.drawer .mark{width:clamp(125px,18vw,154px)}
+  .hero{justify-content:center;padding-block:calc(var(--mast) + 12px + var(--safe-t)) calc(65px + var(--safe-b));height:auto;min-height:100svh;max-height:none}
+  .statement{padding-top:0}
+  .identity{width:min(57vw,115svh);left:calc(50% + min(24.5vw,336px));top:50%}
+  h1{font-size:clamp(2.45rem,min(8.2vw,13.5svh),4.35rem);line-height:.99;letter-spacing:-.066em}
+  .statement p{margin-top:clamp(10px,3.6svh,20px);max-width:47vw;font-size:1rem;line-height:1.32;text-wrap:pretty}
+  .statement .actions{margin-top:clamp(14px,4svh,22px);max-width:52vw;gap:12px}
+  .statement .actions>*{font-size:.92rem;min-height:46px}
+  .statement .actions .pill{padding:12px 16px}
+  .watch{gap:7px}
+  .watch span:first-child{width:34px;height:34px}
+  .sensory{bottom:calc(7px + var(--safe-b));font-size:.88rem}
+  .explore b{height:24px;width:16px}
+  .media-controls{gap:14px}
+  .model-motion,#motion{width:44px;height:44px}
+  .locale{padding-top:10px}
+}
+@media(min-width:560px) and (max-width:628px) and (orientation:landscape){
+  .statement .actions{gap:10px;max-width:55vw}
+  .statement .actions .pill{padding-inline:12px}
+  .statement .actions>*{font-size:.875rem}
+  .watch span:first-child{width:29px;height:29px}
+}
+@media(max-width:760px),(max-width:1050px) and (max-aspect-ratio:1/1){
+  .human,.project,.technology .section{grid-template-columns:minmax(0,1fr);gap:32px}
+  .human{margin-top:clamp(28px,6vw,46px)}
+  .human img{aspect-ratio:4/3}
+  .human>div,.project-copy{max-width:34em}
+  .technology .section{grid-template-rows:auto;gap:16px}
+  .tech-left h2 em{display:inline}
+  .model{grid-column:auto;grid-row:auto;width:100%;max-width:530px;aspect-ratio:1.44;margin:auto}
+  .model-motion{bottom:10px}
+  .choices{min-height:0}
+  .choices p{font-size:1.04rem;line-height:1.48;margin-bottom:23px}
+  article button{padding:21px 34px 21px 0;line-height:1.2}
+  .invite{align-items:start;flex-direction:column}
+  .baseline{flex-wrap:wrap;gap:16px}
+  .baseline small{width:100%;margin:0}
+  .manifest h2,h2{font-size:clamp(2.17rem,8.85vw,3.55rem);text-wrap:balance;letter-spacing:-.049em}
+  .manifest h2{margin:28px auto 32px}
+  .project h2,.invite h2{font-size:clamp(3rem,13.45vw,5.8rem)}
+  .project .pill,.invite .pill{min-height:54px;padding-inline:28px}
+  .project .pill{margin-top:24px}
+  .open-values{margin-top:16px}
+  .invite{padding-block:58px;gap:22px}
+  .baseline{padding:28px 0 34px}
+}
+@media(max-width:559px){
+  :root{--mast:clamp(64px,8.8svh,76px);--gutter:5.65vw}
+  .hero{justify-content:space-evenly}
+  .stage{height:clamp(164px,min(75vw,37svh),386px)}
+  .identity{height:auto;width:min(114vw,59svh);max-width:none;top:53%}
+  .statement{padding-top:clamp(12px,2svh,20px)}
+  .statement p{line-height:1.47;max-width:23em;font-size:clamp(1rem,4.28vw,1.14rem)}
+  .watch{gap:8px}
+  .section{padding-block:clamp(52px,14vw,68px)}
+  .eyeline{font-size:.95rem;gap:10px}
+  .eyeline:before{width:24px}
+  h2{margin-top:20px}
+  .section p,.invite p{margin-top:1em;line-height:1.53}
+  .choices p{margin-top:0}
+  .manifest .actions{flex-direction:column;gap:6px}
+  .manifest .pill{padding-inline:25px}
+  .human img,.project-picture{border-radius:20px}
+  .human h3{font-size:clamp(1.85rem,7.8vw,2.4rem);letter-spacing:-.05em}
+  .baseline{display:grid;grid-template-columns:1fr;gap:10px}
+  .panel{padding:28px 23px max(26px,calc(var(--safe-b) + 18px));width:100%;max-width:100%;max-height:calc(92dvh - var(--safe-t));margin:auto 0 0;inset:auto 0 0;border-radius:24px 24px 0 0}
+  .panel .close{right:16px;top:16px}
+  .panel h2{margin-top:26px;font-size:2.45rem}
+  #principles{width:100%;padding-top:0}
+  .principle-top{top:0;padding:22px 0 16px;margin:0}
+  #principles h2{font-size:1.58rem}
+  #principles h3{margin-top:.85em;padding-top:.85em}
+  #contact label{margin-top:22px}
+  #contact .email{margin-top:14px}
+}
+@media(max-width:389px){
+  .statement .actions{gap:12px}
+  .statement .actions>*{min-height:50px;font-size:.935rem}
+  .statement .actions .pill{padding-inline:17px}
+  .watch span:first-child{width:34px;height:34px}
+  .mast .mark,.drawer .mark{width:clamp(110px,36vw,142px)}
+  .talk.pill{padding-inline:14px}
+  .sensory{font-size:.875rem}
+  .media-controls [data-sound]{padding-inline:13px 10px}
+}
+@media(max-width:354px){
+  .mast .mark,.drawer .mark{width:34.5vw}
+  .top-actions{gap:8px}
+  .talk.pill{font-size:.9rem;padding-inline:12px}
+  .statement .actions{gap:10px}
+  .statement .actions>*{font-size:.875rem}
+  .statement .actions .pill{padding-inline:12px}
+  .watch span:first-child{width:30px;height:30px}
+  .watch{gap:6px}
+  .media-controls [data-sound] span{display:none}
+  .locale button{padding-inline:11px}
+  .locale>span svg{display:none}
+}
+@media(max-height:710px) and (max-width:559px){
+  .stage{height:clamp(140px,33svh,235px)}
+  .identity{width:min(108vw,54svh)}
+  .statement{padding-top:9px}
+  .statement p{margin-top:12px;line-height:1.39}
+  .statement .actions{margin-top:18px}
+  .sensory{margin-top:14px}
+  .hero{padding-bottom:calc(8px + var(--safe-b))}
+}
+@media(max-width:310px){
+  .statement .actions{flex-direction:column;gap:0}
+  .stage{height:29svh}
+  .identity{width:min(106vw,47svh)}
+  .talk.pill{padding-inline:9px}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:559px){
+  .panel[open]{animation:slide .23s cubic-bezier(.16,.7,.2,1)}
+  @keyframes slide{from{opacity:.6;transform:translateY(32px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *{transition:none!important}
+}
+/* Dedicated thumb controls and separate progress strip for the manifesto. */
+@media(max-width:760px),(max-height:520px){
+  #film{width:min(96vw,620px);max-width:calc(100vw - 2 * var(--safe-x) - 16px);max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 16px);border-radius:21px;overscroll-behavior:contain}
+  .frame{aspect-ratio:auto;min-height:min(85svh,130vw,740px);display:flex;flex-direction:column;justify-content:space-between;gap:0;background:#031416}
+  .film-photo,.frame:after{height:75%;z-index:0}
+  /* Keep the reader, her dog and the robot together in the mobile crop. */
+  #film[data-scene=una-tarde-de-lectura] :is(.film-photo,.photo-light),
+  #film[data-scene=una-tarde-de-lectura] .frame:after{max-height:min(90vw,580px)}
+  .frame:after{background:linear-gradient(#00101295 0%,transparent 26%,transparent 41%,#031416b0 78%,#031416 100%)}
+  .film-top,.subtitle,.controls{position:relative;inset:auto;z-index:1}
+  .film-top{padding:14px 6% 0}
+  .film-top .mark{width:clamp(112px,32vw,146px)}
+  .film-top .close{width:44px;height:44px;margin-right:-4px}
+  .subtitle{font-size:clamp(1.4rem,6.1vw,2.16rem);line-height:1.13;letter-spacing:-.035em;margin:auto 0 0;max-width:none;padding:24% 6% 0;text-wrap:pretty;text-shadow:0 2px 8px #0210118c}
+  .controls{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:0 10px;padding:0 6% 18px}
+  .controls .frames{grid-row:1;grid-column:1/-1;gap:4px}
+  .controls>button{border-radius:40px;justify-self:center;width:46px;height:46px}
+  .controls #playing{background:#e3f4ef;color:var(--ink);height:50px;width:50px}
+  .controls [data-sound]{justify-self:end;border:1px solid #ffffff54}
+  #film[data-scene=presencia] .film-photo{height:63%;object-fit:cover}
+  #film[data-scene=presencia] .frame:after{height:64%;background:linear-gradient(#02141675,transparent 27%,transparent 48%,#031416 100%)}
+  .controls button:not(.frames button):active{background:#ff816b;color:var(--ink)}
+}
+@media(min-width:520px) and (max-height:520px) and (orientation:landscape){
+  #film{width:min(95vw,910px);border-radius:18px}
+  .frame{display:grid;grid-template-columns:.86fr 1.14fr;grid-template-rows:auto 1fr auto;min-height:min(92svh,440px)}
+  .film-top,.subtitle,.controls{grid-column:2}
+  .film-top{padding:8px 7% 0}
+  .film-photo,.frame:after,#film[data-scene=presencia] .film-photo,#film[data-scene=presencia] .frame:after{height:100%;width:48%}
+  .frame:after,#film[data-scene=presencia] .frame:after{background:linear-gradient(90deg,transparent 80%,#031416)}
+  #film[data-scene=una-tarde-de-lectura] :is(.film-photo,.photo-light),
+  #film[data-scene=una-tarde-de-lectura] .frame:after{max-height:min(41vw,390px);margin-block:auto}
+  #film[data-scene=una-tarde-de-lectura] .frame:after{background:linear-gradient(90deg,transparent 90%,#031416)}
+  .subtitle{margin:auto 0;font-size:clamp(1.14rem,3vw,1.7rem);padding:8px 7% 0;line-height:1.16}
+  .controls{padding:0 7% 12px}
+  .controls .frames{gap:3px}
+}
+@media(min-width:761px) and (max-height:650px) and (min-height:521px){
+  .subtitle{font-size:clamp(1.5rem,4.8svh,2.15rem);bottom:21%}
+}
+@media(max-width:409px){
+  .statement .actions{column-gap:clamp(10px,3.5vw,15px);row-gap:5px}
+  .statement .actions>*{min-height:50px;font-size:clamp(.875rem,3.93vw,.96rem)}
+  .statement .actions .pill{padding-inline:clamp(12px,calc(15vw - 39px),21px)}
+  .watch span:first-child{width:34px;height:34px}
+}
+@media(max-width:367px){
+  .statement .actions{gap:10px}
+  .statement .actions .pill{padding-inline:12px}
+  .watch span:first-child{width:32px;height:32px}
+  .watch{gap:7px}
+}
+@media(max-width:337px){
+  .statement .actions .pill{padding-inline:10px}
+  .statement .actions{gap:9px}
+  .watch span:first-child{width:26px;height:26px}
+  .watch span:first-child svg{width:14px}
+  .watch{gap:5px}
+  .statement .actions>*{min-height:46px}
+}
+@media(max-width:559px) and (max-height:610px){
+  :root{--mast:58px}
+  .stage{height:28svh}
+  .identity{width:min(106vw,45svh)}
+  .statement{padding-top:6px}
+  h1{font-size:clamp(2.6rem,min(15.7vw,8.65svh),3.2rem)}
+  .statement .actions{margin-top:14px}
+  .sensory{margin-top:12px}
+}
+@media(min-width:405px) and (max-width:559px) and (max-height:819px){
+  .stage{height:33svh}
+  .identity{width:min(106vw,54svh)}
+  .statement .actions,.sensory{margin-top:21px}
+}
+@media(min-width:560px) and (max-width:1050px) and (max-aspect-ratio:1/1) and (max-height:960px){
+  .stage{height:35svh}
+  .statement p{font-size:1.125rem;margin-top:16px}
+  h1{font-size:clamp(3rem,9.1svh,5.5rem)}
+  .statement .actions,.sensory{margin-top:clamp(14px,2.65svh,24px)}
+  .statement{padding-top:12px}
+}
+@media(min-width:560px) and (max-height:360px){
+  .hero{padding-block:calc(var(--mast) + 6px + var(--safe-t)) calc(12px + var(--safe-b))}
+  .sensory{justify-content:flex-end;width:auto;right:var(--gutter);left:auto;transform:none}
+  .sensory .explore,.media-controls [data-sound] span{display:none}
+  .identity{width:min(53vw,95svh)}
+  .media-controls{gap:10px}
+  .media-controls [data-sound]{border:1px solid #eeffff75;border-radius:50%}
+  .statement .actions{margin-top:10px}
+}
+
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin-top:clamp(24px,2.4vw,32px)}
+.project .project-actions .pill{margin:0;padding:14px clamp(18px,1.7vw,26px)}
+.project-actions a{display:inline-flex;align-items:center;font-weight:700;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;letter-spacing:-.02em}
+.project-actions a:hover{color:#126469}
+@media(max-width:505px){
+  .project-actions{align-items:stretch;flex-direction:column;gap:4px}
+  .project-actions a{justify-content:center}
+}
+/* Common gesture and focus behavior for Niumans and NiuBot */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{padding-top:var(--safe-t)}
+button,a,summary{touch-action:manipulation}
+button:active,.pill:active,summary:active{opacity:.78}
+:where(h1,h2,h3,p,a,button,dl,summary){overflow-wrap:break-word}
+dialog{overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
+dialog.drawer{
+  position:fixed;inset:0 0 auto;margin:0 auto;padding:var(--safe-t) var(--drawer-x) max(24px,var(--safe-b));
+  background:var(--drawer-bg);color:var(--drawer-fg);width:100%;max-width:none;border-radius:0 0 24px 24px;
+  max-height:calc(100dvh - 12px);overflow:auto;box-shadow:0 22px 65px #00121228;
+}
+.drawer::backdrop{background:#00101399;backdrop-filter:blur(10px)}
+.drawer-bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--drawer-bar)}
+.drawer-bar>a,.mast .mark,.bar .logo{min-height:44px;display:flex;align-items:center}
+.drawer-close{height:46px;width:46px;display:grid;place-items:center;border-radius:50%;margin-right:-10px}
+.drawer-close svg{height:25px;width:25px}
+.drawer nav{display:grid;position:static;gap:0;max-height:none;padding:0;box-shadow:none;border:none;background:transparent}
+.drawer nav a{display:flex;align-items:center;border-top:1px solid var(--drawer-rule);min-height:58px;padding:.62em 0;font-size:clamp(1.22rem,5.9vw,1.65rem);letter-spacing:-.035em;line-height:1.23;white-space:normal}
+.drawer nav a:after{display:none}
+.drawer nav a[aria-current]{color:var(--drawer-active)}
+.drawer nav a[aria-current]:before{content:'';display:block;border-radius:6px;height:20px;width:3px;background:currentColor;margin-right:12px}
+@media(min-width:640px),(max-height:460px) and (min-width:480px){
+  .drawer nav{grid-template-columns:1fr 1fr;column-gap:6%}
+  .drawer nav a{font-size:1.25rem;min-height:50px}
+}
+@media(max-height:410px){dialog.drawer{padding-bottom:max(12px,var(--safe-b))}}
+@media(prefers-reduced-motion:no-preference){
+  .drawer[open]{animation:unfold .23s cubic-bezier(.16,.7,.2,1)}
+  @keyframes unfold{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+}
+@media(max-width:600px){
+  .email{flex-wrap:wrap;gap:0 8px}
+  .email button{min-height:44px}
+  select{font-size:1rem;text-overflow:ellipsis;min-width:0}
+  .select,.choose{min-width:0}
+  dialog:not(.drawer) .close{width:44px;height:44px;min-width:44px;min-height:44px}
+  footer{padding-bottom:var(--safe-b)}
+  .pill,.watch{min-height:48px}
+}
+@media(hover:none){
+  a,button,summary{-webkit-tap-highlight-color:#ed79612b}
+  .pill:hover{transform:none}
+}
+/* All the strands run across the whole visible photograph. Only the
+   height and baseline change to suit the subject and the crop. */
+.human figure,.project-picture,.scene,.reel-photo{position:relative;overflow:hidden;isolation:isolate}
+.human figure{border-radius:24px}
+.human figure img{border-radius:0}
+.photo-light{
+  --wave:url("assets/onda.svg");
+  position:absolute;inset:0;display:block;overflow:hidden;
+  pointer-events:none;user-select:none;opacity:var(--luminance,.62);
+}
+.photo-light::before,.light-glint{
+  content:"";position:absolute;inset:auto 0 var(--offset,0%) 0;
+  width:100%;height:var(--rise,42%);
+}
+.photo-light::before{
+  background:var(--wave) no-repeat center bottom/100% 100%;
+}
+.human .photo-light{--rise:39%;--offset:-1.2%;--luminance:.60}
+.project-picture .photo-light{--rise:31%;--offset:-.55%}
+.scene .photo-light{--rise:29%;--luminance:.60}
+.hero-picture .photo-light{
+  z-index:1;--rise:23%;--offset:-1.45%;--luminance:.58;
+  transform:scaleX(-1)
+}
+.reel-photo .photo-light{--rise:32%;--luminance:.55}
+/* The manifesto accent sits between the photo and its caption. */
+.frame .photo-light{z-index:0;--luminance:.32;--rise:21%;--offset:8%;transform:scaleX(-1)}
+#film[data-scene="presencia"] .photo-light{display:none}
+@media(max-width:1150px){
+  .human .photo-light{--rise:34%}
+}
+@media(max-width:760px),(max-width:1050px) and (max-aspect-ratio:1/1){
+  .human .photo-light{--rise:39%}
+}
+@media(max-width:740px){
+  .hero-picture .photo-light{--rise:22%;--offset:-1.3%;transform:none}
+  .scene .photo-light{--rise:32%}
+}
+@media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  .hero-picture .photo-light{--rise:20%;--offset:-1.25%;transform:scaleX(-1)}
+}
+@media(max-width:559px){
+  .human figure{border-radius:20px}
+  .human .photo-light{--luminance:.66}
+  .hero-picture .photo-light{--rise:19%;--offset:-1.1%;--luminance:.65}
+}
+@media(max-width:760px),(max-height:520px){
+  .frame .photo-light{height:75%;--luminance:.73;--rise:39%;--offset:7%}
+}
+@media(min-width:520px) and (max-height:520px) and (orientation:landscape){
+  /* The landscape viewer places its photo and its copy side by side. */
+  .frame .photo-light{height:100%;width:48%;transform:none;--rise:34%;--offset:0%;--luminance:.58}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .project-picture .photo-light{transition:opacity .6s ease}
+  .project-picture:is(:hover,:focus-visible) .photo-light{opacity:.78}
+}
+@media(forced-colors:active){.photo-light{display:none}}
+
+/* Horizontal and vertical motion are out of phase. Overscan keeps
+   the filaments flush with both edges throughout the sway. */
+.light-glint{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .photo-light{--phase:-1.7s}
+  .project-picture .photo-light,.scene .photo-light{--phase:-3.8s}
+  .photo-light::before,.light-glint{
+    transform-origin:50% 100%;
+    animation:wave-drift 9s ease-in-out var(--phase) infinite,
+              wave-rise 9s ease-in-out calc(var(--phase) - 2.25s) infinite;
+    animation-play-state:var(--wave-state,running);
+  }
+  .hero-picture .photo-light{--drift:min(3.1%,32px)}
+  @keyframes wave-drift{
+    0%,100%{translate:calc(-1 * var(--drift,3.1%)) 0}
+    50%{translate:var(--drift,3.1%) 0}
+  }
+  @keyframes wave-rise{
+    0%,100%{transform:scale(1.068,.86)}
+    50%{transform:scale(1.08,1.14)}
+  }
+
+  /* The moving light is masked by the same artwork as the colored
+     wave. Only the filaments and their halo pick up the highlight. */
+  @supports (mask-image:linear-gradient(white,transparent)) or (-webkit-mask-image:linear-gradient(white,transparent)){
+    .light-glint{
+      display:block;
+      -webkit-mask:var(--wave) center bottom/100% 100% no-repeat;
+      mask:var(--wave) center bottom/100% 100% no-repeat;
+    }
+    .light-glint::before{
+      content:"";position:absolute;inset:0 auto 0 0;width:36%;
+      background:radial-gradient(ellipse 50% 48% at 50% 72%,#fff 0%,#fff 11%,#efffff85 38%,#efffff00 100%);
+      animation:wave-pass 5.8s linear var(--phase) infinite;
+      animation-play-state:var(--wave-state,running);
+    }
+  }
+  @keyframes wave-pass{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(280%)}
+  }
+  .paused main .photo-light,
+  html:has(dialog[open]) main .photo-light,
+  dialog:not(.is-playing) .photo-light{--wave-state:paused}
+}
+#waitlist{
+  width:min(100% - 32px,480px);max-height:calc(100dvh - 32px - var(--safe-t));overflow-y:auto;
+  padding:36px 38px 34px;color:#0b2c30;background:#fff;border:0;border-radius:26px;
+  box-shadow:0 16px 120px #02181c26;scroll-padding-block:16px;
+}
+#waitlist .close{
+  position:absolute;top:19px;right:19px;width:44px;height:44px;
+  border:none;background:#f2f6f5;color:#103639;
+}
+#waitlist .close:hover{background:#e5efed}
+#waitlist .close svg{width:20px;height:20px}
+.wait-brand{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:-.025em;font-size:1.125rem}
+.wait-brand img{width:38px;height:38px;margin:-5px 0 -5px -4px}
+#wait-title{font-size:clamp(2rem,7.7vw,2.7rem);line-height:1.07;margin:24px 0 0;letter-spacing:-.055em;text-wrap:balance}
+#wait-title:focus{outline:none}
+.wait-dot{color:#ec664f}
+#waitlist p{font-size:1.0625rem;line-height:1.5;letter-spacing:-.012em;color:#415f61;margin:12px 0 0;text-wrap:pretty}
+#waitlist label{display:block;font-weight:700;font-size:1rem;margin:24px 0 7px}
+#wait-email{
+  width:100%;padding:13px 15px;font:inherit;font-size:1rem;color:#0b2c30;
+  border:1px solid #8ba4a2;border-radius:12px;background:white;scroll-margin:24px;
+}
+#wait-email::placeholder{color:#617778}
+#wait-email:focus{outline:3px solid #16878024;outline-offset:1px;border-color:#15716e}
+#wait-email[aria-invalid]{outline-color:#ec664f2e;border-color:#b33326}
+#waitlist #wait-error{font-size:.9375rem;color:#a63223;margin-top:7px}
+#wait-error:empty{display:none}
+#waitlist .wait-submit{
+  width:100%;color:white;background:#0b2c30;padding:14px 16px;min-height:54px;
+  margin-top:19px;font-size:1rem;
+}
+#waitlist .wait-submit:hover{background:#1b494b}
+#waitlist .wait-submit:disabled{opacity:.7;cursor:progress}
+#waitlist #wait-purpose{font-size:.875rem;line-height:1.45;text-align:center;margin:16px auto 0;color:#4b6264;text-wrap:balance}
+#wait-purpose a{color:#0b4446;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:559px){
+  #waitlist{
+    inset:auto 0 0;margin:auto 0 0;width:100%;max-width:100%;
+    padding:26px clamp(20px,6vw,32px) max(26px,calc(var(--safe-b) + 18px));
+    max-height:calc(100dvh - 12px - var(--safe-t));border-radius:24px 24px 0 0;
+  }
+  #waitlist .close{top:16px;right:16px}
+  #waitlist .wait-submit{padding-inline:10px}
+  #wait-title{font-size:clamp(2rem,9.5vw,2.6rem)}
+}
+@media(max-height:520px){
+  #waitlist{padding:22px 24px}
+  #waitlist .close{top:10px;right:12px}
+  #waitlist p,#waitlist label,#waitlist .wait-submit,#waitlist #wait-purpose{margin-top:10px}
+  #wait-title{font-size:1.9rem;margin-top:12px}
+}
+</style>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.95c0-1.1.9-1.6 1.9-1l11.5 7.1c1 .6 1 1.35 0 1.95L8.7 20.05c-1 .6-1.9.2-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.4 5.5v13m7.2-13v13" stroke-width="3"/></symbol>
+    <symbol id="skip-media" viewBox="0 0 24 24"><path d="M5 5q0-1.5 1.3-.7l10 7q1 .7 0 1.4l-10 7Q5 20.5 5 19Z" fill="currentColor" stroke="none"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.4" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 6.5 7.2 6a2.2 2.2 0 0 0 2.6 0l7.2-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6Q3 3 3 6v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="sound" viewBox="0 0 28 24"><path d="M2 10v4M8 5v14M14 2v20M20 7v10M26 10v4" stroke-width="2"/></symbol>
+  </svg>
+  <a href="#empresa" class="skip" data-en="Skip to content">Ir al contenido</a>
+  <header>
+    <div class="shell mast">
+      <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269"></a>
+      <nav id="menu" aria-label="Navegación principal">
+        <a href="#empresa" data-en="Company">Empresa</a>
+        <a href="#tecnologia" data-en="Technology">Tecnología</a>
+        <a href="#proyectos" data-en="Projects">Proyectos</a>
+        <a href="#manifiesto" data-en="Manifesto">Manifiesto</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang">
+          <button type="button" class="language" aria-label="Cambiar idioma" aria-controls="idiomas" aria-expanded="false"><svg aria-hidden="true"><use href="#globe"/></svg><span>ES</span><i></i></button>
+          <div id="idiomas" hidden><button lang="es" data-lang="es" aria-pressed="true">Español</button><button lang="en" data-lang="en" aria-pressed="false">English</button></div>
+        </div>
+        <button class="talk pill" data-contact data-en="Let’s talk">Hablemos</button>
+        <button type="button" class="burger" aria-controls="menu" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <dialog class="drawer" id="drawer" aria-label="Menú principal">
+    <div class="drawer-bar">
+      <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269"></a>
+      <button type="button" aria-label="Cerrar menú" class="drawer-close"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div class="locale">
+        <span><svg aria-hidden="true"><use href="#globe"/></svg><span data-en="Language">Idioma</span></span>
+        <div><button type="button" lang="es" data-lang="es" aria-pressed="true">Español</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></div>
+      </div>
+    </div>
+  </dialog>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="stage" aria-hidden="true">
+        <div class="identity"><img width="1448" height="1086" alt="" src="assets/presencia.webp" fetchpriority="high"></div>
+        <canvas id="dust"></canvas>
+      </div>
+      <div class="shell statement">
+        <h1 id="headline"><span data-en="Intelligence">Inteligencia</span> <br><span data-en="that">que</span> <em data-en="cares.">cuida.</em></h1>
+        <p data-en="We’re an AI and robotics company creating new ways to care for each other and stay close.">Somos una empresa de inteligencia artificial y robótica que crea nuevas formas de cuidar y estar cerca.</p>
+        <div class="actions">
+          <a class="pill coral" href="#empresa" data-en="About Niumans">Conoce Niumans</a>
+          <button class="watch" type="button" data-watch><span><svg aria-hidden="true"><use href="#play"/></svg></span><span data-en="Watch manifesto">Ver manifiesto</span></button>
+        </div>
+      </div>
+      <div class="shell sensory">
+        <a class="explore" href="#empresa"><b aria-hidden="true"></b><span data-en="Explore">Explorar</span></a>
+        <div class="media-controls">
+          <button type="button" data-sound aria-pressed="false"><svg aria-hidden="true"><use href="#sound"/></svg><span>Activar sonido</span></button>
+          <button type="button" id="motion" aria-label="Pausar animación" title="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="section shell company" id="empresa" aria-labelledby="purpose">
+      <div class="eyeline" data-en="Our purpose">Nuestro propósito</div>
+      <h2 id="purpose"><span data-en="We bring the best of artificial intelligence to">Ponemos lo mejor de la inteligencia artificial al servicio de</span> <em data-en="what makes us human.">lo que nos hace humanos.</em></h2>
+      <div class="human">
+        <figure><img loading="lazy" width="1448" height="1086" src="assets/una-mano-que-acompana.webp" alt="Una mano robótica sostiene con delicadeza la mano de una persona mayor." data-alt-en="A robotic hand gently holds an older person’s hand."><span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span></figure>
+        <div>
+          <h3 data-en="Closer together, better cared for.">Más unidos, mejor cuidados.</h3>
+          <p data-en="There’s something deeply human about wanting to be close to the people we love.">Hay algo profundamente humano en querer estar cerca de quienes amamos.</p>
+          <p data-en="At Niumans, we develop AI and robotics to offer companionship, help people stay independent, and bring peace of mind to those caring for loved ones, even from afar.">En Niumans desarrollamos inteligencia artificial y robótica para brindar compañía, preservar la autonomía y dar tranquilidad a quienes desean cuidar de sus seres queridos, incluso a la distancia.</p>
+          <button type="button" class="open-values" data-values data-en="Mission, vision and values">Misión, visión y valores</button>
+        </div>
+      </div>
+    </section>
+    <section class="technology" id="tecnologia" aria-labelledby="tech-title">
+      <div class="shell section">
+        <div class="tech-left">
+          <div class="eyeline" data-en="Technology">Tecnología</div>
+          <h2 id="tech-title"><span data-en="How we build">Cómo creamos</span> <em data-en="companionship.">acompañamiento.</em></h2>
+        </div>
+        <div class="model">
+          <canvas id="form" aria-hidden="true"></canvas>
+          <button type="button" class="model-motion" aria-label="Pausar animación"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+        <div class="choices">
+          <article>
+            <h3><button type="button" data-shape="0" aria-expanded="true" aria-controls="ai" data-en="Empathetic AI">Inteligencia artificial empática</button></h3>
+            <p id="ai" data-en="We develop AI that aims to understand each person’s circumstances, emotions, and needs so that interactions feel more natural, thoughtful, and meaningful.">Desarrollamos inteligencia artificial que busca comprender el contexto, las emociones y las necesidades de cada persona para ofrecer interacciones más naturales, sensibles y significativas.</p>
+          </article>
+          <article>
+            <h3><button type="button" data-shape="1" aria-expanded="false" aria-controls="robotics" data-en="Social robotics">Robótica social</button></h3>
+            <p id="robotics" data-en="We combine AI, perception, and movement to create robots that show they’re paying attention, convey warmth, and become companions in everyday life." hidden>Integramos inteligencia artificial, percepción y movimiento para crear robots capaces de expresar atención, transmitir cercanía y convertirse en compañeros de la vida cotidiana.</p>
+          </article>
+          <article>
+            <h3><button type="button" data-shape="2" aria-expanded="false" aria-controls="inclusive" data-en="Personalized care">Cuidado personalizado</button></h3>
+            <p id="inclusive" data-en="We design intelligent systems that adapt to each person’s preferences, abilities, and routines, supporting their independence, well-being, and connection with the people they love." hidden>Diseñamos sistemas inteligentes que se adaptan a las preferencias, capacidades y rutinas de cada persona, favoreciendo su autonomía, bienestar y conexión con quienes ama.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="project shell section" id="proyectos" aria-labelledby="project-name">
+      <div class="project-copy">
+        <div class="eyeline" data-en="Our first project">Nuestro primer proyecto</div>
+        <h2 id="project-name">NiuBot<em>.</em></h2>
+        <p data-en="We’re developing a companion robot for the home. Our aim is to make daily conversations and family video calls more accessible to older adults and people with disabilities.">Desarrollamos un robot de compañía para el hogar. Con NiuBot buscamos facilitar las conversaciones y videollamadas familiares a personas mayores y personas con discapacidad.</p>
+        <div class="project-actions">
+          <button type="button" class="pill ink" data-waitlist aria-haspopup="dialog" data-en="Join the waitlist">Anotarme en la lista de espera</button>
+          <a href="#/niubot" data-en="Explore NiuBot (Spanish)">Conoce a NiuBot</a>
+        </div>
+      </div>
+      <a href="#/niubot" class="project-picture"><img src="assets/familia.webp" loading="lazy" alt="Conoce a NiuBot, un robot de compañía para el hogar." data-alt-en="Discover NiuBot, a companion robot for the home." width="1448" height="1086"><span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span></a>
+    </section>
+    <section id="manifiesto" class="manifest" aria-labelledby="manifest-title">
+      <div class="shell section">
+        <div class="eyeline" data-en="Our manifesto">Nuestro manifiesto</div>
+        <h2 id="manifest-title" data-en="We believe the true measure of progress is how we improve people’s everyday lives.">Creemos que el verdadero progreso se mide por cómo mejoramos el día a día de las personas.</h2>
+        <div class="actions">
+          <button type="button" data-watch class="pill ink"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Watch manifesto">Ver manifiesto</span></button>
+          <a href="assets/niumans.pdf" download="Niumans-Identidad-de-marca.pdf" class="download"><svg aria-hidden="true"><use href="#book"/></svg><span data-en="Brand book (PDF, Spanish)">Identidad de marca (PDF)</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="invite">
+        <div><div class="eyeline" data-en="Contact">Contacto</div>
+          <h2 data-en="Let’s talk.">Hablemos.</h2>
+          <p data-en="Tell us about your idea, a partnership or a challenge you'd like us to explore together.">Cuéntanos tu idea, una propuesta de colaboración o un reto que te gustaría resolver con nosotros.</p>
+        </div>
+        <button type="button" class="pill coral" data-contact><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Get in touch">Escríbenos</span></button>
+      </div>
+      <div class="baseline">
+        <a href="#inicio" class="mark"><img src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269" loading="lazy"></a>
+        <span data-en="Intelligence that cares.">Inteligencia que cuida.</span>
+        <small>© 2026 Niumans</small>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="principles" class="panel" aria-labelledby="principle-title">
+    <div class="principle-top"><h2 id="principle-title" data-en="Mission, vision and values">Misión, visión y valores</h2><button type="button" class="close" aria-label="Cerrar" data-dismiss><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+    <h3 data-en="Mission">Misión</h3>
+    <p data-en="We create technology and intelligent robots that improve people’s quality of life, strengthen their relationships and offer them greater independence, well-being and companionship.">Creamos tecnología y robots inteligentes que mejoran la calidad de vida de las personas, fortalecen sus vínculos y les brindan mayor autonomía, bienestar y compañía.</p>
+    <h3 data-en="Vision">Visión</h3>
+    <p data-en="A future where the most extraordinary advances in artificial intelligence are within everyone’s reach and each person can live with greater freedom, dignity and connection to others.">Un futuro donde los avances más extraordinarios de la inteligencia artificial estén al alcance de todos y cada persona pueda vivir con mayor libertad, dignidad y conexión con los demás.</p>
+    <h3 data-en="Values">Valores</h3>
+    <dl>
+      <dt data-en="Humanity">Humanidad</dt><dd data-en="People are at the heart of every decision.">Las personas son el centro de cada decisión.</dd>
+      <dt data-en="Dignity">Dignidad</dt><dd data-en="Everyone deserves respect, autonomy and the freedom to choose.">Toda persona merece respeto, autonomía y capacidad de elección.</dd>
+      <dt data-en="Purposeful innovation">Innovación con propósito</dt><dd data-en="Every technological advance must make a real difference.">Cada avance tecnológico debe generar un beneficio real.</dd>
+      <dt data-en="Inclusion">Inclusión</dt><dd data-en="We design for different ages, abilities and circumstances.">Diseñamos para diferentes edades, capacidades y circunstancias.</dd>
+      <dt data-en="Responsibility">Responsabilidad</dt><dd data-en="We develop AI ethically, safely and transparently.">Desarrollamos inteligencia artificial de manera ética, segura y transparente.</dd>
+      <dt data-en="Excellence">Excelencia</dt><dd data-en="We strive to create extraordinary products, down to the smallest detail.">Aspiramos a crear productos extraordinarios, incluso en los detalles más pequeños.</dd>
+    </dl>
+  </dialog>
+  <dialog id="contact" class="panel" aria-labelledby="contact-title">
+    <button type="button" class="close" data-dismiss aria-label="Cerrar"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+    <div class="eyeline" data-en="Contact">Contacto</div>
+    <h2 id="contact-title" data-en="Let’s talk.">Hablemos.</h2>
+    <p data-en="Choose a subject to start an email to the Niumans team.">Elige el tema para preparar tu correo al equipo de Niumans.</p>
+    <label for="topic" data-en="I’m interested in">Me interesa</label>
+    <div class="select"><select id="topic">
+      <option data-en="Partnering with Niumans">Colaborar con Niumans</option>
+      <option data-en="Sharing an idea">Compartir una idea</option>
+      <option data-en="Learning about NiuBot">Saber más sobre NiuBot</option>
+      <option data-en="Press and media">Prensa y medios</option>
+      <option data-en="Another topic">Otro tema</option>
+    </select></div>
+    <a class="pill ink" id="draft" href="mailto:hola@niumans.ai"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Open my email app">Abrir mi correo</span></a>
+    <div class="email"><span>hola@niumans.ai</span><button id="copy-btn" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copiar</span></button></div>
+  </dialog>
+  <dialog id="film" aria-label="Manifiesto de Niumans">
+    <div class="frame">
+      <img alt="" class="film-photo" width="1448" height="1086">
+      <span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span>
+      <div class="film-top"><img class="mark" src="assets/niumans-light.svg" alt="Niumans" width="1365" height="269">
+        <button type="button" class="close" data-dismiss aria-label="Cerrar"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      </div>
+      <div class="subtitle" aria-live="polite"></div>
+      <div class="controls">
+        <button type="button" class="step" id="back-scene" aria-label="Escena anterior"><svg aria-hidden="true"><use href="#skip-media"/></svg></button>
+        <button type="button" id="playing" aria-label="Pausar"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+        <button type="button" class="step" id="next-scene" aria-label="Escena siguiente"><svg aria-hidden="true"><use href="#skip-media"/></svg></button>
+        <div class="frames"></div>
+        <button type="button" data-sound aria-pressed="false" aria-label="Activar sonido"><svg aria-hidden="true"><use href="#sound"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="waitlist" aria-labelledby="wait-title" aria-describedby="wait-note">
+  <button type="button" class="close" aria-label="Cerrar" data-dismiss data-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+  </button>
+  <div class="wait-brand"><img src="/assets/simbolo.svg" width="35" height="25" alt=""> NiuBot</div>
+  <h2 id="wait-title" tabindex="-1"><span data-en="Waitlist">Lista de espera</span><span class="wait-dot">.</span></h2>
+  <p id="wait-note" data-en="We’ll email you when NiuBot is available.">Te avisaremos por correo cuando NiuBot esté disponible.</p>
+  <form method="post" action="/api/lista-de-espera" novalidate>
+    <label for="wait-email" data-en="Email address">Correo electrónico</label>
+    <input id="wait-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required autofocus aria-describedby="wait-error wait-purpose" placeholder="nombre@ejemplo.com">
+    <p id="wait-error" role="alert"></p>
+    <button type="submit" class="pill wait-submit" data-en="Join the waitlist">Anotarme en la lista de espera</button>
+    <p id="wait-purpose"><span data-en="We’ll only use your email for this notification. To leave the list, ">Usaremos tu correo solo para este aviso. Para salir de la lista, </span><a href="mailto:hola@niumans.ai?subject=NiuBot%20-%20Baja%20de%20la%20lista%20de%20espera" data-en="contact us.">escríbenos.</a></p>
+  </form>
+  <button type="button" class="pill wait-submit" id="wait-done" data-en="Done" hidden>Listo</button>
+</dialog>
+
+</template>
+<template id="view-niubot"><style>@font-face{font-family:DM;src:url("../assets/dm-sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url("../assets/dm-sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Fraunces;src:url("../assets/fraunces-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+:root{--petrol:#0b2c30;--coral:#ef654f;--ink:#344e50;--line:#d9e2df;--tint:#f3f7f6;--bar:clamp(76px,6.3vw,84px);--serif:Fraunces,Georgia,serif;--wrap:min(86%,1280px);color:var(--petrol);font-family:DM,Arial,sans-serif;scroll-padding-top:var(--bar);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;height:auto;max-width:100%}
+a,button,select{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button,select,summary{cursor:pointer}
+button{padding:0;background:none;border:0}
+button,a{touch-action:manipulation}
+button,summary,a,select{outline-offset:5px}
+:focus-visible{outline:3px solid #c94b36}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:1.4em;height:1.4em;flex-shrink:0}
+.symbols{display:none}
+[hidden]{display:none!important}
+.skip{position:fixed;top:0;left:8%;z-index:100;background:white;padding:12px 15px;transform:translateY(-150%)}
+.skip:focus{transform:none}
+.wrap{width:var(--wrap);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.98)}
+header.scrolled{box-shadow:0 1px 0 #0b2c3010}
+.bar,.top-actions,nav,footer,.actions,.about-bottom,.email,.reel-top,.reel-bottom{display:flex;align-items:center}
+.bar,footer,.about-bottom,.email,.reel-top,.reel-bottom{justify-content:space-between}
+.bar{height:var(--bar);gap:1.8rem}
+.logo{width:clamp(150px,12vw,164px);display:block;margin-left:-4px;flex-shrink:0}
+nav{gap:clamp(24px,2.8vw,40px)}
+nav a{font-size:1rem;letter-spacing:-.022em;position:relative;padding:.75rem 0;white-space:nowrap}
+nav a:after{content:"";position:absolute;background:var(--coral);bottom:6px;left:0;width:100%;height:2px;transform:scaleX(0);transform-origin:left;transition:.25s}
+nav a:hover:after,nav a.current:after{transform:scaleX(1)}
+.pill,.watch,.email button,.eyebrow{display:inline-flex;align-items:center;justify-content:center}
+.pill,.watch{font-weight:700;letter-spacing:-.02em}
+.pill{gap:10px;min-height:3.55rem;padding:0 1.9rem;border-radius:50px;transition:background .2s,color .2s,transform .2s;line-height:1.2}
+.primary{color:#fff;background:var(--petrol)}
+.primary:hover{background:#1b494b;transform:translateY(-2px)}
+.primary:active,.outline:active{transform:translateY(0)}
+.contact{min-height:2.9rem;padding:0 1.55rem}
+.burger{display:none}
+.hero{position:relative;isolation:isolate;background:#f8f1e9;display:flex;align-items:center;min-height:clamp(535px,50vw,720px)}
+.hero-picture,.hero-picture:after{position:absolute;inset:0}
+.hero-picture{z-index:-1}
+.hero-picture img{width:100%;height:100%;object-fit:cover;object-position:72% center}
+.hero-picture:after{content:"";background:linear-gradient(90deg,#fffaf447 0%,#fffaf426 31%,transparent 57%)}
+.hero-content{padding-block:3.5rem 4.5rem}
+.eyebrow{display:flex;justify-content:flex-start;gap:.7rem;font-size:.875rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;line-height:1.4}
+.eyebrow:before{content:"";height:2px;width:29px;background:var(--coral);margin-top:1px}
+.hero .eyebrow:before,.reel .eyebrow:before{display:none}
+.hero .eyebrow svg{width:32px;height:26px;color:var(--coral)}
+h1,h2,h3{font-weight:700;line-height:1.04}
+h1{margin:clamp(1.25rem,1.6vw,1.5rem) 0 0 -.046em;line-height:.99;font-size:clamp(4.7rem,1.5rem + 5vw,6rem);letter-spacing:-.077em}
+em{font-family:var(--serif);font-weight:400;letter-spacing:-.055em}
+h1 em{color:#ed5c46;font-size:1.015em;letter-spacing:-.068em}
+p{font-size:clamp(1.05rem,.9rem + .27vw,1.125rem);line-height:1.55;letter-spacing:-.016em;color:var(--ink);text-wrap:pretty}
+.hero p{margin:clamp(1.2rem,2vw,1.75rem) 0 0;max-width:min(38vw,26em);font-size:clamp(1.125rem,.875rem + .36vw,1.1875rem);color:#293f40;line-height:1.5}
+.actions{gap:clamp(24px,2.25vw,32px);margin-top:clamp(1.7rem,2.5vw,2.125rem);font-size:1rem}
+.actions .pill{min-height:56px}
+.watch{gap:12px}
+.watch span,.close,.toggle{display:grid;place-items:center;border-radius:50%}
+.watch span{width:2.8rem;height:2.8rem;border:1.5px solid var(--petrol);transition:.25s}
+.watch svg{width:1.12rem;height:1.12rem}
+.watch:hover span{background:var(--petrol);color:white}
+.section{padding-block:clamp(76px,6.8vw,96px)}
+h2{font-size:clamp(2.8rem,1rem + 3vw,3.5rem);letter-spacing:-.059em;line-height:1.08;text-wrap:balance;margin-left:-.04em}
+.eyebrow+h2{margin-top:1.12rem}
+h2+p{margin-top:1.35rem}
+.moments,.detail,.faq{display:grid;align-items:center;gap:7%}
+.moments{grid-template-columns:1.04fr .96fr}
+.faq h2 em,.detail h2 em{display:block}
+.moments-copy{grid-column:2;grid-row:1}
+.scene{grid-column:1;grid-row:1;position:relative;aspect-ratio:1.04;border-radius:clamp(22px,2vw,28px);overflow:hidden;background:#f6ebe1}
+.scene img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;object-position:53% 50%;opacity:0;transition:opacity .4s ease}
+.scene img.active{opacity:1}
+.stories{margin-top:1.9rem}
+.story,.questions details{border-top:1px solid var(--line)}
+.story:last-of-type,.questions details:last-of-type{border-bottom:1px solid var(--line)}
+.story button{width:100%;display:flex;align-items:center;text-align:left;gap:1rem;padding:1.28rem 0;font-size:clamp(1.125rem,.9rem + .4vw,1.25rem);font-weight:700;letter-spacing:-.035em;line-height:1.25}
+.story svg:first-child{width:26px;height:26px}
+.story.active svg:first-child{color:#df5843}
+.story .plus{width:1.28rem;height:1.28rem;margin-left:auto;transition:transform .25s}
+.story.active .plus{transform:rotate(45deg)}
+.story p{margin:-.2rem 1.6rem 1.4rem 42px;font-size:clamp(1rem,.85rem + .27vw,1.0625rem)}
+.design{background:var(--tint)}
+.detail{grid-template-columns:.92fr 1.08fr;padding-block:clamp(50px,5vw,68px)}
+.device{position:relative;grid-column:2;grid-row:1;max-height:548px;aspect-ratio:1;margin-inline:auto;width:100%;max-width:548px}
+.device img{mix-blend-mode:multiply;width:100%}
+.pin{position:absolute;top:var(--y);left:var(--x);width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center}
+.pin:before{content:"";width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 0 0 7px #fff7,0 0 16px #112a2d65;transition:all .22s}
+.pin.selected:before,.pin:hover:before{background:var(--coral);box-shadow:0 0 0 3px white,0 0 0 10px #fff8,0 0 16px #112a2d70}
+.pin:nth-child(1){--x:32%;--y:30%}
+.pin:nth-child(2){--x:69.2%;--y:26%}
+.pin:nth-child(3){--x:44%;--y:65.7%}
+.detail-copy{grid-column:1;grid-row:1}
+.tabs{display:flex;align-items:center;gap:.5rem;margin-top:2.3rem}
+.tabs button{font-size:1rem;line-height:1.2;padding:.72rem 1.2rem;border:1px solid #99aba9;border-radius:50px}
+.tabs .selected{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.detail-description{margin-top:1.5rem;min-height:8rem;max-width:460px}
+.about{background:var(--petrol);color:white}
+.about .eyebrow{color:#f4dcd5}
+.about h2{max-width:18.8em;margin-top:1.75rem;font-size:clamp(3.1rem,1.25rem + 3vw,3.875rem);letter-spacing:-.052em;line-height:1.11}
+.about em{color:#ff907d;letter-spacing:-.04em}
+.about-bottom{margin-top:3rem;gap:9%;align-items:flex-end}
+.about p{color:#d2e3e1;max-width:680px}
+.outline{border:1px solid #c7dddbb5;flex-shrink:0;min-height:3.1rem;font-size:1rem;padding:0 1.28rem}
+.outline span{color:#bfdbd9;font-size:.8125rem;letter-spacing:.015em}
+.outline:hover{background:#214347}
+.faq{grid-template-columns:.78fr 1.22fr;align-items:start;gap:6%}
+summary{list-style:none;text-align:left;display:flex;justify-content:space-between;align-items:center;font-size:clamp(1.1rem,.9rem + .4vw,1.25rem);font-weight:700;line-height:1.32;letter-spacing:-.025em;gap:1.7rem;padding:1.5rem 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';width:17px;aspect-ratio:1;flex-shrink:0;background:linear-gradient(currentColor 0 0) center/100% 1.8px no-repeat,linear-gradient(currentColor 0 0) center/1.8px 100% no-repeat;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{max-width:94%;padding:0 0 1.65rem;font-size:clamp(1rem,.85rem + .27vw,1.0625rem)}
+.text-link{font-weight:700;text-decoration:underline;text-underline-offset:5px;margin:0 0 1.45rem}
+.reach{background:#f8ede6;text-align:center;padding:clamp(4rem,6vw,5.25rem) 0}
+.reach p{margin:1.2rem auto 1.9rem}
+footer{padding:2.5rem 0;gap:1.2rem}
+footer .logo{width:150px}
+footer small{color:var(--ink);font-size:.9rem}
+footer span{font:italic 1.15rem var(--serif)}
+dialog{border:0;border-radius:26px;color:var(--petrol);padding:0;max-height:90dvh;max-width:calc(100% - 2rem);overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#071b1f9c;backdrop-filter:blur(5px)}
+.close,.toggle{min-width:44px;min-height:44px;background:#f1f4f3}
+.close:hover{background:var(--line)}
+#contacto{width:495px;padding:clamp(1.55rem,5vw,3.35rem) clamp(1.45rem,4vw,3rem)}
+#contacto .close{position:absolute;top:18px;right:18px}
+#contacto .eyebrow{min-height:2.5rem}
+#contacto h2{font-size:2.85rem}
+#contacto p{margin:.9rem 0 1.7rem;font-size:1.075rem}
+label{display:block;margin-bottom:.4rem;font-weight:700}
+.choose{position:relative}
+.choose:after{content:'';display:block;width:8px;height:8px;border-right:2px solid var(--petrol);border-bottom:2px solid var(--petrol);transform:rotate(45deg);position:absolute;right:1.2rem;top:calc(50% - 7px);pointer-events:none}
+select{appearance:none;width:100%;padding:.9rem 2.1rem .9rem .9rem;border:1px solid #98aeab;border-radius:.75rem;text-overflow:ellipsis;background:white}
+.send{margin-top:1.2rem;width:100%}
+.email{gap:.5rem;margin-top:1.8rem;padding-top:1.05rem;border-top:1px solid var(--line)}
+.email button{gap:7px;font-weight:700;min-height:32px;font-size:.95rem}
+.email svg{width:18px}
+#historia{background:#091f22;color:white;width:min(900px,110vh,94vw);overflow:hidden}
+.reel{display:grid;position:relative;height:min(85dvh,725px);min-height:min(26rem,85dvh);grid-template-rows:minmax(0,1fr) auto}
+.reel-photo{position:relative;overflow:hidden}
+.reel-photo img{object-fit:cover;width:100%;height:100%;object-position:50% 38%}
+.reel-top{position:absolute;inset:0 0 auto;gap:1.3rem;padding:1rem 1.5rem;background:linear-gradient(#08121278,transparent)}
+.reel-top .close,.toggle{background:#061d21ad;border:1px solid #ffffff88}
+.reel-top .close:hover,.toggle:hover{background:#0b2c30}
+.lines{display:flex;gap:7px;flex:1}
+.lines button{display:flex;align-items:center;position:relative;flex:1;height:44px}
+.lines button:before,.lines button:after{content:'';position:absolute;left:0;height:4px;border-radius:3px;top:calc(50% - 2px);background:#ffffff88;width:100%}
+.lines button:after{background:white;transform-origin:left;transform:scaleX(var(--progress,0))}
+.reel-bottom{padding:1.55rem 2rem;gap:2rem}
+.reel .eyebrow{font-size:.8125rem;letter-spacing:.13em;color:#ff9784}
+.reel-bottom p{font-size:clamp(1.2rem,2vw,1.6rem);color:white;line-height:1.3;margin-top:.55rem;text-wrap:balance;min-height:2.6em}
+/* Above the image's 2:1 display size, keep the photo and wave together. */
+@media(min-width:1441px){
+  .hero{background:white}
+  .hero-picture{
+    max-width:1440px;margin-inline:auto;overflow:hidden;
+    border-radius:clamp(0px,25vw - 360px,28px);
+  }
+}
+@media(max-width:1080px){
+  :root{--wrap:89%}
+  .bar{gap:1.2rem}
+  nav{gap:1.35rem}
+  .logo{width:154px}
+  .moments,.detail{gap:4%}
+  .hero p{max-width:43vw}
+  .section{padding-block:75px}
+  .scene{aspect-ratio: .88}
+  .scene img{object-position:57% 50%}
+  .eyebrow{font-size:.8125rem}
+  .story button{gap:12px}
+  .story p{margin-left:38px}
+  .detail-description{min-height:9rem}
+  .about-bottom{align-items:start;flex-direction:column;gap:1.7rem;margin-top:2rem}
+  .faq{grid-template-columns:.7fr 1.3fr;gap:4%}
+}
+@media(max-width:930px){
+  :root{--bar:72px}
+  .burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:43px;height:46px;margin-right:-9px}
+  .burger i{width:23px;height:2px;background:var(--petrol);transition:.2s}
+
+
+  .top-actions{gap:12px}
+  nav{display:none;position:absolute;inset:100% 0 auto;background:white;box-shadow:0 16px 20px #0b2c300d;border-top:1px solid var(--line);padding:1.1rem 5.5% 1.6rem;align-items:flex-start;gap:.18rem;max-height:calc(100dvh - var(--bar));overflow:auto}
+
+  nav a{font-size:1.18rem}
+  .hero{min-height:520px}
+  .hero-content{padding-block:3.3rem}
+  .hero-picture img{object-position:63% 50%}
+  .hero-picture:after{background:linear-gradient(90deg,#fffaf467 0%,#fffaf42e 34%,transparent 55%)}
+  h1{font-size:8.1vw}
+  .hero p{font-size:1.0625rem;max-width:44vw}
+  .actions{gap:18px;font-size:.98rem}
+  .actions .pill{min-height:50px;padding-inline:1.4rem}
+  .watch{gap:8px}
+  .watch span{width:40px;height:40px}
+  .moments{grid-template-columns:.95fr 1.05fr}
+  .scene{aspect-ratio:.78}
+  .scene img{object-position:58% 50%}
+  .story p{margin-right:0}
+  .faq{grid-template-columns:1fr}
+  .faq h2 em{display:inline}
+  .faq,.detail{gap:2rem}
+  .detail{grid-template-columns:1fr 1fr}
+  .tabs{gap:.35rem}
+  .tabs button{padding:.7rem .92rem}
+}
+@media(max-width:740px){
+  :root{--wrap:88%;--bar:66px}
+  .logo{width:clamp(120px,33vw,154px)}
+  .bar{gap:.5rem}
+  .contact{min-height:38px;padding-inline:1.1rem;font-size:.92rem}
+  .hero{flex-direction:column;background:#faf4ec;align-items:stretch;min-height:0}
+  .hero-content{padding:clamp(38px,7vw,54px) 0 0}
+  .hero-picture{position:relative;order:2;height:clamp(345px,86vw,470px);margin-top:1.15rem;overflow:hidden}
+  .hero-picture img{position:relative;object-position:100% 50%;height:100%;width:100%;max-width:none}
+  .hero-picture:after{background:linear-gradient(180deg,#faf4ec,transparent 13%)}
+  .eyebrow{font-size:.78rem;letter-spacing:.13em}
+  .hero .eyebrow svg{width:26px;height:22px}
+  .hero .eyebrow{gap:.6rem}
+  h1{font-size:clamp(3.45rem,14.6vw,5.25rem);line-height:.99;margin-top:1.12rem;letter-spacing:-.072em}
+  .hero p{font-size:clamp(1.03rem,3.7vw,1.18rem);max-width:540px;margin-top:1.05rem;line-height:1.45}
+  .actions{gap:clamp(18px,5.5vw,30px);margin-top:1.45rem}
+  .watch{min-height:44px}
+  .actions .pill{min-height:49px;padding-inline:clamp(17px,5vw,25px)}
+  .section{padding-block:62px}
+  h2{font-size:clamp(2.4rem,8.8vw,3.45rem)}
+  .eyebrow+h2{margin-top:.9rem}
+  h2+p{margin-top:.95rem}
+  .moments,.detail,.faq{display:flex;flex-direction:column;align-items:stretch}
+  .moments{gap:0}
+  .moments-copy,.detail-copy{display:contents}
+  .scene{order:1;width:100%;aspect-ratio:1.333;margin-top:1.65rem}
+  .stories{order:2;margin-top:1rem}
+  .story button{font-size:1.16rem}
+  .story p{margin-left:0;margin-right:.5rem}
+  .detail{gap:0}
+  .detail h2 em{display:inline}
+  .device{order:1;width:min(100%,410px);margin:auto}
+  .tabs,.detail-description{order:2}
+  .tabs{margin-top:.3rem;gap:.6rem;justify-content:center}
+  .tabs button{padding-inline:1.3rem}
+  .detail-description{margin:1.5rem auto 0;min-height:7.7rem;text-align:center}
+  .about h2{font-size:clamp(2.45rem,8.8vw,3.3rem);line-height:1.12;margin-top:1.5rem;text-wrap:pretty}
+  .about-bottom{margin-top:1.75rem}
+  summary{padding-block:1.25rem;gap:1.15rem}
+  .reach p{max-width:370px}
+  footer{display:grid;grid-template-columns:1fr auto;gap:1rem;padding-block:2rem}
+  footer span{grid-column:1/-1;grid-row:2;font-size:1.1rem}
+  footer .logo{width:132px}
+  .reel{height:auto;min-height:0}
+  .reel-photo{height:min(49dvh,82vw)}
+  .reel-bottom{padding:1.4rem 1.25rem;gap:.65rem}
+  .reel-top{padding:.6rem .9rem}
+  .reel-bottom .eyebrow{font-size:.75rem}
+  .reel-bottom p{font-size:1.14rem;min-height:5.2em}
+  .reel .close,.reel .toggle{width:40px;min-width:40px;min-height:40px}
+  .reel .toggle{align-self:flex-end}
+}
+@media(min-width:560px) and (max-width:740px){
+  .hero-picture img{object-position:95% center}
+}
+@media(max-width:370px){
+  .top-actions{gap:.35rem}
+  .logo{width:117px}
+  .hero-content{padding-top:30px}
+  .hero .eyebrow{font-size:.75rem}
+  .hero-picture{height:98vw}
+  h1{font-size:15vw}
+  .actions{font-size:.91rem;gap:14px}
+  .actions .pill{padding-inline:14px}
+  .watch span{width:35px;height:35px}
+  .tabs{gap:.35rem}
+  .tabs button{padding-inline:.88rem}
+  .outline{padding-inline:1rem;font-size:.94rem}
+  .email{font-size:.94rem}
+}
+@media(max-height:460px) and (orientation:landscape){
+  .reel{height:85dvh;display:flex}
+  .reel-photo{width:50%;height:100%;flex:none}
+  .reel-bottom{padding:55px 1.2rem 1rem;flex-direction:column;gap:1rem;justify-content:center;align-items:flex-start}
+  .reel-bottom p{font-size:1.06rem;min-height:0}
+  .reel-top{padding:.25rem .9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+.hero p{text-wrap:balance}
+h1{letter-spacing:-.068em}
+h1 em{letter-spacing:-.056em}
+@media(min-width:741px) and (max-width:930px){
+  .scene{aspect-ratio:.97}
+  .hero .actions{gap:16px}
+}
+@media(max-width:740px){
+  .hero-picture img{object-position:97% 50%}
+  .hero-picture:after{background:linear-gradient(180deg,#faf4ec,transparent 10.5%)}
+  .hero p{text-wrap:pretty}
+}
+:root{
+  --drawer-x:5.5vw;--drawer-bar:var(--bar);--drawer-bg:white;--drawer-fg:var(--petrol);
+  --drawer-rule:#d9e2df;--drawer-active:#af422e;scroll-padding-top:calc(var(--bar) + var(--safe-t))
+}
+.reel{touch-action:pan-y pinch-zoom}
+.tabs button{min-height:44px}
+@media(max-width:930px){
+  :root{--drawer-x:max(5.8vw,calc(12px + var(--safe-x)));--wrap:calc(100% - 2 * var(--drawer-x))}
+  .burger{width:44px}
+  .bar .logo,.drawer .logo{width:clamp(110px,36vw,160px)}
+  .contact{min-height:44px;padding-inline:clamp(14px,4.5vw,24px)}
+  .actions{flex-wrap:wrap;row-gap:8px}
+  .tabs{flex-wrap:wrap}
+  .tabs button{padding-inline:clamp(12px,4vw,20px)}
+  .story button{line-height:1.3}
+  #historia{max-width:calc(100vw - 16px - 2 * var(--safe-x));max-height:calc(100dvh - var(--safe-t) - var(--safe-b) - 16px);overflow:auto}
+  .reel .toggle,.reel .close{min-width:44px;min-height:44px}
+  .reel-bottom p{min-height:0}
+  .text-link{min-height:44px}
+}
+@media(min-width:741px) and (max-width:930px){
+  .tabs button{padding-inline:14px}
+}
+@media(max-width:740px){
+  .hero-content{padding-top:clamp(20px,4.3svh,42px)}
+  .hero-picture{height:min(89vw,46svh,448px);min-height:250px;margin-top:16px}
+  .hero-picture img{object-position:96% 50%}
+  .hero-content p{font-size:clamp(1rem,4.17vw,1.14rem)}
+  .hero h1{font-size:clamp(2.75rem,14.75vw,5.3rem)}
+  .actions{column-gap:clamp(13px,4vw,22px)}
+  .watch{min-height:48px}
+  .section{padding-block:clamp(52px,14vw,68px)}
+  .eyebrow{font-size:.875rem;letter-spacing:.1em}
+  .section h2,.reach h2{font-size:clamp(2.16rem,9.4vw,3.45rem)}
+  .tabs button{padding-inline:clamp(12px,5vw,22px)}
+  .device{width:min(95%,410px)}
+  .detail-description{margin-top:1.15rem}
+  .story button{gap:10px;font-size:1.1rem}
+  .about .outline{font-size:.98rem;flex-wrap:wrap;gap:8px;padding:12px 18px}
+  .about .outline span{font-size:.875rem}
+  footer.wrap{padding-bottom:calc(28px + var(--safe-b))}
+  .reel-bottom{padding:1rem 1.15rem;align-items:end}
+  .reel .eyebrow{font-size:.875rem;line-height:1.25}
+  .reel-bottom p{min-height:5.2em}
+  .reel-photo{height:min(46svh,79vw)}
+}
+@media(max-width:559px){
+  #contacto{width:100%;max-width:100%;padding:18px 23px max(26px,calc(var(--safe-b) + 18px));margin:auto 0 0;inset:auto 0 0;border-radius:24px 24px 0 0}
+  #contacto h2{font-size:2.45rem}
+  #contacto .email{margin-top:14px}
+}
+@media(max-width:370px){
+  .top-actions{gap:8px}
+  .contact{font-size:.9rem;padding-inline:12px}
+  .actions{gap:10px;font-size:.9rem}
+  .actions .pill{padding-inline:13px}
+  .tabs button{padding-inline:13px}
+  .about .outline{font-size:.91rem;padding-inline:10px}
+  .reel-bottom{padding:14px}
+  .reel-bottom p{font-size:1.03rem}
+}
+@media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  :root{--bar:58px}
+  .hero{display:flex;flex-direction:row;min-height:calc(100svh - var(--bar));align-items:center}
+  .hero-picture{position:absolute;inset:0;min-height:0;z-index:-1;height:100%;margin:0}
+  .hero-picture img{object-position:75% center}
+  .hero-picture:after{background:linear-gradient(90deg,#fff8edda,transparent 62%)}
+  .hero-content{padding:18px 0 20px}
+  .hero h1{font-size:clamp(2.5rem,12.2svh,3.7rem);line-height:1;margin-top:9px}
+  .hero p{max-width:49vw;font-size:1rem;line-height:1.34;margin-top:10px}
+  .hero .actions{margin-top:12px;font-size:.89rem;column-gap:12px}
+  .hero .actions .pill{min-height:44px;padding-inline:13px}
+  .hero .watch span{width:34px;height:34px}
+  .reel{height:auto;min-height:85svh;display:grid;grid-template-columns:.95fr 1.05fr;grid-template-rows:1fr}
+  .reel-photo{width:100%;height:100%;position:relative}
+  .reel-photo img{position:absolute;inset:0}
+  .reel-bottom{display:flex;padding:58px 1rem 12px;gap:12px;justify-content:center;align-items:start;flex-direction:column}
+  .reel-bottom p{font-size:1.05rem;min-height:0}
+  .reel-top{padding:.25rem .9rem}
+}
+@media(max-width:346px){
+  .hero .actions{font-size:.875rem;gap:9px}
+  .hero .actions .pill{padding-inline:10px}
+  .watch span{width:30px;height:30px}
+  .watch{gap:6px}
+}
+@media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  .hero{background:#fcf4e9}
+  .hero-picture img{max-width:100%;width:auto;min-width:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(to right,transparent 6%,#000 46%)}
+  .hero-picture:after{background:linear-gradient(90deg,#fcf4e9 0%,#fcf4e9d9 30%,transparent 58%)}
+}
+@media(min-width:560px) and (max-height:355px) and (orientation:landscape){
+  .hero-content{padding-block:12px}
+  .hero .eyebrow{display:none}
+  .hero h1{margin-top:0}
+}
+
+.bar [data-waitlist]{white-space:nowrap}
+.hero .watch b{font-weight:inherit;white-space:nowrap}
+.hero .actions{flex-wrap:wrap}
+.reach h2{max-width:16em;margin-inline:auto;text-wrap:balance}
+.reach h2 em{white-space:nowrap}
+.reach p{max-width:32em;text-wrap:balance}
+.other-contact{font-size:1rem;margin-top:1.25rem;color:#375356}
+.other-contact button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:930px){
+  .bar [data-waitlist]{padding-inline:clamp(12px,3.5vw,22px)}
+  .hero .actions .pill{padding:12px 16px}
+}
+@media(min-width:741px) and (max-width:930px),(max-width:452px),(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  .hero .watch b{display:none}
+  .hero .watch span{width:46px;height:46px}
+  .hero .actions{gap:12px}
+}
+@media(max-width:452px){
+  .bar .logo{width:clamp(102px,33vw,148px)}
+  .bar .top-actions{gap:6px}
+  .bar [data-waitlist]{padding-inline:clamp(11px,3vw,14px);font-size:.89rem}
+  .hero .actions .pill{flex:1 1 auto;min-height:50px}
+  .hero .actions{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .hero .actions .watch{display:flex}
+  .hero .actions .watch span{width:48px;height:48px}
+  .reach [data-waitlist]{padding-inline:16px}
+}
+@media(max-width:350px){
+  .bar .logo{width:31vw}
+  .bar .top-actions{gap:3px}
+  .bar [data-waitlist]{font-size:.875rem;padding-inline:10px}
+  .hero .actions{gap:9px}
+  .hero .actions .pill{padding-inline:10px}
+}
+.hero .short-join{display:none}
+@media(max-width:372px){
+  .hero .full-join{display:none}
+  .hero .short-join{display:inline}
+}
+/* Common gesture and focus behavior for Niumans and NiuBot */
+:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-x:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{padding-top:var(--safe-t)}
+button,a,summary{touch-action:manipulation}
+button:active,.pill:active,summary:active{opacity:.78}
+:where(h1,h2,h3,p,a,button,dl,summary){overflow-wrap:break-word}
+dialog{overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
+dialog.drawer{
+  position:fixed;inset:0 0 auto;margin:0 auto;padding:var(--safe-t) var(--drawer-x) max(24px,var(--safe-b));
+  background:var(--drawer-bg);color:var(--drawer-fg);width:100%;max-width:none;border-radius:0 0 24px 24px;
+  max-height:calc(100dvh - 12px);overflow:auto;box-shadow:0 22px 65px #00121228;
+}
+.drawer::backdrop{background:#00101399;backdrop-filter:blur(10px)}
+.drawer-bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--drawer-bar)}
+.drawer-bar>a,.mast .mark,.bar .logo{min-height:44px;display:flex;align-items:center}
+.drawer-close{height:46px;width:46px;display:grid;place-items:center;border-radius:50%;margin-right:-10px}
+.drawer-close svg{height:25px;width:25px}
+.drawer nav{display:grid;position:static;gap:0;max-height:none;padding:0;box-shadow:none;border:none;background:transparent}
+.drawer nav a{display:flex;align-items:center;border-top:1px solid var(--drawer-rule);min-height:58px;padding:.62em 0;font-size:clamp(1.22rem,5.9vw,1.65rem);letter-spacing:-.035em;line-height:1.23;white-space:normal}
+.drawer nav a:after{display:none}
+.drawer nav a[aria-current]{color:var(--drawer-active)}
+.drawer nav a[aria-current]:before{content:'';display:block;border-radius:6px;height:20px;width:3px;background:currentColor;margin-right:12px}
+@media(min-width:640px),(max-height:460px) and (min-width:480px){
+  .drawer nav{grid-template-columns:1fr 1fr;column-gap:6%}
+  .drawer nav a{font-size:1.25rem;min-height:50px}
+}
+@media(max-height:410px){dialog.drawer{padding-bottom:max(12px,var(--safe-b))}}
+@media(prefers-reduced-motion:no-preference){
+  .drawer[open]{animation:unfold .23s cubic-bezier(.16,.7,.2,1)}
+  @keyframes unfold{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+}
+@media(max-width:600px){
+  .email{flex-wrap:wrap;gap:0 8px}
+  .email button{min-height:44px}
+  select{font-size:1rem;text-overflow:ellipsis;min-width:0}
+  .select,.choose{min-width:0}
+  dialog:not(.drawer) .close{width:44px;height:44px;min-width:44px;min-height:44px}
+  footer{padding-bottom:var(--safe-b)}
+  .pill,.watch{min-height:48px}
+}
+@media(hover:none){
+  a,button,summary{-webkit-tap-highlight-color:#ed79612b}
+  .pill:hover{transform:none}
+}
+/* All the strands run across the whole visible photograph. Only the
+   height and baseline change to suit the subject and the crop. */
+.human figure,.project-picture,.scene,.reel-photo{position:relative;overflow:hidden;isolation:isolate}
+.human figure{border-radius:24px}
+.human figure img{border-radius:0}
+.photo-light{
+  --wave:url("assets/onda.svg");
+  position:absolute;inset:0;display:block;overflow:hidden;
+  pointer-events:none;user-select:none;opacity:var(--luminance,.62);
+}
+.photo-light::before,.light-glint{
+  content:"";position:absolute;inset:auto 0 var(--offset,0%) 0;
+  width:100%;height:var(--rise,42%);
+}
+.photo-light::before{
+  background:var(--wave) no-repeat center bottom/100% 100%;
+}
+.human .photo-light{--rise:39%;--offset:-1.2%;--luminance:.60}
+.project-picture .photo-light{--rise:31%;--offset:-.55%}
+.scene .photo-light{--rise:29%;--luminance:.60}
+.hero-picture .photo-light{
+  z-index:1;--rise:23%;--offset:-1.45%;--luminance:.58;
+  transform:scaleX(-1)
+}
+.reel-photo .photo-light{--rise:32%;--luminance:.55}
+/* The manifesto accent sits between the photo and its caption. */
+.frame .photo-light{z-index:0;--luminance:.32;--rise:21%;--offset:8%;transform:scaleX(-1)}
+#film[data-scene="presencia"] .photo-light{display:none}
+@media(max-width:1150px){
+  .human .photo-light{--rise:34%}
+}
+@media(max-width:760px),(max-width:1050px) and (max-aspect-ratio:1/1){
+  .human .photo-light{--rise:39%}
+}
+@media(max-width:740px){
+  .hero-picture .photo-light{--rise:22%;--offset:-1.3%;transform:none}
+  .scene .photo-light{--rise:32%}
+}
+@media(min-width:560px) and (max-height:500px) and (orientation:landscape){
+  .hero-picture .photo-light{--rise:20%;--offset:-1.25%;transform:scaleX(-1)}
+}
+@media(max-width:559px){
+  .human figure{border-radius:20px}
+  .human .photo-light{--luminance:.66}
+  .hero-picture .photo-light{--rise:19%;--offset:-1.1%;--luminance:.65}
+}
+@media(max-width:760px),(max-height:520px){
+  .frame .photo-light{height:75%;--luminance:.73;--rise:39%;--offset:7%}
+}
+@media(min-width:520px) and (max-height:520px) and (orientation:landscape){
+  /* The landscape viewer places its photo and its copy side by side. */
+  .frame .photo-light{height:100%;width:48%;transform:none;--rise:34%;--offset:0%;--luminance:.58}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .project-picture .photo-light{transition:opacity .6s ease}
+  .project-picture:is(:hover,:focus-visible) .photo-light{opacity:.78}
+}
+@media(forced-colors:active){.photo-light{display:none}}
+
+/* Horizontal and vertical motion are out of phase. Overscan keeps
+   the filaments flush with both edges throughout the sway. */
+.light-glint{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .photo-light{--phase:-1.7s}
+  .project-picture .photo-light,.scene .photo-light{--phase:-3.8s}
+  .photo-light::before,.light-glint{
+    transform-origin:50% 100%;
+    animation:wave-drift 9s ease-in-out var(--phase) infinite,
+              wave-rise 9s ease-in-out calc(var(--phase) - 2.25s) infinite;
+    animation-play-state:var(--wave-state,running);
+  }
+  .hero-picture .photo-light{--drift:min(3.1%,32px)}
+  @keyframes wave-drift{
+    0%,100%{translate:calc(-1 * var(--drift,3.1%)) 0}
+    50%{translate:var(--drift,3.1%) 0}
+  }
+  @keyframes wave-rise{
+    0%,100%{transform:scale(1.068,.86)}
+    50%{transform:scale(1.08,1.14)}
+  }
+
+  /* The moving light is masked by the same artwork as the colored
+     wave. Only the filaments and their halo pick up the highlight. */
+  @supports (mask-image:linear-gradient(white,transparent)) or (-webkit-mask-image:linear-gradient(white,transparent)){
+    .light-glint{
+      display:block;
+      -webkit-mask:var(--wave) center bottom/100% 100% no-repeat;
+      mask:var(--wave) center bottom/100% 100% no-repeat;
+    }
+    .light-glint::before{
+      content:"";position:absolute;inset:0 auto 0 0;width:36%;
+      background:radial-gradient(ellipse 50% 48% at 50% 72%,#fff 0%,#fff 11%,#efffff85 38%,#efffff00 100%);
+      animation:wave-pass 5.8s linear var(--phase) infinite;
+      animation-play-state:var(--wave-state,running);
+    }
+  }
+  @keyframes wave-pass{
+    from{transform:translateX(-100%)}
+    to{transform:translateX(280%)}
+  }
+  .paused main .photo-light,
+  html:has(dialog[open]) main .photo-light,
+  dialog:not(.is-playing) .photo-light{--wave-state:paused}
+}
+#waitlist{
+  width:min(100% - 32px,480px);max-height:calc(100dvh - 32px - var(--safe-t));overflow-y:auto;
+  padding:36px 38px 34px;color:#0b2c30;background:#fff;border:0;border-radius:26px;
+  box-shadow:0 16px 120px #02181c26;scroll-padding-block:16px;
+}
+#waitlist .close{
+  position:absolute;top:19px;right:19px;width:44px;height:44px;
+  border:none;background:#f2f6f5;color:#103639;
+}
+#waitlist .close:hover{background:#e5efed}
+#waitlist .close svg{width:20px;height:20px}
+.wait-brand{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:-.025em;font-size:1.125rem}
+.wait-brand img{width:38px;height:38px;margin:-5px 0 -5px -4px}
+#wait-title{font-size:clamp(2rem,7.7vw,2.7rem);line-height:1.07;margin:24px 0 0;letter-spacing:-.055em;text-wrap:balance}
+#wait-title:focus{outline:none}
+.wait-dot{color:#ec664f}
+#waitlist p{font-size:1.0625rem;line-height:1.5;letter-spacing:-.012em;color:#415f61;margin:12px 0 0;text-wrap:pretty}
+#waitlist label{display:block;font-weight:700;font-size:1rem;margin:24px 0 7px}
+#wait-email{
+  width:100%;padding:13px 15px;font:inherit;font-size:1rem;color:#0b2c30;
+  border:1px solid #8ba4a2;border-radius:12px;background:white;scroll-margin:24px;
+}
+#wait-email::placeholder{color:#617778}
+#wait-email:focus{outline:3px solid #16878024;outline-offset:1px;border-color:#15716e}
+#wait-email[aria-invalid]{outline-color:#ec664f2e;border-color:#b33326}
+#waitlist #wait-error{font-size:.9375rem;color:#a63223;margin-top:7px}
+#wait-error:empty{display:none}
+#waitlist .wait-submit{
+  width:100%;color:white;background:#0b2c30;padding:14px 16px;min-height:54px;
+  margin-top:19px;font-size:1rem;
+}
+#waitlist .wait-submit:hover{background:#1b494b}
+#waitlist .wait-submit:disabled{opacity:.7;cursor:progress}
+#waitlist #wait-purpose{font-size:.875rem;line-height:1.45;text-align:center;margin:16px auto 0;color:#4b6264;text-wrap:balance}
+#wait-purpose a{color:#0b4446;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:559px){
+  #waitlist{
+    inset:auto 0 0;margin:auto 0 0;width:100%;max-width:100%;
+    padding:26px clamp(20px,6vw,32px) max(26px,calc(var(--safe-b) + 18px));
+    max-height:calc(100dvh - 12px - var(--safe-t));border-radius:24px 24px 0 0;
+  }
+  #waitlist .close{top:16px;right:16px}
+  #waitlist .wait-submit{padding-inline:10px}
+  #wait-title{font-size:clamp(2rem,9.5vw,2.6rem)}
+}
+@media(max-height:520px){
+  #waitlist{padding:22px 24px}
+  #waitlist .close{top:10px;right:12px}
+  #waitlist p,#waitlist label,#waitlist .wait-submit,#waitlist #wait-purpose{margin-top:10px}
+  #wait-title{font-size:1.9rem;margin-top:12px}
+}
+</style>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 32 24"><path d="M2 10v4m5.6-8v12m5.6-16v20m5.6-14v8m5.6-11v14M30 10v4" stroke-width="2.7"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.4Q7 3.5 8.8 4.6L20 11.1Q21.5 12 20 13L8.8 19.6Q7 20.6 7 18.7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="call" viewBox="0 0 24 24"><rect x="1.75" y="5" width="14" height="14" rx="3"/><path d="M15.75 10 22 6.7v10.6L15.75 14"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M21.5 11.5a9.5 9.5 0 0 1-13.2 8.8l-5.8 1.2 1.2-5.7a9.5 9.5 0 1 1 17.8-4.3Z"/><path d="M7.3 11.9h.1m4.6 0h.1m4.6 0h.1" stroke-width="2.5"/></symbol>
+    <symbol id="pet" viewBox="0 0 24 24"><ellipse cx="4.1" cy="10" rx="1.65" ry="2.35" transform="rotate(-20 4 10)"/><ellipse cx="9" cy="5.5" rx="1.8" ry="2.6"/><ellipse cx="15.3" cy="5.5" rx="1.8" ry="2.6"/><ellipse cx="20" cy="10" rx="1.65" ry="2.35" transform="rotate(20 20 10)"/><path d="M6 16c4-6.3 7.6-7.3 12 0 2 3.7-.9 6-3.8 5-1.6-.6-2.8-.6-4.4 0-3 1-5.8-1.5-3.8-5Z"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3.5 6.5 7.2 6a2.2 2.2 0 0 0 2.6 0l7.2-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6Q3 3 3 6v7a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+  </svg>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#/" aria-label="Niumans, inicio"><img src="../assets/niumans.svg" width="1365" height="269" alt="niumans"></a>
+      <nav id="navegacion" aria-label="Navegación principal">
+        <a href="#niubot">NiuBot</a><a href="#diseno">Diseño</a><a href="#nosotros">Nosotros</a><a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+      <div class="top-actions">
+        <button class="pill primary contact" type="button" data-waitlist aria-haspopup="dialog">Lista de espera</button>
+        <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navegacion"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <dialog class="drawer" id="drawer" aria-label="Menú principal">
+    <div class="drawer-bar">
+      <a class="logo" href="#/" aria-label="Niumans, inicio"><img src="../assets/niumans.svg" width="1365" height="269" alt="niumans"></a>
+      <button type="button" aria-label="Cerrar menú" class="drawer-close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="drawer-body">
+    </div>
+  </dialog>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="brand">
+      <div class="hero-picture"><img width="1774" height="887" src="../assets/portada.webp" fetchpriority="high" alt="NiuBot, el robot de compañía de Niumans, sobre una mesa de madera en casa."><span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span></div>
+      <div class="wrap hero-content">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#wave"/></svg>Robótica de compañía</div>
+        <h1 id="brand">Inteligencia <br>que <em>cuida.</em></h1>
+        <p>En Niumans creamos robots de compañía con inteligencia artificial para que estés cerca de quienes amas, incluso a la distancia.</p>
+        <div class="actions"><button type="button" class="pill primary" data-waitlist aria-haspopup="dialog"><span class="full-join">Anotarme en la lista de espera</span><span class="short-join">Unirme a la lista de espera</span></button>
+          <button type="button" class="watch" data-watch aria-label="Ver historia"><span><svg aria-hidden="true"><use href="#play"/></svg></span><b>Ver historia</b></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="niubot" class="wrap moments section" aria-labelledby="moments-title">
+      <div class="moments-copy">
+        <div class="eyebrow">NiuBot en casa</div>
+        <h2 id="moments-title">Un día con <em>NiuBot.</em></h2>
+        <p>Así imaginamos a nuestro primer robot de compañía en esos pequeños momentos que hacen la diferencia.</p>
+        <div class="stories">
+          <div class="story active">
+            <h3><button aria-expanded="true" aria-controls="s1" data-scene="0"><svg aria-hidden="true"><use href="#call"/></svg>Una llamada en familia<svg class="plus" aria-hidden="true"><use href="#add"/></svg></button></h3>
+            <p id="s1">«NiuBot, quiero ver a mi hija». La idea es que baste con pedirlo en voz alta para iniciar una videollamada, sin tener que recorrer menús.</p>
+          </div>
+          <div class="story">
+            <h3><button aria-expanded="false" aria-controls="s2" data-scene="1"><svg aria-hidden="true"><use href="#message"/></svg>Una charla con el café<svg class="plus" aria-hidden="true"><use href="#add"/></svg></button></h3>
+            <p id="s2" hidden>Al desayunar, una conversación sobre la canción que te gusta o los planes de la tarde. Tú eliges el tema, el ritmo y cuándo prefieres estar en silencio.</p>
+          </div>
+          <div class="story">
+            <h3><button aria-expanded="false" aria-controls="s3" data-scene="2"><svg aria-hidden="true"><use href="#pet"/></svg>Un rato con tu mascota<svg class="plus" aria-hidden="true"><use href="#add"/></svg></button></h3>
+            <p id="s3" hidden>¿Y si tu perro pudiera escuchar tu voz cuando sales? Exploramos cómo acompañar también a las mascotas con sonidos familiares.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scene" aria-live="polite">
+        <img class="active" src="../assets/familia.webp" alt="Un hombre mayor conversa con su hija a través de la pantalla de NiuBot." width="1448" height="1086" loading="lazy">
+        <img src="../assets/charla.webp" alt="Una mujer en silla de ruedas charla con NiuBot durante el desayuno." width="1448" height="1086" loading="lazy" aria-hidden="true">
+        <img src="../assets/mascotas.webp" alt="Un perro descansa cerca de NiuBot en la sala." width="1448" height="1086" loading="lazy" aria-hidden="true">
+        <span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span>
+      </div>
+    </section>
+
+    <section id="diseno" class="design" aria-labelledby="design-title">
+      <div class="wrap detail section">
+        <div class="device">
+          <img src="../assets/niubot.webp" alt="Vista frontal de NiuBot con su pantalla, bocina y luz de estado." width="1254" height="1254" loading="lazy">
+          <div class="spots" role="group" aria-label="Explorar las partes de NiuBot">
+            <button class="pin selected" data-detail="0" aria-pressed="true" aria-label="Pantalla"></button>
+            <button class="pin" data-detail="1" aria-pressed="false" aria-label="Bocina"></button>
+            <button class="pin" data-detail="2" aria-pressed="false" aria-label="Luz de estado"></button>
+          </div>
+        </div>
+        <div class="detail-copy">
+          <div class="eyebrow">El diseño de NiuBot</div>
+          <h2 id="design-title">Pensado para <em>tu hogar.</em></h2>
+          <div class="tabs" role="group" aria-label="Detalles del diseño">
+            <button class="selected" data-detail="0" aria-pressed="true">Pantalla</button>
+            <button data-detail="1" aria-pressed="false">Bocina</button>
+            <button data-detail="2" aria-pressed="false">Luz</button>
+          </div>
+          <div class="detail-description" aria-live="polite">
+            <p>Dos ojos sencillos le dan expresión a NiuBot. Al iniciar una videollamada, la pantalla deja el espacio a la cara de quien más quieres ver.</p>
+            <p hidden>La bocina lateral lleva un aro coral que la hace fácil de reconocer. Su lugar, a la altura de la pantalla, acerca la voz a la imagen de quien habla.</p>
+            <p hidden>Una pequeña luz en el pecho está pensada para indicar cuándo NiuBot está activo, sin interrumpir la conversación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="about" aria-labelledby="purpose">
+      <div class="wrap section">
+        <div class="eyebrow">Somos Niumans</div>
+        <h2 id="purpose">Ponemos lo mejor de la inteligencia artificial al servicio de lo que <em>nos hace humanos.</em></h2>
+        <div class="about-bottom">
+          <p>Somos una empresa de robótica de compañía. Diseñamos para que más personas puedan vivir con autonomía y para que sus familias encuentren nuevas maneras de estar presentes.</p>
+          <a class="pill outline" href="../assets/niumans.pdf" download="Niumans-Identidad-de-marca.pdf"><svg aria-hidden="true"><use href="#book"/></svg>Descargar manifiesto <span>PDF</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section faq" id="preguntas" aria-labelledby="questions">
+      <div><div class="eyebrow">Sobre NiuBot</div><h2 id="questions">Preguntas <em>frecuentes.</em></h2></div>
+      <div class="questions">
+        <details><summary>¿Para quién está pensado NiuBot?</summary><p>Pensamos especialmente en personas mayores, personas con discapacidad y familias que viven lejos. También estamos explorando cómo acompañar a las mascotas en casa.</p></details>
+        <details><summary>¿Qué hace la inteligencia artificial?</summary><p>Buscamos que puedas hablar con NiuBot de forma natural. Por ejemplo, que entienda a quién quieres llamar y te pida una aclaración si hay alguna duda.</p></details>
+        <details><summary>¿NiuBot sustituye a una persona cuidadora?</summary><p>No. Su propósito es ofrecer compañía y facilitar el contacto con la familia. El cuidado profesional y la atención de emergencias requieren apoyo humano.</p></details>
+        <details><summary>¿Qué pasa con mi privacidad?</summary><p>Nuestro principio es que tú decidas cuándo interactuar y con quién compartir información. Los controles concretos de cámara, micrófono y datos se comunicarán antes del lanzamiento.</p></details>
+        <details><summary>¿Cuándo podré tener un NiuBot?</summary><p>NiuBot está en desarrollo. Las imágenes y escenas muestran el concepto de producto. Aún no hay una fecha de venta ni un precio confirmado.</p><button type="button" class="text-link" data-waitlist aria-haspopup="dialog">Anotarme en la lista de espera</button></details>
+      </div>
+    </section>
+    <section class="reach"><div class="wrap">
+      <h2>¿Te avisamos cuando <em>llegue NiuBot?</em></h2>
+      <p>NiuBot está en desarrollo. Anótate y te escribiremos cuando esté disponible.</p>
+      <button class="pill primary" type="button" data-waitlist aria-haspopup="dialog">Anotarme en la lista de espera</button>
+      <div class="other-contact">¿Tienes otra pregunta? <button type="button" data-contact>Escríbenos</button></div>
+    </div></section>
+  </main>
+  <footer class="wrap"><a class="logo" href="#/"><img src="../assets/niumans.svg" width="1365" height="269" alt="Niumans, volver al inicio"></a><span>Inteligencia que cuida.</span><small>© 2026 Niumans</small></footer>
+
+  <dialog id="contacto" aria-labelledby="contact-title">
+    <button class="close" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="eyebrow">Contacto</div>
+    <h2 id="contact-title">Hablemos.</h2>
+    <p>Elige un tema para preparar tu correo al equipo de Niumans.</p>
+    <label for="tema">Me interesa</label>
+    <div class="choose"><select id="tema"><option value="Quiero compartirles una idea para NiuBot.">Compartir una idea</option><option value="Me interesa explorar una colaboración con Niumans.">Colaborar con Niumans</option><option value="Quisiera ponerme en contacto con el equipo de Niumans.">Otro tema</option></select></div>
+    <a class="pill primary send" id="mailto" href="mailto:hola@niumans.ai"><svg aria-hidden="true"><use href="#envelope"/></svg>Abrir mi correo</a>
+    <div class="email"><span>hola@niumans.ai</span><button type="button" id="copy-btn"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copiar</span></button></div>
+  </dialog>
+  <dialog id="historia" aria-label="Historia visual de Niumans">
+    <div class="reel">
+      <div class="reel-photo"><img src="../assets/charla.webp" width="1448" height="1086" alt=""><span class="photo-light" aria-hidden="true"><span class="light-glint"></span></span></div>
+      <div class="reel-top"><div class="lines"></div><button class="close" type="button" data-close aria-label="Cerrar historia"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+      <div class="reel-bottom">
+        <div><div class="eyebrow">Imagina un día con NiuBot</div><p id="caption" aria-live="polite"></p></div>
+        <button type="button" class="toggle" aria-label="Pausar"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="waitlist" aria-labelledby="wait-title" aria-describedby="wait-note">
+  <button type="button" class="close" aria-label="Cerrar" data-dismiss data-close>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
+  </button>
+  <div class="wait-brand"><img src="/assets/simbolo.svg" width="35" height="25" alt=""> NiuBot</div>
+  <h2 id="wait-title" tabindex="-1"><span data-en="Waitlist">Lista de espera</span><span class="wait-dot">.</span></h2>
+  <p id="wait-note" data-en="We’ll email you when NiuBot is available.">Te avisaremos por correo cuando NiuBot esté disponible.</p>
+  <form method="post" action="/api/lista-de-espera" novalidate>
+    <label for="wait-email" data-en="Email address">Correo electrónico</label>
+    <input id="wait-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required autofocus aria-describedby="wait-error wait-purpose" placeholder="nombre@ejemplo.com">
+    <p id="wait-error" role="alert"></p>
+    <button type="submit" class="pill wait-submit" data-en="Join the waitlist">Anotarme en la lista de espera</button>
+    <p id="wait-purpose"><span data-en="We’ll only use your email for this notification. To leave the list, ">Usaremos tu correo solo para este aviso. Para salir de la lista, </span><a href="mailto:hola@niumans.ai?subject=NiuBot%20-%20Baja%20de%20la%20lista%20de%20espera" data-en="contact us.">escríbenos.</a></p>
+  </form>
+  <button type="button" class="pill wait-submit" id="wait-done" data-en="Done" hidden>Listo</button>
+</dialog>
+
+</template>
+
+<script type="module">
+const ASSETS = ["charla.webp", "dm-sans-bold.woff2", "dm-sans-regular.woff2", "familia.webp", "fraunces-italic.woff2", "mascotas.webp", "niubot.webp", "niumans-light.svg", "niumans.pdf", "niumans.svg", "nosotros.webp", "onda.svg", "portada.webp", "presencia.webp", "simbolo.svg", "una-mano-que-acompana.webp", "una-tarde-de-lectura.webp"];
+const TITLES = {"home": "Niumans — Inteligencia que cuida.", "niubot": "NiuBot — Niumans"};
+const VIEWS = {};
+VIEWS.home = async function(A){
+// Shared between the bilingual company page and the product page.
+function initWaitlist(open = dialog => dialog.showModal()){
+  const dialog = document.getElementById('waitlist');
+  const form = dialog.querySelector('form');
+  const email = form.elements.namedItem('email');
+  const submit = form.querySelector('button');
+  const error = dialog.querySelector('#wait-error');
+  const done = dialog.querySelector('#wait-done');
+  const title = dialog.querySelector('#wait-title span');
+  const lang = (es,en) => document.documentElement.lang === 'en' ? en : es;
+  let pending = false;
+  let registered = false;
+
+  function update(){
+    form.hidden = registered;
+    done.hidden = !registered;
+    title.textContent = registered
+      ? lang('Ya estás en la lista','You’re on the list')
+      : lang('Lista de espera','Waitlist');
+    email.placeholder = lang('nombre@ejemplo.com','name@example.com');
+    submit.textContent = pending
+      ? lang('Guardando…','Saving…')
+      : lang('Anotarme en la lista de espera','Join the waitlist');
+    submit.disabled = pending;
+    email.readOnly = pending;
+  }
+  for(const button of document.querySelectorAll('[data-waitlist]')){
+    button.addEventListener('click', () => {
+      update();
+      open(dialog);
+      (registered ? done : email).focus({preventScroll:true});
+    });
+  }
+  done.onclick = () => dialog.close();
+  function clearError(){
+    error.textContent = '';
+    email.removeAttribute('aria-invalid');
+  }
+  dialog.addEventListener('close',clearError);
+  email.addEventListener('input',clearError);
+  function invalid(){
+    email.setAttribute('aria-invalid','true');
+    error.textContent = lang('Escribe un correo válido, por ejemplo, ana@ejemplo.com.','Enter a valid email address, like alex@example.com.');
+    email.focus();
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if(pending || registered) return;
+    const value = email.value.trim();
+    if (!email.validity.valid || !/@[^@]+\.[^@]+$/.test(value)) return invalid();
+    clearError();
+    pending = true;
+    update();
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),12000);
+    try {
+      let result;
+      try { result = await window.sapiensly.lead.submit({email:value}); }
+      catch (failure) { if (failure && failure.code === 'refused') return invalid(); throw failure; }
+      if (!result || !result.ok) throw new Error();
+      registered = true;
+      form.reset();
+    } catch {
+      error.textContent = lang('No pudimos confirmar tu registro. Vuelve a intentarlo.','We couldn’t confirm your signup. Please try again.');
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      update();
+      if(registered && dialog.open){
+        dialog.querySelector('#wait-title').focus({preventScroll:true});
+      }
+    }
+  });
+}
+
+// Reuse the same links on every screen. A native dialog keeps keyboard
+// focus and background taps inside the mobile navigation while it is open.
+function mobileNav(nav, opener, sheet, media) {
+  const anchor=document.createComment('navigation');
+  nav.before(anchor);
+  const mediaQuery=matchMedia(media);
+  const close=()=>{if(sheet.open) sheet.close()};
+  function restore(){
+    if(sheet.open)return;
+    anchor.after(nav);
+    opener.setAttribute('aria-expanded','false');
+  }
+  opener.setAttribute('aria-haspopup','dialog');
+  opener.setAttribute('aria-controls',sheet.id);
+  opener.addEventListener('click',()=>{
+    if(!mediaQuery.matches)return;
+    sheet.querySelector('.drawer-body').prepend(nav);
+    opener.setAttribute('aria-expanded','true');
+    sheet.showModal();
+    sheet.scrollTop=0;
+    nav.querySelector('a')?.focus({preventScroll:true});
+  });
+  sheet.addEventListener('close',restore);
+  sheet.addEventListener('click',event=>{
+    if(event.target.closest('a, [data-lang], .drawer-close'))close();
+    else if(event.target===sheet){
+      const b=sheet.getBoundingClientRect();
+      if(event.clientY>b.bottom||event.clientX<b.left||event.clientX>b.right)close();
+    }
+  });
+  mediaQuery.addEventListener('change',close);
+  window.addEventListener('pagehide',close);
+}
+// Follow a deliberate horizontal swipe. Leave vertical scrolling, pinch to
+// zoom, and control taps to the browser.
+function swipe(node, step) {
+  let start=null;
+  node.addEventListener('touchstart',e=>{
+    start=e.touches.length===1&&!e.target.closest('button, a, select') ? e.touches[0] : null;
+  },{passive:true});
+  node.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true});
+  node.addEventListener('touchcancel',()=>{start=null});
+  node.addEventListener('touchend',e=>{
+    if(!start||e.touches.length)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.7)step(dx<0?1:-1);
+  },{passive:true});
+}
+// Niumans • optical point sculptures. Supply a canvas with a CSS-sized parent.
+function mountForm(canvas) {
+  const context = canvas.getContext('2d', {alpha:true});
+  if (!context) return {select(){},pause(){},destroy(){}};
+  const {sin,cos,PI,max,min}=Math, tau=2*PI;
+  const small = canvas.getBoundingClientRect().width < 460;
+  const rings = small ? 36 : 48, samples=small ? 112 : 152;
+  const band=rings/4, n=rings*samples;
+  const xyz=new Float32Array(n*3), previous=new Float32Array(xyz.length);
+  const px=new Float32Array(n), py=new Float32Array(n), power=new Float32Array(n);
+  const pulse=new Float32Array(n), palettes=new Uint8Array(rings);
+  const angles=new Float32Array(samples), ca=new Float32Array(samples), sa=new Float32Array(samples);
+  const heartX=new Float32Array(samples),heartY=new Float32Array(samples);
+  for(let i=0;i<samples;i++){
+    const a=tau*i/(samples-1);
+    angles[i]=a;
+    sa[i]=sin(a);ca[i]=cos(a);
+    heartX[i]=sa[i]**3;
+    heartY[i]=(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a)+2.5)/16;
+  }
+  for(let j=0;j<rings;j++){
+    const q=j/rings;
+    palettes[j]=Math.abs(q-.25)<.024||Math.abs(q-.75)<.024?1:0;
+    for(let i=0;i<samples;i++){
+      pulse[j*samples+i]=.44+.56*((((i+13)*727 + j*4513+i*j*61)%127)/127)**2;
+    }
+  }
+  // A small atlas lets additive luminance and depth of field share a single draw call per point.
+  const light=canvas.ownerDocument.createElement('canvas');
+  const cell=40,levels=12;
+  light.width=levels*cell;light.height=cell*2;
+  const lc=light.getContext('2d');
+  for(let k=0;k<2;k++){
+    const rgb=k?'255,117,93':'99,245,223';
+    for(let i=0;i<levels;i++){
+      const u=(i+1)/levels, r=cell/2, x=i*cell+r,y=k*cell+r;
+      const grad=lc.createRadialGradient(x,y,0,x,y,r);
+      grad.addColorStop(0,'rgba('+(k?'255,210,175':'202,255,249')+','+u+')');
+      grad.addColorStop(.104,'rgba('+rgb+','+u*.95+')');
+      grad.addColorStop(.142,'rgba('+rgb+','+u*.41+')');
+      grad.addColorStop(.27,'rgba('+rgb+','+u*.1+')');
+      grad.addColorStop(.52,'rgba('+rgb+','+u*.035+')');
+      grad.addColorStop(1,'rgba('+rgb+',0)');
+      lc.fillStyle=grad;lc.fillRect(x-r,y-r,cell,cell);
+    }
+  }
+  let state=0,clock=0,blend=1,prevTime=0,raf=0,visible=true,frozen=false,closed=false;
+  let w=0,h=0,scale=0,dot=0,dpr=1;
+  function shape(j){
+    const q=(j+.5)/rings;
+    const surge=sin(PI*blend)*.11;
+    const t=clock,theta=q*tau;
+    let ay=.22*sin(.43*t+.4),ax=.14*cos(.53*t),az=.05*sin(.3*t),cx=0,cy=0,cz=0;
+    let radius=0,tube=0;
+    if(state===1){
+      const slot=Math.floor(j/band);
+      const arc=tau*(j%band)/band;
+      tube=.062+.008*sin(.5*t);
+      radius=[.915,.78,.69,.23][slot];
+      ax=[.56,-.84,.25,.12][slot]+.26*sin(.6*t+slot);
+      ay=[.21,.56,1.17,.1][slot]+.29*sin(.45*t+slot);
+      az=.34*t+slot*.4;
+      if(slot===3){
+        const lat=((j%band+.5)/band-.5)*PI;
+        cz=radius*sin(lat);
+        radius*=cos(lat);
+      } else {
+        radius+=tube*cos(arc);
+        cz=tube*sin(arc);
+      }
+    } else if(state===2){
+      const phi=2.48*(q-.5);
+      radius=cos(phi)*(.96+.023*sin(t*2.5));
+      cz=.47*sin(phi);
+      ax+=.02;ay+=.21;az+=.06;
+    }
+    const sx=sin(ax),xx=cos(ax),sy=sin(ay),xy=cos(ay),sz=sin(az),xz=cos(az);
+    const offset=j*samples, k0=offset*3;
+    const f=min(1,max(0,(blend-.13*q)/.87)),ease=f*f*(3-2*f);
+    const dynamic=.46*sin(t*.87),twist=.48*sin(.45*t);
+    for(let i=0;i<samples;i++){
+      const index=offset+i,b=k0+i*3;
+      if(state===0){
+        const u=2*i/(samples-1)-1;
+        const env=.14+.86*(1-u*u);
+        const a=theta+u*3.7+twist+.7*sin(u*4.8+t*.7);
+        cx=1.07*u;
+        cy=env*(.51*sin(u*4.65+dynamic)+.38*sin(a)+.115*cos(theta*2+2*u+.6*t));
+        cz=.57*env*cos(a)+.12*sin(u*4+t*.67);
+      }else if(state===1){
+        cx=radius*ca[i];cy=radius*sa[i];
+      }else{
+        cx=radius*heartX[i];cy=radius*heartY[i];
+      }
+      // Independent rotations per ring, then a perspective camera in model space.
+      const a=cy*xx-cz*sx,d=cy*sx+cz*xx,x=cx*xy+d*sy,z=d*xy-cx*sy;
+      let X=x*xz-a*sz,Y=a*xz+x*sz,Z=z;
+      if(blend<1){
+        X=previous[b]+(X-previous[b])*ease+surge*sin(angles[i]+theta);
+        Y=previous[b+1]+(Y-previous[b+1])*ease+surge*cos(angles[i]+theta);
+        Z=previous[b+2]+(Z-previous[b+2])*ease;
+      }
+      xyz[b]=X;xyz[b+1]=Y;xyz[b+2]=Z;
+      const p=scale/(1-.115*Z);
+      px[index]=w/2+X*p;py[index]=h*.5-Y*p;
+      const gleam=max(0,cos(angles[i]*2-t*1.6+theta));
+      power[index]=(.52+.5*Z)*pulse[index]+.41*gleam**8 + (palettes[j]?.18:0);
+    }
+  }
+  function draw(){
+    context.clearRect(0,0,w,h);
+    context.globalCompositeOperation='lighter';
+    for(let j=0;j<rings;j++){
+      shape(j);
+      const hot=palettes[j];
+      const b=j*samples;
+      context.lineWidth=max(.58,scale*.0026);
+      context.strokeStyle=hot?'rgba(255,118,80,.42)':'rgba(65,222,205,.19)';
+      context.beginPath();
+      for(let i=b;i<b+samples;i++)context.lineTo(px[i],py[i]);
+      context.stroke();
+      for(let i=b;i<b+samples;i++){
+        const alpha=power[i],lightLevel=max(0,min(levels-1,Math.floor(alpha*levels)));
+        const r=dot*(.67+min(1,alpha)*.53);
+        context.drawImage(light,lightLevel*cell,hot*cell,cell,cell,px[i]-r,py[i]-r,r*2,r*2);
+      }
+    }
+  }
+  function fit(){
+    const box=canvas.getBoundingClientRect();
+    if(!box.width||!box.height)return;
+    dpr=min(2,canvas.ownerDocument.defaultView?.devicePixelRatio||1);
+    w=canvas.width=Math.round(box.width*dpr);
+    h=canvas.height=Math.round(box.height*dpr);
+    scale=min(.40*w,.445*h);
+    dot=scale*(small?.038:.031);
+    draw();
+  }
+  function frame(time){
+    if(closed||!visible||frozen)return;
+    const dt=time-prevTime;
+    if(dt>=29||!prevTime){
+      const step=prevTime?min(.08,dt/1000):0;
+      prevTime=time;clock+=step;
+      blend=min(1,blend+step/.92);
+      if(dpr!==min(2,canvas.ownerDocument.defaultView?.devicePixelRatio||1))fit();else draw();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    cancelAnimationFrame(raf);prevTime=0;
+    if(!closed&&visible&&!frozen)raf=requestAnimationFrame(frame);
+  }
+  const resize=typeof ResizeObserver==='function'?new ResizeObserver(fit):null;
+  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    visible=entries[0].isIntersecting;sync();
+  }):null;
+  observer?.observe(canvas);
+  resize?.observe(canvas);
+  fit();sync();
+  return {
+    select(index){
+      const next=Number(index);
+      if(closed||![0,1,2].includes(next)||next===state)return;
+      previous.set(xyz);state=next;
+      blend=frozen||!visible?1:0;
+      if(blend===1)draw();
+    },
+    pause(value){
+      if(closed)return;
+      frozen=!!value;
+      if(frozen&&blend<1){blend=1;draw();}
+      sync();
+    },
+    destroy(){closed=true;sync();resize?.disconnect();observer?.disconnect();}
+  };
+}
+// Particle filaments in perspective, aligned with the light sculpture.
+function mountDust(canvas) {
+  const c=canvas.getContext('2d'), hero=canvas.closest('.hero'), subject=canvas.previousElementSibling;
+  if(!c) return {pause(){}};
+  const {cos,sin,PI,min,max,pow}=Math, turn=PI*2;
+  let seed=493;
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  let w,h,cx,cy,size,small,visible=true,frozen=false,raf=0,last=0,time=0,px=-300,py=-300,pulse=-3;
+  let aimX=-300,aimY=-300,hitX=0,hitY=0;
+  const field=Array.from({length:1950},()=>[rand(),rand(),rand(),rand()]);
+  // Build reusable light sprites for soft glows with a sharp central point.
+  const lights=['103,245,231','255,145,95','255,244,219','64,200,194'].map(tint=>{
+    const lamp=document.createElement('canvas');lamp.width=lamp.height=40;
+    const b=lamp.getContext('2d'),g=b.createRadialGradient(20,20,0,20,20,20);
+    for(const [d,f] of [[0,1],[.16,.98],[.24,.48],[.4,.16],[1,0]])g.addColorStop(d,'rgba('+tint+','+f+')');
+    b.fillStyle=g;b.fillRect(0,0,40,40);return lamp;
+  });
+  function light(x,y,s,a,k) {
+    if(x<0||y<0||x>w||y>h||a<.028)return;
+    const dx=px-x,dy=py-y, near=max(0,1-(dx*dx+dy*dy)/15000);
+    if(near>0){
+      const pull=near*near*.32;
+      x+=dx*pull;y+=dy*pull;a+=near*.45;s+=near*2.2;
+    }
+    c.globalAlpha=min(1,a);
+    c.drawImage(lights[k],x-s*.5,y-s*.5,s,s);
+  }
+  function draw() {
+    c.clearRect(0,0,w,h);
+    const y0=cy+.0075*size*cos(time*turn/7);
+    // A volumetric cloud of luminous points orbiting a tilted superellipse.
+    const n=small?410:810;
+    for(let i=0;i<n;i++){
+      const [a,b,d,e]=field[i],phi=a*turn+time*(.04+.085*e);
+      const u=cos(phi),v=sin(phi),z=sin(b*turn+time*.2);
+      const grow=1+(d*d-.12)*.46+z*.035;
+      const x=cx+size*.364*grow*Math.sign(u)*pow(Math.abs(u),.81);
+      const y=y0+size*(.232*grow*Math.sign(v)*pow(Math.abs(v),.8)*(1+.17*u)+z*.018);
+      const blink=pow(.5+.5*cos(time*(.6+e*2.8)+19*d),2);
+      light(x,y,(3+e*6)*(1+.3*z),(.1+blink*.72)*(1-d*.46),b<.12?2:u>.32?1:0);
+    }
+    // Interlaced current below the face, with depth from the perspective divide.
+    for(let i=0;i<(small?630:1140);i++){
+      const [a,b,d,e]=field[i+810],t=(a+time*(.025+.03*d))%1;
+      const z=.7*cos(t*turn*1.4+time*.34+b*1.2);
+      const f=1/(1-.14*z),u=(t-.5)*1.95*f, x=cx+size*u;
+      const phase=t*8-time*.23+b*1.8;
+      const y=y0+size*(.271+sin(phase)*(.042+.026*d)+.042*cos(t*16+time*.33+d)+.055*(d-.5)+.01*(b-.5))*f;
+      const fade=min(1,t*10,(1-t)*10)*(small?.82:max(0,min(1,x/w*2-.46)));
+      light(x,y,(2+e*4.6)*f,fade*(.09+.63*pow(.5+.5*sin(time*2.25+b*27),4)),i%11===0?2:3);
+    }
+    // An expanding spark wave follows a tap.
+    const t=(time-pulse)/1.65;
+    if(t>=0&&t<1)for(let i=0;i<210;i++){
+      const [a,b,d,e]=field[i+271],angle=turn*a+t*.4;
+      const radius=(.3+.12*d)*size*(1-pow(1-t,2));
+      light(hitX+cos(angle)*radius,hitY+sin(angle)*radius,3+e*9,(1-t)*(.4+.6*b),b>.6?1:0);
+    }
+    c.globalAlpha=1;
+  }
+  function fit(){
+    const box=canvas.getBoundingClientRect(),art=subject.getBoundingClientRect();
+    w=box.width;h=box.height;small=innerWidth<760||h<innerHeight*.65;
+    const dpr=min(devicePixelRatio||1,small?1.45:1.75);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);c.setTransform(dpr,0,0,dpr,0,0);
+    size=art.width;cx=art.left-box.left+size*.51;cy=art.top-box.top+art.height*.478;
+    draw();
+  }
+  function frame(now){
+    if(!last||now-last>=27){
+      time+=last?min(.08,(now-last)*.001):0; last=now;
+      px+=(aimX-px)*.24;py+=(aimY-py)*.24;draw();
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function sync(){
+    cancelAnimationFrame(raf);last=0;
+    if(visible&&!frozen&&!document.hidden)raf=requestAnimationFrame(frame);
+  }
+  function point(event) {
+    const area=canvas.getBoundingClientRect();
+    aimX=event.clientX-area.left;aimY=event.clientY-area.top;
+    if(event.type==='pointerdown'&&!event.target.closest('a,button')&&!frozen){
+      hitX=aimX;hitY=aimY;pulse=time;
+    }
+  }
+  hero.addEventListener('pointermove',point,{passive:true});
+  hero.addEventListener('pointerdown',point,{passive:true});
+  const leave=()=>{aimX=px=-300;aimY=py=-300};
+  hero.addEventListener('pointerleave',leave);
+  hero.addEventListener('pointercancel',leave);
+  hero.addEventListener('pointerup',e=>{if(e.pointerType==='touch')leave()});
+  const resize=new ResizeObserver(fit);resize.observe(canvas);resize.observe(subject);
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()}).observe(canvas);
+  document.addEventListener('visibilitychange',sync);fit();sync();
+  return {pause(flag){frozen=flag;sync()}};
+}
+// A quiet D major pentatonic soundscape. Nothing is created until a user opts in.
+function mountAudio(buttons, language) {
+  const controls = Array.from(buttons);
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  let ctx, master, room, nextNote, stopTimer;
+  let on = false, unavailable = !Audio, phrase = 0, revision = 0;
+
+  function translate() {
+    const es = language() === 'es';
+    const label = unavailable ? (es ? 'Audio no disponible' : 'Audio unavailable')
+      : on ? (es ? 'Desactivar sonido' : 'Mute sound')
+      : (es ? 'Activar sonido' : 'Enable sound');
+    for (const button of controls) {
+      button.setAttribute('aria-pressed', String(on));
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      button.disabled = unavailable;
+      const span = button.querySelector('span:not([aria-hidden="true"])');
+      if (span) span.textContent = label;
+    }
+  }
+
+  // Dry stereo image, with a shared diffuse tail behind each voice.
+  function voice(position) {
+    const level = ctx.createGain();
+    const pan = ctx.createStereoPanner?.();
+    if (pan) {
+      pan.pan.value = position;
+      level.connect(pan);
+      pan.connect(master);
+    } else level.connect(master);
+    level.connect(room);
+    return level;
+  }
+  function sine(hz, output, start = ctx.currentTime) {
+    const osc = ctx.createOscillator();
+    osc.frequency.value = hz;
+    osc.connect(output);
+    osc.start(start);
+    return osc;
+  }
+  function prepare() {
+    ctx = new Audio();
+    master = ctx.createGain();
+    master.gain.value = 0;
+    master.connect(ctx.destination);
+    room = ctx.createConvolver();
+    const impulse = ctx.createBuffer(2, Math.floor(2.9 * ctx.sampleRate), ctx.sampleRate);
+    for (let side = 0; side < 2; side++) {
+      const channel = impulse.getChannelData(side);
+      for (let i = 0; i < channel.length; i++) {
+        const t = i / ctx.sampleRate;
+        channel[i] = (Math.random() * 2 - 1) * Math.min(1, t * 40) * Math.exp(-2.3 * t);
+      }
+    }
+    room.buffer = impulse;
+    const wet = ctx.createGain();
+    wet.gain.value = .88;
+    room.connect(wet);
+    wet.connect(master);
+
+    // Slow, slightly detuned voices swell independently around a stable open fifth.
+    const bed = [
+      [146.83, .145, -.12, .043], [220, .095, .44, .057],
+      [220.18, .065, -.52, .033], [293.58, .058, .28, .061],
+      [329.63, .034, -.59, .079], [369.99, .032, .49, .039]
+    ];
+    for (const [hz, volume, position, rate] of bed) {
+      const level = voice(position);
+      level.gain.value = volume;
+      const swell = ctx.createGain();
+      swell.gain.value = volume * .46;
+      swell.connect(level.gain);
+      sine(rate, swell);
+      sine(hz, level);
+    }
+  }
+
+  // Widely spaced bell notes with an offset second harmonic.
+  const notes = [9, 14, 7, 4, 2, 7, 12, 9, 4, 0, 2, 7];
+  const rests = [2.5, 5.9, 3.1, 6.8, 2.2, 4.3, 5.6, 3.8, 6.7, 2.8, 4, 7.1];
+  function chime() {
+    if (!on || document.hidden) return;
+    const hz = 293.665 * 2 ** (notes[phrase] / 12);
+    const position = Math.cos(phrase * 2.4) * .47;
+    const t = ctx.currentTime + .09;
+    for (const [ratio, peak, duration] of [[1, .145, 6.6], [2.003, .021, 2.8]]) {
+      const level = voice(position);
+      level.gain.setValueAtTime(0, t);
+      level.gain.linearRampToValueAtTime(peak, t + .17);
+      level.gain.exponentialRampToValueAtTime(.00001, t + duration);
+      sine(hz * ratio, level, t).stop(t + duration + .02);
+    }
+    nextNote = setTimeout(chime, rests[phrase] * 1000);
+    phrase = (phrase + 1) % notes.length;
+  }
+  function sync() {
+    const id = ++revision;
+    clearTimeout(nextNote);
+    clearTimeout(stopTimer);
+    if (!ctx) return;
+    const audible = on && !document.hidden;
+    const now = ctx.currentTime;
+    const fade = audible ? .85 : document.hidden ? .05 : .34;
+    const volume = master.gain.value;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(volume, now);
+    master.gain.linearRampToValueAtTime(audible ? .26 : 0, now + fade);
+    if (audible) {
+      ctx.resume().then(() => {
+        if (id === revision) chime();
+      }).catch(() => {
+        if (id === revision) { on = false; translate(); sync(); }
+      });
+    } else {
+      stopTimer = setTimeout(() => {
+        if (id === revision && ctx.state === 'running') ctx.suspend().catch(() => {});
+      }, fade * 1000 + 30);
+    }
+  }
+  function toggle() {
+    if (unavailable) return;
+    if (!ctx) {
+      try { prepare(); }
+      catch {
+        unavailable = true;
+        ctx?.close().catch(() => {});
+        ctx = null;
+        translate();
+        return;
+      }
+    }
+    on = !on;
+    translate();
+    sync();
+  }
+  for (const button of controls) button.addEventListener('click', toggle);
+  if (controls.length) document.addEventListener('visibilitychange', sync);
+  translate();
+  return {
+    translate,
+    destroy() {
+      revision++;
+      clearTimeout(nextNote);
+      clearTimeout(stopTimer);
+      document.removeEventListener('visibilitychange', sync);
+      for (const button of controls) button.removeEventListener('click', toggle);
+      ctx?.close().catch(() => {});
+    }
+  };
+}
+
+
+
+
+
+const $=selector=>document.querySelector(selector), all=selector=>Array.from(document.querySelectorAll(selector));
+const root=document.documentElement;
+let english=false;
+const t=(es,en)=>english?en:es;
+const setLabel=(el,name)=>{el.setAttribute('aria-label',name);el.title=name};
+const expanded=(el,state)=>el.setAttribute('aria-expanded',String(state));
+const header=$('header'),burger=$('.burger'),language=$('.language'),langs=$('#idiomas'),menu=$('nav');
+const pages=all('nav a').map(a=>[a,$(a.hash)]);
+function scrollMenu(){
+ header.classList.toggle('compact',scrollY>26);
+ let active=null;
+ for(const [a,region] of pages)if(region.getBoundingClientRect().top<innerHeight*.4)active=a;
+ for(const [a] of pages){
+   a.classList.toggle('active',active===a);
+   if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+ }
+}
+scrollMenu();addEventListener('scroll',scrollMenu,{passive:true});
+const drawer=$('#drawer');
+mobileNav(menu,burger,drawer,'(max-width:980px)');
+function openLang(value){langs.hidden=!value;expanded(language,value)}
+language.onclick=()=>openLang(langs.hidden);
+for(const action of ['click','focusin'])document.addEventListener(action,e=>{
+ if(!e.target.closest('.lang'))openLang(false);
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!langs.hidden){openLang(false);language.focus()}
+});
+matchMedia('(max-width:980px)').addEventListener('change',()=>openLang(false));
+const shapes=all('[data-shape]');
+const form=mountForm($('#form')),dust=mountDust($('#dust'));
+const audio=mountAudio(all('[data-sound]'),()=>english?'en':'es');
+shapes.forEach((el,idx)=>el.onclick=()=>{
+ const wasOpen=el.getAttribute('aria-expanded')==='true';
+ for(const button of shapes){
+   const show=button===el&&!wasOpen;
+   expanded(button,show);$('#'+button.getAttribute('aria-controls')).hidden=!show;
+ }
+ if(!wasOpen)form.select(idx);
+});
+const motion=all('#motion,.model-motion'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches;
+function syncMotion(){
+ const blocked=paused||!!$('dialog[open]');root.classList.toggle('paused',blocked);
+ form.pause(blocked);dust.pause(blocked);
+ for(const btn of motion){
+   setLabel(btn,paused?t('Reanudar animación','Resume animation'):t('Pausar animación','Pause animation'));
+   btn.querySelector('use').setAttribute('href',paused?'#play':'#pause');
+ }
+}
+motion.forEach(btn=>btn.onclick=()=>{paused=!paused;syncMotion()});
+reduced.addEventListener('change',()=>{paused=reduced.matches;syncMotion()});
+const contact=$('#contact'), topic=$('#topic'), copy=$('#copy-btn'), copyCaption=copy.querySelector('span');
+function draft(){$('#draft').href='mailto:hola@niumans.ai?subject='+encodeURIComponent(topic.value)}
+topic.onchange=draft;
+let copyTimer;
+function resetCopy(){clearTimeout(copyTimer);copyCaption.textContent=t('Copiar','Copy')}
+copy.onclick=async()=>{
+ try{
+   await navigator.clipboard.writeText('hola@niumans.ai');
+   copyCaption.textContent=t('Copiado','Copied');
+ }catch{
+   const range=document.createRange();range.selectNodeContents($('.email>span'));
+   getSelection().removeAllRanges();getSelection().addRange(range);copyCaption.textContent=t('Seleccionado','Selected');
+ }
+ clearTimeout(copyTimer);copyTimer=setTimeout(resetCopy,2400);
+};
+function openDialog(dialog){
+ openLang(false);dialog.showModal();dialog.scrollTop=0;syncMotion();
+}
+initWaitlist(openDialog);
+drawer.addEventListener('close',syncMotion);
+drawer.addEventListener('toggle',syncMotion);
+all('dialog:not(.drawer)').forEach(dialog=>{
+ dialog.querySelector('[data-dismiss]').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right))dialog.close();
+ });
+ dialog.addEventListener('close',syncMotion);
+});
+all('[data-contact]').forEach(el=>el.onclick=()=>{resetCopy();draft();openDialog(contact)});
+$('[data-values]').onclick=()=>openDialog($('#principles'));
+// A visual reading of the manifesto. Each passage can be replayed or held.
+const film=$('#film'),photo=$('.film-photo'),caption=$('.subtitle'),play=$('#playing');
+const manifestoTitle=$('#manifest-title');
+const scenes=[
+ ['presencia','Creemos en un futuro donde la inteligencia artificial nos ayude a ser más humanos.','We believe in a future where artificial intelligence helps us be more human.'],
+ ['una-tarde-de-lectura','Donde envejecer pueda significar seguir siendo independiente.','Where growing older can mean staying independent.'],
+ ['charla','Donde una discapacidad encuentre cada vez menos barreras.','Where people with disabilities face fewer barriers.'],
+ ['familia','Donde la distancia deje de ser un obstáculo para estar cerca.','Where distance no longer gets in the way of being close.'],
+ ['mascotas','Donde cuidar a quienes amamos sea más sencillo.','Where caring for those we love is simpler.'],
+ ['nosotros',manifestoTitle.textContent,manifestoTitle.dataset.en],
+ ['portada','Por eso creamos inteligencia que escucha, aprende, acompaña y ayuda.','That’s why we create intelligence that listens, learns, keeps us company and helps.'],
+ ['familia','Porque la tecnología más extraordinaria es aquella que hace posible una vida mejor.','Because the most extraordinary technology makes a better life possible.'],
+ ['presencia','Somos Niumans.','We are Niumans.']
+];
+let index=0,elapsed=0,last=0,playing=false,request=0;
+const duration=6500;
+const progress=scenes.map((_,i)=>{
+ const b=document.createElement('button');b.type='button';$('.frames').append(b);
+ b.onclick=()=>showScene(i);return b;
+});
+function showScene(i){
+ index=i;elapsed=0;last=0;const [img,es,en]=scenes[i];
+ film.dataset.scene=img;photo.src=A(img+'.webp');
+ caption.textContent=t(es,en);
+ $('#back-scene').disabled=i===0;
+ $('#next-scene').disabled=i===scenes.length-1;
+ progress.forEach((el,n)=>{el.style.setProperty('--progress',n<i?1:0);el.setAttribute('aria-current',String(n===i))});
+ if(i<scenes.length-1){const next=new Image();next.src=A(scenes[i+1][0]+'.webp')}
+}
+function tick(now){
+ if(!playing||!film.open)return;
+ if(last&&!document.hidden)elapsed+=Math.min(300,now-last);
+ last=now;progress[index].style.setProperty('--progress',Math.min(1,elapsed/duration));
+ if(elapsed>=duration){
+  if(index===scenes.length-1){setPlay(false);return}
+  showScene(index+1);
+ }
+ request=requestAnimationFrame(tick);
+}
+function setPlay(value){
+ cancelAnimationFrame(request);playing=value;last=0;
+ film.classList.toggle("is-playing", value);
+ setLabel(play,value?t('Pausar','Pause'):t('Reproducir','Play'));
+ play.querySelector('use').setAttribute('href',value?'#pause':'#play');
+ if(value){if(elapsed>=duration)showScene(0);request=requestAnimationFrame(tick)}
+}
+play.onclick=()=>setPlay(!playing);
+document.addEventListener('visibilitychange',()=>{if(film.open&&document.hidden)setPlay(false)});
+film.addEventListener('close',()=>setPlay(false));
+function moveScene(step){
+ const next=index+step;
+ if(next>=0&&next<scenes.length)showScene(next);
+}
+$('#back-scene').onclick=()=>moveScene(-1);
+$('#next-scene').onclick=()=>moveScene(1);
+swipe($('.frame'),moveScene);
+film.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')moveScene(1);
+ if(e.key==='ArrowLeft')moveScene(-1);
+});
+all('[data-watch]').forEach(btn=>btn.onclick=()=>{showScene(0);openDialog(film);setPlay(!reduced.matches&&!paused)});
+const texts=all('[data-en]').map(el=>[el,el.textContent]),alts=all('[data-alt-en]').map(el=>[el,el.alt]);
+function translate(code){
+ english=code==='en';root.lang=t('es-MX','en');
+ for(const [el,es] of texts)el.textContent=t(es,el.dataset.en);
+ for(const [el,es] of alts)el.alt=t(es,el.dataset.altEn);
+ all('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.lang===code)));
+ language.querySelector('span').textContent=code.toUpperCase();setLabel(language,t('Cambiar idioma','Change language'));
+ menu.setAttribute('aria-label',t('Navegación principal','Main navigation'));
+ film.setAttribute('aria-label',t('Manifiesto de Niumans','Niumans manifesto'));
+ all('[data-dismiss]').forEach(btn=>setLabel(btn,t('Cerrar','Close')));
+ progress.forEach((el,n)=>setLabel(el,t(scenes[n][1],scenes[n][2])));
+ openLang(false);
+ setLabel(burger,t('Abrir menú','Open menu'));setLabel($('.drawer-close'),t('Cerrar menú','Close menu'));
+ drawer.setAttribute('aria-label',t('Menú principal','Main menu'));
+ setLabel($('#back-scene'),t('Escena anterior','Previous scene'));
+ setLabel($('#next-scene'),t('Escena siguiente','Next scene'));
+ syncMotion();audio.translate();resetCopy();draft();scrollMenu();
+}
+all('[data-lang]').forEach(el=>el.onclick=()=>{translate(el.dataset.lang);if(!el.closest('.drawer'))language.focus()});
+translate('es');
+
+};
+VIEWS.niubot = async function(A){
+// Shared between the bilingual company page and the product page.
+function initWaitlist(open = dialog => dialog.showModal()){
+  const dialog = document.getElementById('waitlist');
+  const form = dialog.querySelector('form');
+  const email = form.elements.namedItem('email');
+  const submit = form.querySelector('button');
+  const error = dialog.querySelector('#wait-error');
+  const done = dialog.querySelector('#wait-done');
+  const title = dialog.querySelector('#wait-title span');
+  const lang = (es,en) => document.documentElement.lang === 'en' ? en : es;
+  let pending = false;
+  let registered = false;
+
+  function update(){
+    form.hidden = registered;
+    done.hidden = !registered;
+    title.textContent = registered
+      ? lang('Ya estás en la lista','You’re on the list')
+      : lang('Lista de espera','Waitlist');
+    email.placeholder = lang('nombre@ejemplo.com','name@example.com');
+    submit.textContent = pending
+      ? lang('Guardando…','Saving…')
+      : lang('Anotarme en la lista de espera','Join the waitlist');
+    submit.disabled = pending;
+    email.readOnly = pending;
+  }
+  for(const button of document.querySelectorAll('[data-waitlist]')){
+    button.addEventListener('click', () => {
+      update();
+      open(dialog);
+      (registered ? done : email).focus({preventScroll:true});
+    });
+  }
+  done.onclick = () => dialog.close();
+  function clearError(){
+    error.textContent = '';
+    email.removeAttribute('aria-invalid');
+  }
+  dialog.addEventListener('close',clearError);
+  email.addEventListener('input',clearError);
+  function invalid(){
+    email.setAttribute('aria-invalid','true');
+    error.textContent = lang('Escribe un correo válido, por ejemplo, ana@ejemplo.com.','Enter a valid email address, like alex@example.com.');
+    email.focus();
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if(pending || registered) return;
+    const value = email.value.trim();
+    if (!email.validity.valid || !/@[^@]+\.[^@]+$/.test(value)) return invalid();
+    clearError();
+    pending = true;
+    update();
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),12000);
+    try {
+      let result;
+      try { result = await window.sapiensly.lead.submit({email:value}); }
+      catch (failure) { if (failure && failure.code === 'refused') return invalid(); throw failure; }
+      if (!result || !result.ok) throw new Error();
+      registered = true;
+      form.reset();
+    } catch {
+      error.textContent = lang('No pudimos confirmar tu registro. Vuelve a intentarlo.','We couldn’t confirm your signup. Please try again.');
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
+      update();
+      if(registered && dialog.open){
+        dialog.querySelector('#wait-title').focus({preventScroll:true});
+      }
+    }
+  });
+}
+
+// Reuse the same links on every screen. A native dialog keeps keyboard
+// focus and background taps inside the mobile navigation while it is open.
+function mobileNav(nav, opener, sheet, media) {
+  const anchor=document.createComment('navigation');
+  nav.before(anchor);
+  const mediaQuery=matchMedia(media);
+  const close=()=>{if(sheet.open) sheet.close()};
+  function restore(){
+    if(sheet.open)return;
+    anchor.after(nav);
+    opener.setAttribute('aria-expanded','false');
+  }
+  opener.setAttribute('aria-haspopup','dialog');
+  opener.setAttribute('aria-controls',sheet.id);
+  opener.addEventListener('click',()=>{
+    if(!mediaQuery.matches)return;
+    sheet.querySelector('.drawer-body').prepend(nav);
+    opener.setAttribute('aria-expanded','true');
+    sheet.showModal();
+    sheet.scrollTop=0;
+    nav.querySelector('a')?.focus({preventScroll:true});
+  });
+  sheet.addEventListener('close',restore);
+  sheet.addEventListener('click',event=>{
+    if(event.target.closest('a, [data-lang], .drawer-close'))close();
+    else if(event.target===sheet){
+      const b=sheet.getBoundingClientRect();
+      if(event.clientY>b.bottom||event.clientX<b.left||event.clientX>b.right)close();
+    }
+  });
+  mediaQuery.addEventListener('change',close);
+  window.addEventListener('pagehide',close);
+}
+// Follow a deliberate horizontal swipe. Leave vertical scrolling, pinch to
+// zoom, and control taps to the browser.
+function swipe(node, step) {
+  let start=null;
+  node.addEventListener('touchstart',e=>{
+    start=e.touches.length===1&&!e.target.closest('button, a, select') ? e.touches[0] : null;
+  },{passive:true});
+  node.addEventListener('touchmove',e=>{if(e.touches.length>1)start=null},{passive:true});
+  node.addEventListener('touchcancel',()=>{start=null});
+  node.addEventListener('touchend',e=>{
+    if(!start||e.touches.length)return;
+    const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.7)step(dx<0?1:-1);
+  },{passive:true});
+}
+
+
+'use strict';
+const find=(q,root=document)=>root.querySelector(q);
+const list=(q,root=document)=>[...root.querySelectorAll(q)];
+const header=find('header');
+const nav=find('nav');
+const burger=find('.burger');
+const links=list('nav a');
+mobileNav(nav,burger,find('#drawer'),'(max-width:930px)');
+function checkNav(){
+  header.classList.toggle('scrolled',window.scrollY>5);
+  const y=header.offsetHeight+window.innerHeight*.22;
+  links.forEach(link=>{
+    const rect=find(link.hash).getBoundingClientRect();
+    const current=rect.top<=y&&rect.bottom>=y;
+    link.classList.toggle('current',current);
+    if(current)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+checkNav();
+window.addEventListener('scroll',checkNav,{passive:true});
+window.addEventListener('resize',checkNav);
+
+const scenes=list('.scene img');
+const steps=list('[data-scene]');
+steps.forEach((control,index)=>control.addEventListener('click',()=>{
+  const wasOpen=control.getAttribute('aria-expanded')==='true';
+  steps.forEach((other,i)=>{
+    const active=index===i && !wasOpen;
+    other.setAttribute('aria-expanded',String(active));
+    other.closest('.story').classList.toggle('active',active);
+    find('#'+other.getAttribute('aria-controls')).hidden=!active;
+    scenes[i].classList.toggle('active',index===i);
+    scenes[i].setAttribute('aria-hidden',String(index!==i));
+  });
+}));
+list('[data-detail]').forEach(button=>button.addEventListener('click',()=>{
+  const selected=button.dataset.detail;
+  list('[data-detail]').forEach(el=>{
+    const active=el.dataset.detail===selected;
+    el.classList.toggle('selected',active);
+    el.setAttribute('aria-pressed',String(active));
+  });
+  list('.detail-description p').forEach((p,i)=>p.hidden=i!==Number(selected));
+}));
+
+initWaitlist();
+const contact=find('#contacto');
+const topic=find('#tema');
+const address=find('.email span').textContent;
+function draft(){
+  const subject=topic.selectedOptions[0].textContent;
+  const body='Hola, equipo de Niumans.\n\n'+topic.value+'\n\n';
+  find('#mailto').href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+topic.addEventListener('change',draft);
+list('[data-contact]').forEach(btn=>btn.addEventListener('click',()=>{
+  draft();
+  contact.showModal();
+}));
+let copiedTimer;
+find('#copy-btn').addEventListener('click',async()=>{
+  const label=find('#copy-btn span');
+  try{
+    await navigator.clipboard.writeText(address);
+    label.textContent='Copiado';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(find('.email span'));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    label.textContent='Seleccionado';
+  }
+  clearTimeout(copiedTimer);
+  copiedTimer=setTimeout(()=>label.textContent='Copiar',2400);
+});
+list('[data-close]').forEach(el=>el.addEventListener('click',()=>el.closest('dialog').close()));
+list('dialog:not(.drawer)').forEach(el=>el.addEventListener('click',evt=>{
+  if(evt.target!==el)return;
+  const box=el.getBoundingClientRect();
+  if(evt.clientX<box.left||evt.clientX>box.right||evt.clientY<box.top||evt.clientY>box.bottom)el.close();
+}));
+
+const reel=find('#historia');
+const frames=[
+  ['charla','La mañana empieza con un café y una pregunta. «¿De qué te gustaría platicar hoy?»','Una conversación durante el desayuno'],
+  ['familia','Por la tarde, una videollamada. Tu papá tiene algo que contarte y quiere ver tu cara.','Una llamada familiar'],
+  ['mascotas','Antes de volver a casa, le dejas un saludo a quien te espera moviendo la cola.','NiuBot y un perro en casa'],
+  ['portada','Imaginamos una inteligencia que nos ayude a estar más cerca. Somos Niumans.','NiuBot en una sala soleada']
+];
+const screen=find('.reel-photo img');
+const toggle=find('.toggle');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=true,at=0,start=0,elapsed=0,frameId=0;
+const duration=7000;
+const bars=frames.map(([src,caption,alt],i)=>{
+  const b=document.createElement('button');
+  b.type='button'; b.setAttribute('aria-label',alt);
+  b.addEventListener('click',()=>show(i));
+  find('.lines').append(b);
+  return b;
+});
+function show(i){
+  at=i;elapsed=0;start=performance.now();
+  const [src,caption,alt]=frames[i];
+  screen.src=A(src+'.webp');screen.alt=alt;
+  screen.style.objectPosition=src==='portada'?'89% center':'50% 38%';
+  find('#caption').textContent=caption;
+  bars.forEach((bar,n)=>{
+    bar.style.setProperty('--progress',n<i?1:0);
+    if(n===i)bar.setAttribute('aria-current','step');else bar.removeAttribute('aria-current');
+  });
+}
+function play(yes){
+  cancelAnimationFrame(frameId);
+  if(yes&&elapsed>=duration)show(0);
+  paused=!yes;
+  reel.classList.toggle("is-playing",yes);
+  start=performance.now()-elapsed;
+  find('use',toggle).setAttribute('href',paused?'#play':'#pause');
+  toggle.setAttribute('aria-label',paused?(elapsed>=duration?'Volver a ver':'Reproducir'):'Pausar');
+  if(yes)frameId=requestAnimationFrame(advance);
+}
+function advance(now){
+  elapsed=Math.max(0,now-start);
+  bars[at].style.setProperty('--progress',Math.min(elapsed/duration,1));
+  if(elapsed>=duration){
+    if(at===frames.length-1){play(false);return;}
+    show(at+1);
+  }
+  frameId=requestAnimationFrame(advance);
+}
+find('[data-watch]').addEventListener('click',()=>{
+  reel.showModal();
+  show(0); play(!reduced.matches);find('[data-close]',reel).focus();
+});
+toggle.addEventListener('click',()=>play(paused));
+reel.addEventListener('close',()=>play(false));
+swipe(reel,step=>{const next=at+step;if(next>=0&&next<frames.length)show(next)});
+reel.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')show((at+1)%frames.length);
+  if(e.key==='ArrowLeft')show((at+frames.length-1)%frames.length);
+});
+document.addEventListener('visibilitychange',()=>{if(reel.open&&document.hidden)play(false)});
+
+};
+
+const bridge = window.sapiensly;
+await bridge.ready;
+// A link to the other view is followed on the next load, once.
+const asked = bridge.state.get('niumans.view', null);
+if (asked) bridge.state.set('niumans.view', null);
+const view = VIEWS[asked] ? asked : ((bridge.props && VIEWS[bridge.props.view]) ? bridge.props.view : 'home');
+
+const urls = {};
+await Promise.all(ASSETS.filter(n => !n.endsWith('.pdf')).map(async n => { urls[n] = await bridge.assets.url('assets/' + n); }));
+const A = name => urls[name] || name;
+const local = text => text.replace(/(?:\.\.\/|\/)?assets\/([\w.-]+)/g, (m, n) => urls[n] || m);
+
+const template = document.getElementById('view-' + view);
+document.title = TITLES[view];
+document.body.innerHTML = local(template.innerHTML);
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#/"]');
+  if (!link) return;
+  event.preventDefault();
+  bridge.state.set('niumans.view', link.getAttribute('href') === '#/niubot' ? 'niubot' : 'home');
+  location.reload();
+});
+
+await VIEWS[view](A);
+
+// The brand book is large: fetched once the page is drawn.
+const pdfLinks = [...document.querySelectorAll('a[download]')];
+if (pdfLinks.length) {
+  const pdf = await bridge.assets.url('assets/niumans.pdf');
+  pdfLinks.forEach(a => a.href = pdf);
+}
+</script>
+</body>
+</html>
