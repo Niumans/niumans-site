@@ -68,7 +68,7 @@ bodies = {'home': body_of('niumans.html'), 'niubot': body_of('niubot.html')}
 titles = {'home': 'Niumans — Inteligencia que cuida.', 'niubot': 'NiuBot — Niumans'}
 
 assets = sorted(p.name for p in (pub / 'assets').iterdir()
-                if p.suffix in {'.webp', '.svg', '.woff2', '.pdf'})
+                if p.suffix in {'.webp', '.svg', '.woff2'})
 
 templates = ''.join(
     f'<template id="view-{v}"><style>{css[v]}</style>{bodies[v]}</template>\n' for v in ['home', 'niubot'])
@@ -87,6 +87,7 @@ doc = f"""<!doctype html>
 {templates}
 <script type="module">
 const ASSETS = {json.dumps(assets)};
+const PDF = 'https://raw.githubusercontent.com/Niumans/niumans-site/main/public/assets/niumans.pdf';
 const TITLES = {json.dumps(titles, ensure_ascii=False)};
 const VIEWS = {{}};
 {scripts}
@@ -98,7 +99,7 @@ if (asked) bridge.state.set('niumans.view', null);
 const view = VIEWS[asked] ? asked : ((bridge.props && VIEWS[bridge.props.view]) ? bridge.props.view : 'home');
 
 const urls = {{}};
-await Promise.all(ASSETS.filter(n => !n.endsWith('.pdf')).map(async n => {{ urls[n] = await bridge.assets.url('assets/' + n); }}));
+await Promise.all(ASSETS.map(async n => {{ urls[n] = await bridge.assets.url('assets/' + n); }}));
 const A = name => urls[name] || name;
 const local = text => text.replace(/(?:\\.\\.\\/|\\/)?assets\\/([\\w.-]+)/g, (m, n) => urls[n] || m);
 
@@ -116,12 +117,13 @@ document.addEventListener('click', event => {{
 
 await VIEWS[view](A);
 
-// The brand book is large: fetched once the page is drawn.
-const pdfLinks = [...document.querySelectorAll('a[download]')];
-if (pdfLinks.length) {{
-  const pdf = await bridge.assets.url('assets/niumans.pdf');
-  pdfLinks.forEach(a => a.href = pdf);
-}}
+// The brand book is past the size a component file may be: it opens from
+// the site's repository in a new tab.
+document.querySelectorAll('a[download]').forEach(a => {{
+  a.href = PDF;
+  a.target = '_blank';
+  a.rel = 'noopener';
+}});
 </script>
 </body>
 </html>
