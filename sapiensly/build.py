@@ -172,6 +172,7 @@ doc = f"""<!doctype html>
 <html lang="es-MX">
 <head>
 <meta charset="UTF-8">
+<style id="boot">html,body{{background:#020d10}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Niumans</title>
 <script type="application/json" id="sapiensly-props">{{"view": {{"type": "string", "enum": ["home", "niubot"], "default": "home", "label": "Página", "description": "La página que abre el sitio: la portada de Niumans o NiuBot."}}}}</script>
@@ -191,6 +192,10 @@ const asked = bridge.state.get('niumans.view', null);
 if (asked) bridge.state.set('niumans.view', null);
 const view = VIEWS[asked] ? asked : ((bridge.props && VIEWS[bridge.props.view]) ? bridge.props.view : 'home');
 
+// Until the view is drawn the frame wears its hero's colour, never white.
+const boot = document.getElementById('boot');
+if (view === 'niubot') boot.textContent = 'html,body{{background:#f8f1e9}}';
+
 const urls = {{}};
 await Promise.all(ASSETS.map(async n => {{ urls[n] = await bridge.assets.url('assets/' + n); }}));
 const A = name => urls[name] || name;
@@ -199,6 +204,7 @@ const local = text => text.replace(/(?:\\.\\.\\/|\\/)?assets\\/([\\w.-]+)/g, (m,
 const template = document.getElementById('view-' + view);
 document.title = TITLES[view];
 document.body.innerHTML = local(template.innerHTML);
+boot.remove();
 
 document.addEventListener('click', event => {{
   const link = event.target.closest('a[href^="#/"]');
