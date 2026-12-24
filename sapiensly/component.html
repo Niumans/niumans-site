@@ -694,7 +694,7 @@ dialog.drawer{
   #waitlist p,#waitlist label,#waitlist .wait-submit,#waitlist #wait-purpose{margin-top:10px}
   #wait-title{font-size:1.9rem;margin-top:12px}
 }
-</style>
+#contact label{margin:18px 0 7px}#contact .select,#contact .choose{margin:0}#contact input,#contact textarea{display:block;width:100%;padding:14px 18px;border-radius:12px;border:1px solid #8a9fa1;background:#fff;font:inherit;color:inherit}#contact textarea{resize:vertical;min-height:112px}#contact [aria-invalid]{border-color:#b33326;outline-color:#ec664f2e}#contact .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#contact .contact-error{font-size:.9375rem;color:#a63223;margin:10px 0 0}#contact .contact-error:empty{display:none}#contact .contact-submit,#contact .contact-done{width:100%;margin-top:22px;justify-content:center;gap:8px}#contact .contact-sent p{margin:16px 0 0}@media (max-width:640px){#contact .pair{grid-template-columns:1fr}#contact label{margin-top:14px}}</style>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
     <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.95c0-1.1.9-1.6 1.9-1l11.5 7.1c1 .6 1 1.35 0 1.95L8.7 20.05c-1 .6-1.9.2-1.9-1Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="pause" viewBox="0 0 24 24"><path d="M8.4 5.5v13m7.2-13v13" stroke-width="3"/></symbol>
@@ -859,7 +859,7 @@ dialog.drawer{
     <button type="button" class="close" data-dismiss aria-label="Cerrar"><svg aria-hidden="true"><use href="#cross"/></svg></button>
     <div class="eyeline" data-en="Contact">Contacto</div>
     <h2 id="contact-title" data-en="Let’s talk.">Hablemos.</h2>
-    <p data-en="Choose a subject to start an email to the Niumans team.">Elige el tema para preparar tu correo al equipo de Niumans.</p>
+    <form class="contact-form" novalidate><p data-en="Tell us who you are and how we can help. We’ll reply by email.">Cuéntanos quién eres y en qué podemos ayudarte. Te responderemos por correo.</p>
     <label for="topic" data-en="I’m interested in">Me interesa</label>
     <div class="select"><select id="topic">
       <option data-en="Partnering with Niumans">Colaborar con Niumans</option>
@@ -868,7 +868,7 @@ dialog.drawer{
       <option data-en="Press and media">Prensa y medios</option>
       <option data-en="Another topic">Otro tema</option>
     </select></div>
-    <a class="pill ink" id="draft" href="mailto:hola@niumans.ai"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Open my email app">Abrir mi correo</span></a>
+    <div class="pair"><div><label for="contact-name" data-en="Name">Nombre</label><input id="contact-name" name="nombre" autocomplete="name" maxlength="120"></div><div><label for="contact-email" data-en="Email">Correo</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div></div><label for="contact-message" data-en="Message">Mensaje</label><textarea id="contact-message" name="mensaje" rows="4" maxlength="2000" required></textarea><p class="contact-error" role="alert"></p><button type="submit" class="pill ink contact-submit"><svg aria-hidden="true"><use href="#mail"/></svg><span>Enviar mensaje</span></button></form><div class="contact-sent" hidden><p data-en="Thank you. Your message reached the Niumans team; we’ll reply by email soon.">Gracias. Tu mensaje llegó al equipo de Niumans; te responderemos por correo muy pronto.</p><button type="button" class="pill ink contact-done" data-en="Done">Listo</button></div>
     <div class="email"><span>hola@niumans.ai</span><button id="copy-btn" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copiar</span></button></div>
   </dialog>
   <dialog id="film" aria-label="Manifiesto de Niumans">
@@ -1541,7 +1541,7 @@ dialog.drawer{
   #waitlist p,#waitlist label,#waitlist .wait-submit,#waitlist #wait-purpose{margin-top:10px}
   #wait-title{font-size:1.9rem;margin-top:12px}
 }
-</style>
+#contacto label{margin:18px 0 7px}#contacto .select,#contacto .choose{margin:0}#contacto input,#contacto textarea{display:block;width:100%;padding:14px 18px;border-radius:12px;border:1px solid #98aeab;background:#fff;font:inherit;color:inherit}#contacto textarea{resize:vertical;min-height:112px}#contacto [aria-invalid]{border-color:#b33326;outline-color:#ec664f2e}#contacto .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#contacto .contact-error{font-size:.9375rem;color:#a63223;margin:10px 0 0}#contacto .contact-error:empty{display:none}#contacto .contact-submit,#contacto .contact-done{width:100%;margin-top:22px;justify-content:center;gap:8px}#contacto .contact-sent p{margin:16px 0 0}@media (max-width:640px){#contacto .pair{grid-template-columns:1fr}#contacto label{margin-top:14px}}</style>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="wave" viewBox="0 0 32 24"><path d="M2 10v4m5.6-8v12m5.6-16v20m5.6-14v8m5.6-11v14M30 10v4" stroke-width="2.7"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path d="M7 5.4Q7 3.5 8.8 4.6L20 11.1Q21.5 12 20 13L8.8 19.6Q7 20.6 7 18.7Z" fill="currentColor" stroke="none"/></symbol>
@@ -1678,10 +1678,10 @@ dialog.drawer{
     <button class="close" type="button" aria-label="Cerrar" data-close><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="eyebrow">Contacto</div>
     <h2 id="contact-title">Hablemos.</h2>
-    <p>Elige un tema para preparar tu correo al equipo de Niumans.</p>
+    <form class="contact-form" novalidate><p>Cuéntanos quién eres y en qué podemos ayudarte. Te responderemos por correo.</p>
     <label for="tema">Me interesa</label>
     <div class="choose"><select id="tema"><option value="Quiero compartirles una idea para NiuBot.">Compartir una idea</option><option value="Me interesa explorar una colaboración con Niumans.">Colaborar con Niumans</option><option value="Quisiera ponerme en contacto con el equipo de Niumans.">Otro tema</option></select></div>
-    <a class="pill primary send" id="mailto" href="mailto:hola@niumans.ai"><svg aria-hidden="true"><use href="#envelope"/></svg>Abrir mi correo</a>
+    <div class="pair"><div><label for="contact-name">Nombre</label><input id="contact-name" name="nombre" autocomplete="name" maxlength="120"></div><div><label for="contact-email">Correo</label><input id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></div></div><label for="contact-message">Mensaje</label><textarea id="contact-message" name="mensaje" rows="4" maxlength="2000" required></textarea><p class="contact-error" role="alert"></p><button type="submit" class="pill primary send contact-submit"><svg aria-hidden="true"><use href="#envelope"/></svg><span>Enviar mensaje</span></button></form><div class="contact-sent" hidden><p>Gracias. Tu mensaje llegó al equipo de Niumans; te responderemos por correo muy pronto.</p><button type="button" class="pill primary send contact-done">Listo</button></div>
     <div class="email"><span>hola@niumans.ai</span><button type="button" id="copy-btn"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copiar</span></button></div>
   </dialog>
   <dialog id="historia" aria-label="Historia visual de Niumans">
@@ -1776,7 +1776,7 @@ function initWaitlist(open = dialog => dialog.showModal()){
     const timeout = setTimeout(()=>controller.abort(),12000);
     try {
       let result;
-      try { result = await window.sapiensly.lead.submit({email:value}); }
+      try { result = await window.sapiensly.lead.submit({email:value, origen:'Lista de espera NiuBot'}); }
       catch (failure) { if (failure && failure.code === 'refused') return invalid(); throw failure; }
       if (!result || !result.ok) throw new Error();
       registered = true;
@@ -1842,6 +1842,39 @@ function swipe(node, step) {
     start=null;
     if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.7)step(dx<0?1:-1);
   },{passive:true});
+}
+
+function mountContact(dialog,topic,t,topicLabel){
+ const $$=s=>dialog.querySelector(s);
+ const sent=$$('.contact-sent'),form=$$('.contact-form'),error=$$('.contact-error'),submit=$$('.contact-submit');
+ const who=$$('[name=nombre]'),mail=$$('[name=email]'),note=$$('[name=mensaje]'),done=$$('.contact-done');
+ let pending=false;
+ const clear=()=>{error.textContent='';[mail,note].forEach(el=>el.removeAttribute('aria-invalid'))};
+ const fail=(el,es,en)=>{if(el){el.setAttribute('aria-invalid','true');el.focus()}error.textContent=t(es,en)};
+ const label=()=>{submit.lastChild.textContent=pending?t('Enviando…','Sending…'):t('Enviar mensaje','Send message');
+  who.placeholder=t('Tu nombre','Your name');mail.placeholder=t('nombre@ejemplo.com','name@example.com');
+  note.placeholder=t('¿En qué podemos ayudarte?','How can we help?')};
+ [mail,note].forEach(el=>el.addEventListener('input',clear));
+ dialog.addEventListener('close',()=>{clear();if(!sent.hidden){sent.hidden=true;form.hidden=false}});
+ document.querySelectorAll('[data-contact],[data-lang]').forEach(b=>b.addEventListener('click',label));
+ done.onclick=()=>dialog.close();
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(pending)return;
+  const email=mail.value.trim(),message=note.value.trim();
+  if(!mail.validity.valid||!/@[^@]+\.[^@]+$/.test(email))return fail(mail,'Escribe un correo válido, por ejemplo, ana@ejemplo.com.','Enter a valid email address, like alex@example.com.');
+  if(!message)return fail(note,'Cuéntanos en qué podemos ayudarte.','Tell us how we can help.');
+  clear();pending=true;label();
+  try{
+   const r=await window.sapiensly.lead.submit({email,nombre:who.value.trim(),tema:topicLabel(),mensaje:message,origen:'Contacto'});
+   if(!r||!r.ok)throw new Error();
+   form.reset();form.hidden=true;sent.hidden=false;done.focus({preventScroll:true});
+  }catch(failure){
+   if(failure&&failure.code==='refused')fail(mail,'Revisa tu correo y vuelve a intentarlo.','Check your email and try again.');
+   else fail(null,'No pudimos enviar tu mensaje. Vuelve a intentarlo.','We couldn’t send your message. Please try again.');
+  }finally{pending=false;label()}
+ });
+ label();
 }
 // Niumans • optical point sculptures. Supply a canvas with a CSS-sized parent.
 function mountForm(canvas) {
@@ -2326,8 +2359,6 @@ function syncMotion(){
 motion.forEach(btn=>btn.onclick=()=>{paused=!paused;syncMotion()});
 reduced.addEventListener('change',()=>{paused=reduced.matches;syncMotion()});
 const contact=$('#contact'), topic=$('#topic'), copy=$('#copy-btn'), copyCaption=copy.querySelector('span');
-function draft(){$('#draft').href='mailto:hola@niumans.ai?subject='+encodeURIComponent(topic.value)}
-topic.onchange=draft;
 let copyTimer;
 function resetCopy(){clearTimeout(copyTimer);copyCaption.textContent=t('Copiar','Copy')}
 copy.onclick=async()=>{
@@ -2354,7 +2385,7 @@ all('dialog:not(.drawer)').forEach(dialog=>{
  });
  dialog.addEventListener('close',syncMotion);
 });
-all('[data-contact]').forEach(el=>el.onclick=()=>{resetCopy();draft();openDialog(contact)});
+all('[data-contact]').forEach(el=>el.onclick=()=>{resetCopy();openDialog(contact)});
 $('[data-values]').onclick=()=>openDialog($('#principles'));
 // A visual reading of the manifesto. Each passage can be replayed or held.
 const film=$('#film'),photo=$('.film-photo'),caption=$('.subtitle'),play=$('#playing');
@@ -2378,12 +2409,12 @@ const progress=scenes.map((_,i)=>{
 });
 function showScene(i){
  index=i;elapsed=0;last=0;const [img,es,en]=scenes[i];
- film.dataset.scene=img;photo.src=A(img+'.webp');
+ film.dataset.scene=img;photo.src='assets/'+img+'.webp';
  caption.textContent=t(es,en);
  $('#back-scene').disabled=i===0;
  $('#next-scene').disabled=i===scenes.length-1;
  progress.forEach((el,n)=>{el.style.setProperty('--progress',n<i?1:0);el.setAttribute('aria-current',String(n===i))});
- if(i<scenes.length-1){const next=new Image();next.src=A(scenes[i+1][0]+'.webp')}
+ if(i<scenes.length-1){const next=new Image();next.src='assets/'+scenes[i+1][0]+'.webp'}
 }
 function tick(now){
  if(!playing||!film.open)return;
@@ -2433,10 +2464,12 @@ function translate(code){
  drawer.setAttribute('aria-label',t('Menú principal','Main menu'));
  setLabel($('#back-scene'),t('Escena anterior','Previous scene'));
  setLabel($('#next-scene'),t('Escena siguiente','Next scene'));
- syncMotion();audio.translate();resetCopy();draft();scrollMenu();
+ syncMotion();audio.translate();resetCopy();scrollMenu();
 }
 all('[data-lang]').forEach(el=>el.onclick=()=>{translate(el.dataset.lang);if(!el.closest('.drawer'))language.focus()});
 translate('es');
+
+mountContact(contact,topic,t,()=>topic.value);
 
 };
 VIEWS.niubot = async function(A){
@@ -2497,7 +2530,7 @@ function initWaitlist(open = dialog => dialog.showModal()){
     const timeout = setTimeout(()=>controller.abort(),12000);
     try {
       let result;
-      try { result = await window.sapiensly.lead.submit({email:value}); }
+      try { result = await window.sapiensly.lead.submit({email:value, origen:'Lista de espera NiuBot'}); }
       catch (failure) { if (failure && failure.code === 'refused') return invalid(); throw failure; }
       if (!result || !result.ok) throw new Error();
       registered = true;
@@ -2565,6 +2598,39 @@ function swipe(node, step) {
   },{passive:true});
 }
 
+function mountContact(dialog,topic,t,topicLabel){
+ const $$=s=>dialog.querySelector(s);
+ const sent=$$('.contact-sent'),form=$$('.contact-form'),error=$$('.contact-error'),submit=$$('.contact-submit');
+ const who=$$('[name=nombre]'),mail=$$('[name=email]'),note=$$('[name=mensaje]'),done=$$('.contact-done');
+ let pending=false;
+ const clear=()=>{error.textContent='';[mail,note].forEach(el=>el.removeAttribute('aria-invalid'))};
+ const fail=(el,es,en)=>{if(el){el.setAttribute('aria-invalid','true');el.focus()}error.textContent=t(es,en)};
+ const label=()=>{submit.lastChild.textContent=pending?t('Enviando…','Sending…'):t('Enviar mensaje','Send message');
+  who.placeholder=t('Tu nombre','Your name');mail.placeholder=t('nombre@ejemplo.com','name@example.com');
+  note.placeholder=t('¿En qué podemos ayudarte?','How can we help?')};
+ [mail,note].forEach(el=>el.addEventListener('input',clear));
+ dialog.addEventListener('close',()=>{clear();if(!sent.hidden){sent.hidden=true;form.hidden=false}});
+ document.querySelectorAll('[data-contact],[data-lang]').forEach(b=>b.addEventListener('click',label));
+ done.onclick=()=>dialog.close();
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(pending)return;
+  const email=mail.value.trim(),message=note.value.trim();
+  if(!mail.validity.valid||!/@[^@]+\.[^@]+$/.test(email))return fail(mail,'Escribe un correo válido, por ejemplo, ana@ejemplo.com.','Enter a valid email address, like alex@example.com.');
+  if(!message)return fail(note,'Cuéntanos en qué podemos ayudarte.','Tell us how we can help.');
+  clear();pending=true;label();
+  try{
+   const r=await window.sapiensly.lead.submit({email,nombre:who.value.trim(),tema:topicLabel(),mensaje:message,origen:'Contacto'});
+   if(!r||!r.ok)throw new Error();
+   form.reset();form.hidden=true;sent.hidden=false;done.focus({preventScroll:true});
+  }catch(failure){
+   if(failure&&failure.code==='refused')fail(mail,'Revisa tu correo y vuelve a intentarlo.','Check your email and try again.');
+   else fail(null,'No pudimos enviar tu mensaje. Vuelve a intentarlo.','We couldn’t send your message. Please try again.');
+  }finally{pending=false;label()}
+ });
+ label();
+}
+
 
 'use strict';
 const find=(q,root=document)=>root.querySelector(q);
@@ -2616,14 +2682,7 @@ initWaitlist();
 const contact=find('#contacto');
 const topic=find('#tema');
 const address=find('.email span').textContent;
-function draft(){
-  const subject=topic.selectedOptions[0].textContent;
-  const body='Hola, equipo de Niumans.\n\n'+topic.value+'\n\n';
-  find('#mailto').href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-}
-topic.addEventListener('change',draft);
 list('[data-contact]').forEach(btn=>btn.addEventListener('click',()=>{
-  draft();
   contact.showModal();
 }));
 let copiedTimer;
@@ -2710,6 +2769,8 @@ reel.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')show((at+frames.length-1)%frames.length);
 });
 document.addEventListener('visibilitychange',()=>{if(reel.open&&document.hidden)play(false)});
+
+mountContact(contact,topic,(es)=>es,()=>topic.selectedOptions[0].textContent);
 
 };
 
